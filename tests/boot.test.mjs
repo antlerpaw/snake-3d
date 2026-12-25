@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+test('three.js is vendored locally, no CDN blank page', () => {
+  assert.ok(!html.includes('unpkg.com'), 'CDN three.js must not return');
+  assert.match(html, /\.\/vendor\/three\.module\.js/);
+  assert.ok(existsSync(new URL('../vendor/three.module.js', import.meta.url)));
+});
+
+test('boot guard shows a visible fallback instead of silent blank', () => {
+  assert.match(html, /__bootError/);
+  assert.match(html, /Game could not start/);
+  assert.match(html, /__gameBooted=true|__gameBooted = true/);
+  assert.match(html, /webglcontextlost/);
+});
+
+test('mobile renderer stays light', () => {
+  assert.match(html, /IS_MOBILE/);
+  assert.match(html, /antialias:\s*!IS_MOBILE|antialias:!IS_MOBILE/);
+});

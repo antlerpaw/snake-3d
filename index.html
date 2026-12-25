@@ -70,8 +70,33 @@
     #touch{bottom:10px;grid-template-columns:repeat(3,54px)}
     #toast{bottom:170px;width:92vw;text-align:center}
   }
+  #game canvas{display:block;width:100%;height:100%}
 </style>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script>
+// Boot guard (classic script, runs even if the module/CDN/WebGL fails):
+// never leave a silent blank page on mobile. The game module sets
+// window.__gameBooted after its first rendered frame.
+(function(){
+  var shown=false;
+  function show(msg){
+    if(shown||window.__gameBooted)return;shown=true;
+    var d=document.createElement('div');
+    d.id='booterror';
+    d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#0b1d12;color:#eaffea;font-family:system-ui,sans-serif;padding:20px;text-align:center';
+    d.innerHTML='<div style="max-width:420px"><h1 style="font-size:26px;margin-bottom:10px">Game could not start</h1>'
+      +'<p style="line-height:1.5;margin-bottom:8px">The 3D engine did not load on this device. This is a known mobile issue we are fixing, it is not your fault.</p>'
+      +'<p style="font-size:13px;opacity:.85;word-break:break-word;margin-bottom:14px">'+String(msg||'').replace(/</g,'&lt;')+'</p>'
+      +'<button onclick="location.reload()" style="font:inherit;font-weight:800;border:0;border-radius:12px;padding:14px 22px;background:#ffd23f;color:#3a2a00;cursor:pointer">Reload game</button>'
+      +'<p style="font-size:13px;opacity:.85;margin-top:12px">Still blank after reload? Tap the ladybug button and send a report, it helps the DAO fix your exact phone.</p></div>';
+    (document.body||document.documentElement).appendChild(d);
+  }
+  window.__bootError=show;
+  addEventListener('error',function(e){if(!window.__gameBooted)show(e.message||'script error')},true);
+  addEventListener('unhandledrejection',function(e){if(!window.__gameBooted)show((e.reason&&e.reason.message)||e.reason||'load error')});
+  setTimeout(function(){if(!window.__gameBooted)show('Still loading after 12 seconds. Slow network or WebGL unavailable.')},12000);
+})();
+</script>
 </head>
 <body>
 <div id="game"></div>
@@ -206,20 +231,28 @@ const SETTINGS=(()=>{try{const s={speed:1,arena:21,quality:'high',ghost:true,ski
 const saveSettings=()=>localStorage.setItem('snake3d-settings',JSON.stringify(SETTINGS));
 const N=SETTINGS.arena, HALF=(N-1)/2, ASCALE=N/21;
 const $=id=>document.getElementById(id);
-const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+const IS_MOBILE=matchMedia('(pointer:coarse)').matches||innerWidth<700;
+function makeRenderer(){
+  try{return new THREE.WebGLRenderer({antialias:!IS_MOBILE,preserveDrawingBuffer:true,powerPreference:'default'})}
+  catch(e1){try{return new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:false})}
+    catch(e2){window.__bootError&&window.__bootError('WebGL unavailable: '+(e2.message||e2));throw e2}}
+}
+const renderer=makeRenderer();
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();window.__gameBooted=false;window.__bootError&&window.__bootError('WebGL context lost. Reload to keep playing.')});
+renderer.setPixelRatio(SETTINGS.quality==='low'||IS_MOBILE?1:Math.min(devicePixelRatio,SETTINGS.quality==='medium'?1.5:2));
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(SETTINGS.quality==='low'?1:Math.min(devicePixelRatio,SETTINGS.quality==='medium'?1.5:2));
-renderer.shadowMap.enabled=SETTINGS.quality!=='low';renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=SETTINGS.quality!=='low'&&!IS_MOBILE;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 $('game').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x87ceeb);scene.fog=new THREE.Fog(0x87ceeb,45,90);
 const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,200);
-camera.position.set(0,27*ASCALE,24*ASCALE);camera.lookAt(0,0,1);
+const PORTRAIT=innerWidth<innerHeight;camera.position.set(0,(PORTRAIT?38:27)*ASCALE,(PORTRAIT?30:24)*ASCALE);camera.lookAt(0,0,1);
 const hemi=new THREE.HemisphereLight(0xffffff,0x2e7d32,.95);scene.add(hemi);
 const headLight=new THREE.PointLight(0xffd9a0,0,14);scene.add(headLight);
 const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(14,26,10);sun.castShadow=true;
-sun.shadow.mapSize.set(SETTINGS.quality==='high'?2048:1024,SETTINGS.quality==='high'?2048:1024);sun.shadow.camera.left=-(HALF+8);sun.shadow.camera.right=HALF+8;sun.shadow.camera.top=HALF+8;sun.shadow.camera.bottom=-(HALF+8);
+sun.shadow.mapSize.set(SETTINGS.quality==='high'&&!IS_MOBILE?2048:1024,SETTINGS.quality==='high'&&!IS_MOBILE?2048:1024);sun.shadow.camera.left=-(HALF+8);sun.shadow.camera.right=HALF+8;sun.shadow.camera.top=HALF+8;sun.shadow.camera.bottom=-(HALF+8);
 scene.add(sun);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const onResize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)};
+addEventListener('resize',onResize);addEventListener('orientationchange',()=>setTimeout(onResize,250));if(window.visualViewport)visualViewport.addEventListener('resize',onResize);
 
 // arena: checkerboard tiles + fence
 const tileGeo=new THREE.BoxGeometry(1,.18,1);
@@ -1195,8 +1228,8 @@ $('setSpeed').addEventListener('change',e=>{SETTINGS.speed=+e.target.value;saveS
 $('setArena').addEventListener('change',e=>{SETTINGS.arena=+e.target.value;saveSettings();
   toast('⚙️ Arena '+SETTINGS.arena+'×'+SETTINGS.arena+' — reloading…');setTimeout(()=>location.reload(),350)});
 $('setQuality').addEventListener('change',e=>{SETTINGS.quality=e.target.value;saveSettings();
-  renderer.setPixelRatio(SETTINGS.quality==='low'?1:Math.min(devicePixelRatio,SETTINGS.quality==='medium'?1.5:2));
-  renderer.shadowMap.enabled=SETTINGS.quality!=='low';
+  renderer.setPixelRatio(SETTINGS.quality==='low'||IS_MOBILE?1:Math.min(devicePixelRatio,SETTINGS.quality==='medium'?1.5:2));
+  renderer.shadowMap.enabled=SETTINGS.quality!=='low'&&!IS_MOBILE;
   scene.traverse(o=>{if(o.material)o.material.needsUpdate=true});
   toast('⚙️ Quality: '+SETTINGS.quality)});
 $('ghostbtn').addEventListener('click',()=>{SETTINGS.ghost=!SETTINGS.ghost;saveSettings();syncSettingsUI();
@@ -1355,6 +1388,7 @@ function loop(now){
   if(state==='playing'&&Math.random()<dt/90)burst(apple.position.x,.8,apple.position.z,0xff8fa3,3,1.1);
   updateCamera(now,dt/1000);
   renderer.render(scene,camera);
+  if(!window.__gameBooted){window.__gameBooted=true;const be=document.getElementById('booterror');if(be)be.remove()}
 }
 requestAnimationFrame(loop);
 </script>
