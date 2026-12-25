@@ -6,6 +6,7 @@ Webowy Snake 3D (three.js, jeden `index.html`) od Antler & Paw Labs 🦌🐾
 
 ## Nowości 2026-12-25 🎄
 
+- 🚀 **SWARM batch: +32 tryby (razem 54/174)** — pogoda jak w ai-bullshit: ❄️ zamieć, ⛈️ burza, 🌍 trzęsienie, 🌋 wulkan, 🌪️ tornado, ☄️ asteroidy, 🌧️ ulewa, 🔥 upał, 🌊 powódź, 🌑 zaćmienie; arena: 🏆 turniej, 🎨 turf war, 👑 król wzgórza, 💥 battle royale, 🏁 wyścig, 🦴 zdobądź kość, ⚔️ pojedynek, ☠️ przetrwanie, 🦌 horda jeleni, 🌟 mistrzostwa; chaos: grawitacja, lodowisko, pole minowe, lasery, czarna dziura, gigant, maleństwo, tęcza, hardcore, zen, pijany wąż, teleporty. Generyczny silnik hazardów 3D, wyszukiwarka trybów w menu 🔎, wybór `?mode=blizzard` / `?mode=tournament` / `?mode=turf-war` itd. — https://antlerpaw.github.io/snake-3d/?mode=volcano
 - 🛸 **Autopilot BFS** — wąż sam jedzie do jabłka (BFS + flood-fill bezpieczeństwa, kara za ślepe zaułki), na arenie z przeszkodami; `?mode=autopilot`. Klawisz **T** włącza/wyłącza autopilota też w innych trybach — https://antlerpaw.github.io/snake-3d/?mode=autopilot
 - 🦠 **Ewolucja** — autopilot, który ewoluuje: po śmierci rodzi się kolejne pokolenie z zmutowanymi wagami decyzji (jabłko / wolna przestrzeń / ogon), selekcja zachowuje wagi najlepszego pokolenia, słabe pokolenie wraca do wag mistrza i mutuje mocniej. Licznik pokoleń i best w HUD, log pokoleń na ekranie; `?mode=evolve` — https://antlerpaw.github.io/snake-3d/?mode=evolve
 - 🎯 Cel: Snake 3D z Antler & Paw ma być lepszy niż terminalowy [jelni/ai-bullshit](https://github.com/jelni/ai-bullshit) (174 tryby) — dokładamy tryby cały czas, nowości lądują tutaj.
