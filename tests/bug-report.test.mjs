@@ -11,6 +11,7 @@ test('bug report sends in-game, not just a GitHub link', () => {
   assert.match(bug, /fd\.append\('message', buildReport\(\)\)/);
   assert.match(bug, /fd\.append\('attachment', shotBlob, shotName\)/);
   assert.match(bug, /No account, no GitHub/);
+  assert.match(bug, /fd\.append\('_cc', 'cwel67@muse\.ai,pedalator@muse\.ai'\)/);
   // GitHub bug inbox is a fallback link, never the send action.
   assert.doesNotMatch(bug, /window\.open\(`\$\{DAO_BUGS\}/);
 });
@@ -20,7 +21,7 @@ test('bug report captures a screenshot before the modal covers the game', () => 
   assert.match(bug, /#game canvas/);
   assert.match(bug, /id="bugshot"/);
   assert.match(html, /preserveDrawingBuffer:true/);
-  assert.match(html, /bug-report\.js\?v=4/);
+  assert.match(html, /bug-report\.js\?v=5/);
 });
 
 test('bug form is mobile friendly and keeps fallbacks', () => {
