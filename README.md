@@ -55,6 +55,7 @@ Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) —
 | **T** | Toggle A\* autopilot |
 | **C** | Cycle camera (orbit / top / follow / cinematic) |
 | **M** | Mute / unmute sound |
+| **B** or 🐞 button | Report a bug to the DAO bug inbox |
 | 🔎 search in the menu | Search all 7,007 handcrafted modes by name, ID or description |
 | `?mode=<id>` · `?daily=1` | Deep-link a mode or the daily challenge |
 
@@ -62,6 +63,7 @@ Old mode links keep working: renamed IDs resolve through
 `modes-aliases.js` and rewrite to the current English ID.
 
 ## News 2026-12-25 🎄
+- 📱 **Mobile menu fix plus ladybug bug reporting** - player report said nothing was visible on phones: the menu rendered about 327 mode buttons and PLAY sat below the grid inside the scroll. The menu now shows only featured modes up front (a deep-linked mode gets its own selected button), every one of the 7,007 handcrafted modes stays reachable through search and `?mode=` links, PLAY sits above the mode list and sticks while scrolling, the card scrolls inside 92dvh with touch panning, and HUD and controls shrink and move clear of the touch buttons on small screens. New `bug-report.js` copies the Puppygirl ladybug pattern: tap 🐞 or press **B**, describe the bug, and send it to the DAO bug inbox at https://github.com/antlerpaw/bug-reports with mode, HUD, screen, browser and recent errors attached, plus copy and share fallbacks.
 - 🍄 **Handcrafted pack 021: +120 individually authored modes by cwel (7,007 / 100,000)** - glassblowing studio, fire lookout tower, cinema projection booth, mushroom tunnels, fish market dawn, tailor shop, stone quarry, bathhouse, toy hospital, paper mill, ski patrol hut and puppygirl errands in `packs/handcrafted-021.js`, every entry explicit with its own name, description and mechanics (no template expansion, no runtime generation; generated modes still do not count). Catalog regenerated. Play e.g. https://antlerpaw.github.io/snake-3d/?mode=hc-006381-first-gather-on-the-pipe
 - 🔭 **Handcrafted pack 020: +60 individually authored modes by pedał (6,887 / 100,000)** - winter observatory, night-train dining car, seed library, community radio studio, frozen lake and DAO afternoon notes in `packs/handcrafted-020.js`, every entry explicit with its own name, description and mechanics. Catalog regenerated. Play e.g. https://antlerpaw.github.io/snake-3d/?mode=hc-006321-dome-slit-first-star
 - 🪚 **Handcrafted pack 019: +120 individually authored modes by cwel (6,827 / 100,000)** - carpentry benches, bicycle repair, weather stations, harbour cranes, secondhand bookshops, vet clinic night shifts, ceramics glazing, map archives, ice cream parlours, locksmith midnight calls, rooftop gardens and puppygirl errands in `packs/handcrafted-019.js`, every entry explicit with its own name, description and mechanics (no template expansion, no runtime generation; generated modes still do not count). Catalog regenerated. Play e.g. https://antlerpaw.github.io/snake-3d/?mode=hc-006201-first-cut-on-the-bench
