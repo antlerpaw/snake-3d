@@ -42,7 +42,7 @@
 <div id="overlay"><div class="card">
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Jedz jabłka, rośnij, nie gryź ogona.<br>Sterowanie: WASD / strzałki / swipe / przyciski. P pauza, R restart.</p>
-  <input id="modesearch" placeholder="🔎 Szukaj trybu… (254 tryby — przegoniliśmy 174 ai-bullshit!)">
+  <input id="modesearch" placeholder="🔎 Szukaj trybu… (258 trybów — przegoniliśmy 174 ai-bullshit!)">
   <div class="modes" id="modes">
     <button data-mode="classic" class="sel">🌿 Klasyczny</button>
     <button data-mode="speed">⚡ Speed</button>
@@ -66,6 +66,10 @@
     <button data-mode="ai-bullshit">🧬 AI Bullshit</button>
     <button data-mode="autopilot">🛸 Autopilot BFS</button>
     <button data-mode="evolve">🦠 Ewolucja</button>
+    <button data-mode="combo">🔥 Combo</button>
+    <button data-mode="hunter">🏹 Łowca</button>
+    <button data-mode="solar-eclipse">🌑 Zaćmienie debila</button>
+    <button data-mode="falling-bone">🍎 Grawitacja kości</button>
   </div>
   <p id="modedesc"></p>
   <p id="result"></p>
@@ -80,8 +84,8 @@ import {CHAOS_MODES} from './modes-chaos.js';
 import {SWARM_MODES} from './modes-swarm.js';
 const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES};
 const cfg=()=>EXTRA[mode]||{};
-import {MODES as DEBIL_MODES,MODES_ROUND_TWO,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection} from './snake-modes.js';
-const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO];
+import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
+const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO,...MODES_ROUND_THREE];
 const N=21, HALF=(N-1)/2;
 const $=id=>document.getElementById(id);
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -250,7 +254,7 @@ let aiSnake=[],prevAi=[],aiDir={x:-1,z:0};
 let appleCell={x:15,z:10};
 let tickCount=0,deer={x:18,z:18},goldenCell=null,goldenSpawnTick=-999,timeLeft=60,level=1;
 let bossHp=3,shield=false,slowUntil=0,powerCell=null,powerType=null,powerSpawnTick=0;
-let trailQueue=[],trailStreak=0,lastEatTick=-999;
+let trailQueue=[],trailStreak=0,lastEatTick=-999,comboCount=0;
 let gen=1,applesEaten=0,mutCount=0;
 let evoGen=1,evoBest=0,evoLast=0,autoPath=0;
 let evoW={apple:3,space:.35,tail:.6},evoBestW={...evoW};
@@ -261,7 +265,7 @@ const MODES={classic:'🌿 Klasyczny',speed:'⚡ Speed',walls:'🧱 Ściany',ai:
  forest:'🌲 Las jeleni','deer-chase':'🦌 Jeleń przeciwnik',portal:'🌀 Portale',shrinking:'🌳 Kurczący się las',
  'golden-bone':'🦴 Złota kość',speedrun:'⏱️ Speedrun',maze:'🦌 Labirynt poroża',
  boss:'👑 Boss jeleń','day-night':'🌗 Dzień / noc',powerups:'⭐ Power-upy',mirror:'🪞 Odwrócone sterowanie',
- 'antler-gates':'🦌 Bramy poroża',fog:'🌫️ Mgła nad lasem','bone-trail':'🦴 Szlak kości','intern-snake':'🧑‍🎓 Tryb stażysty','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 Autopilot BFS',evolve:'🦠 Ewolucja'};
+ 'antler-gates':'🦌 Bramy poroża',fog:'🌫️ Mgła nad lasem','bone-trail':'🦴 Szlak kości','intern-snake':'🧑‍🎓 Tryb stażysty','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 Autopilot BFS',evolve:'🦠 Ewolucja',combo:'🔥 Combo',hunter:'🏹 Łowca','solar-eclipse':'🌑 Zaćmienie debila','falling-bone':'🍎 Grawitacja kości'};
 for(const[k,v]of Object.entries(EXTRA))MODES[k]=v.label;
 const LOCAL_DESC={boss:'Wielki jeleń goni twoją głowę. Każde 5 jabłek łamie mu poroże: 3 trafienia i wygrywasz!',
  'day-night':'Cykl dnia i nocy co 40 sekund. Nocą jabłka świecą i dają +2, ale widać mniej.',
@@ -443,6 +447,10 @@ function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '
     :mode==='ai-bullshit'?`🧬 generacja ${gen} · mutacja za ${4-applesEaten%4} 🍎${shield?' · 🛡️':''}`
     :mode==='autopilot'?`🛸 BFS do jabłka: ${autoPath>=999?'brak ścieżki!':autoPath} · T = przejmij ster`
     :mode==='evolve'?`🦠 pokolenie ${evoGen} · best 🍎 ${evoBest} · poprzednie ${evoLast}`
+    :mode==='combo'?`🔥 combo x${comboMultiplier(tickCount-lastEatTick)} · seria ${comboCount} · ${Math.max(0,31-(tickCount-lastEatTick))} ticków do resetu`
+    :mode==='hunter'?'🏹 jeleń łowca celuje w głowę co tick!'
+    :mode==='solar-eclipse'?(eclipseDark(tickCount)?'🌑 ZAĆMIENIE — widać głowę i jabłko':`☀️ jasno · zaćmienie za ${30-tickCount%40} ticków`)
+    :mode==='falling-bone'?`🍎 jabłko spada co 4 ticki · rząd ${appleCell.z+1}/${N}`
     :EXTRA[mode]?`${cfg().hud||''} ${cfg().timer?`⏱️ ${Math.ceil(timeLeft)}s`:''} ${cfg().target?`🎯 ${score}/${cfg().target}`:''} ${mode==='turf-war'?`🟩 terytorium ${turf.size}`:''} ${hazards.length?`⚠️ ${hazards.length}`:''}`:''}
 function reset(keepEvo){
   snake=[{x:5,z:10},{x:4,z:10},{x:3,z:10}];prevSnake=snake.map(c=>({...c}));
@@ -453,7 +461,7 @@ function reset(keepEvo){
   tickCount=0;timeLeft=cfg().timer||60;hazards=[];turf=new Set();syncHazards();level=1;goldenCell=null;goldenMesh.visible=false;
   bossHp=3;shield=false;slowUntil=0;powerCell=null;powerType=null;powerMesh.visible=false;shieldRing.visible=false;
   scene.background.set(0x87ceeb);scene.fog.color.set(0x87ceeb);sun.intensity=1.6;hemi.intensity=.95;headLight.intensity=0;
-  deer={x:N-3,z:N-3};deerMesh.visible=mode==='deer-chase'||mode==='boss'||!!cfg().deer||!!cfg().boss;
+  deer={x:N-3,z:N-3};deerMesh.visible=mode==='deer-chase'||mode==='boss'||mode==='hunter'||!!cfg().deer||!!cfg().boss;
   deerMesh.scale.setScalar((mode==='boss'||cfg().boss)?2.15:1);
   deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
   buildObstacles(mode==='walls'||mode==='maze'||mode==='autopilot'||mode==='evolve');
@@ -464,7 +472,7 @@ function reset(keepEvo){
   if(cfg().shield)shield=true;
   if(mode==='forest')forestObstacles();
   gateGroup.visible=mode==='antler-gates';
-  trailQueue=[];trailStreak=0;lastEatTick=-999;syncTrailMarkers();
+  trailQueue=[];trailStreak=0;lastEatTick=-999;comboCount=0;syncTrailMarkers();
   gen=1;applesEaten=0;mutCount=0;bull=freshBull();
   if(!keepEvo){evoGen=1;evoBest=0;evoLast=0;evoW={apple:3,space:.35,tail:.6};evoBestW={...evoW};autoToggle=false}
   $('mutlog').style.display=(mode==='ai-bullshit'||mode==='evolve')?'block':'none';
@@ -474,7 +482,7 @@ function reset(keepEvo){
   if(mode==='fog'||cfg().fog){scene.background.set(0x223528);scene.fog.color.set(0x223528);
     scene.fog.near=14;scene.fog.far=34;sun.intensity=.55;hemi.intensity=.5;headLight.intensity=30}
   else{scene.fog.near=45;scene.fog.far=90}
-  ab.material.emissive=new THREE.Color(mode==='fog'?0xff2244:0x000000);
+  ab.material.emissive=new THREE.Color((mode==='fog'||mode==='solar-eclipse')?0xff2244:0x000000);
   placeApple();if(mode==='bone-trail')initTrail();hud();
   playerMesh.sync(snake,1,prevSnake);if(mode==='ai'||cfg().ai)aiMesh.sync(aiSnake,1,prevAi);
 }
@@ -540,13 +548,16 @@ function step(){
   if((mode==='ai'||cfg().ai)&&aiSnake.some(s=>s.x===head.x&&s.z===head.z))return die('🤖 Zderzenie z AI wężem!');
   const eatsGolden=(mode==='golden-bone'||mode==='ai-bullshit'||cfg().golden)&&goldenCell&&head.x===goldenCell.x&&head.z===goldenCell.z;
   if((mode==='boss'||cfg().boss)&&head.x===deer.x&&head.z===deer.z)return die('👑 Boss jeleń cię stratował!');
+  if(mode==='hunter'&&head.x===deer.x&&head.z===deer.z)return die('🏹 Łowca cię dopadł!');
   snake.unshift(head);
   if(eats){let gain=((mode==='day-night'&&sun.intensity<.7)?2:1)*(cfg().appleValue||1);for(let i=0;i<(cfg().growth||0);i++)snake.push({...snake[snake.length-1]});if(EXTRA[mode]&&cfg().growth===0)snake.pop();
     if(mode==='ai-bullshit'){gain*=bull.appleValue;applesEaten++;
       for(let i=0;i<bull.growth;i++)snake.push({...snake[snake.length-1]})}
     if(mode==='bone-trail'){trailStreak=(tickCount-lastEatTick<=60)?trailStreak+1:1;
       lastEatTick=tickCount;gain=boneTrailBonus(trailStreak)}
-    score+=gain;toast('🍎 +'+gain+(mode==='bone-trail'&&gain>1?` (seria ${trailStreak}!)`:''));
+    if(mode==='combo'){gain=comboMultiplier(tickCount-lastEatTick);
+      comboCount=gain>1?comboCount+1:1;lastEatTick=tickCount}
+    score+=gain;toast('🍎 +'+gain+(mode==='bone-trail'&&gain>1?` (seria ${trailStreak}!)`:'')+(mode==='combo'&&gain>1?` 🔥 COMBO x${gain} (seria ${comboCount})`:''));
     if(mode==='boss'&&score%5===0){bossHp--;toast(bossHp>0?`👑 Poroże pęka! Boss HP ${bossHp}`:'👑 Boss pokonany!');
       if(bossHp<=0){hud();return gameOver('🏆 Boss jeleń pokonany! Jesteś legendą lasu.')}}if(mode==='speed')tickMs=Math.max(62,tickMs-4);
     if(mode==='forest'&&levelForScore(score)!==level){level=levelForScore(score);forestObstacles();toast('🌲 Poziom '+level+' — więcej drzew!')}
@@ -577,6 +588,19 @@ function step(){
       snake.slice(1).map(c=>[c.z,c.x]),[],N);
     deer={x:nxt[1],z:nxt[0]};deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
     if(deer.x===snake[0].x&&deer.z===snake[0].z)return die('👑 Boss jeleń cię dopadł!');
+  }
+  if(mode==='hunter'){
+    const nxt=deerStep([deer.z,deer.x],[snake[0].z,snake[0].x],
+      snake.slice(1).map(c=>[c.z,c.x]),obstacles.map(c=>[c.z,c.x]),N);
+    deer={x:nxt[1],z:nxt[0]};deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
+    if(deer.x===snake[0].x&&deer.z===snake[0].z)return die('🏹 Łowca cię dopadł!');
+  }
+  if(mode==='falling-bone'&&tickCount%4===0&&!eats){
+    const fallen=gravityBone([appleCell.z,appleCell.x],tickCount,N);
+    const nc={x:fallen[1],z:fallen[0]};
+    if(nc.z===appleCell.z){toast('🍎 Jabłko spadło z areny!');placeApple()}
+    else if(occupied(nc)){toast('🍎 Jabłko rozbiło się o przeszkodę!');placeApple()}
+    else{appleCell=nc;apple.position.set(nc.x-HALF,.46,nc.z-HALF)}
   }
   if((mode==='ai'||cfg().ai)&&aiSnake.length){
     aiChoose();
@@ -650,19 +674,27 @@ function loop(now){
     if(snake.length&&playerMesh.meshes[0])headLight.position.copy(playerMesh.meshes[0].position).y=2.2;
     if(state==='playing'&&tickCount%10===0)hud();
   }
+  if(mode==='solar-eclipse'){
+    const dark=eclipseDark(tickCount);
+    scene.background.set(dark?0x05070f:0x87ceeb);scene.fog.color.copy(scene.background);
+    scene.fog.near=dark?8:45;scene.fog.far=dark?26:90;
+    sun.intensity=dark?.12:1.6;hemi.intensity=dark?.18:.95;headLight.intensity=dark?34:0;
+    if(dark&&playerMesh.meshes[0])headLight.position.copy(playerMesh.meshes[0].position).y=2.4;
+    if(state==='playing')hud()}
   if(mode==='antler-gates'){const open=antlerGateOpen(tickCount);
     gateMat.color.set(open?0x22c55e:0xe63950);gateMat.emissive.set(open?0x14532d:0x7f1d1d);
     gateGroup.scale.y=open?.55:1.15;
     if(state==='playing')hud()}
   if(snake.length){
-    const foggy=mode==='fog'||bull.fog;
+    const foggy=mode==='fog'||bull.fog||(mode==='solar-eclipse'&&eclipseDark(tickCount));
+    const fogR=mode==='solar-eclipse'?2:4;
     for(const tl of tiles){
       const inside=!bull.margin||(tl.userData.x>=bull.margin&&tl.userData.x<=N-1-bull.margin
         &&tl.userData.z>=bull.margin&&tl.userData.z<=N-1-bull.margin);
-      tl.visible=inside&&(!foggy||fogVisible([tl.userData.z,tl.userData.x],[snake[0].z,snake[0].x],4))}
+      tl.visible=inside&&(!foggy||fogVisible([tl.userData.z,tl.userData.x],[snake[0].z,snake[0].x],fogR))}
     if(foggy&&playerMesh.meshes[0])headLight.position.copy(playerMesh.meshes[0].position).y=2.4;
   }
-  if((mode==='intern-snake'||mode==='ai-bullshit'||mode==='autopilot'||mode==='evolve')&&state==='playing')hud();
+  if((mode==='intern-snake'||mode==='ai-bullshit'||mode==='autopilot'||mode==='evolve'||mode==='combo'||mode==='falling-bone')&&state==='playing')hud();
   trailMarkers.forEach((m,i)=>{m.rotation.y=t*(2+i);m.position.y=.5+Math.sin(t*4+i)*.08});
   powerMesh.rotation.y=t*3;powerMesh.position.y=.6+Math.sin(t*4)*.14;
   shieldRing.visible=shield&&state==='playing';

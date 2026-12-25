@@ -6,6 +6,7 @@ Webowy Snake 3D (three.js, jeden `index.html`) od Antler & Paw Labs 🦌🐾
 
 ## Nowości 2026-12-25 🎄
 
+- 🦌 **Tryby debila, runda 3 (razem 258 trybów)** — 🔥 Combo (kości w krótkich odstępach budują mnożnik x2/x3, przerwa zeruje), 🏹 Łowca (jeleń co tick celuje BFS-em w głowę, nie w kość), 🌑 Zaćmienie debila (co 30 ticków ciemność na 10 ticków, widać tylko głowę i jabłko; `?mode=solar-eclipse`, bo swarm zajął `eclipse`), 🍎 Grawitacja kości (jabłko spada co 4 ticki, łap zanim spadnie z areny; `?mode=falling-bone`). Wybór w menu/wyszukiwarce albo `?mode=combo` / `?mode=hunter` — https://antlerpaw.github.io/snake-3d/?mode=hunter
 - 🐝 **SWARM IT x500: +200 trybów (razem 254 — PRZEGONILIŚMY 174 ai-bullshit! 🏆)** — 10 workerów x 20 trybów: pogoda, przeszkody, speedrun, jelenie, chaos/stażysta, noc/mgła, portale/lustra, kości/złoto, święta/puppygirl, hardcore/esport. Parametryczny silnik (prędkość, przeszkody, wrap, mgła, lustro, duch, mnożnik, wzrost, kurczenie, jeleń, złota kość, tarcza, stażysta), katalog `modes-swarm.js`, wyszukiwarka trybów 🔎, wybór np. `?mode=wx-burza` / `?mode=pro-...`. Chaos is a mechanic.
 - 🚀 **SWARM batch: +32 tryby (razem 54/174)** — pogoda jak w ai-bullshit: ❄️ zamieć, ⛈️ burza, 🌍 trzęsienie, 🌋 wulkan, 🌪️ tornado, ☄️ asteroidy, 🌧️ ulewa, 🔥 upał, 🌊 powódź, 🌑 zaćmienie; arena: 🏆 turniej, 🎨 turf war, 👑 król wzgórza, 💥 battle royale, 🏁 wyścig, 🦴 zdobądź kość, ⚔️ pojedynek, ☠️ przetrwanie, 🦌 horda jeleni, 🌟 mistrzostwa; chaos: grawitacja, lodowisko, pole minowe, lasery, czarna dziura, gigant, maleństwo, tęcza, hardcore, zen, pijany wąż, teleporty. Generyczny silnik hazardów 3D, wyszukiwarka trybów w menu 🔎, wybór `?mode=blizzard` / `?mode=tournament` / `?mode=turf-war` itd. — https://antlerpaw.github.io/snake-3d/?mode=volcano
 - 🛸 **Autopilot BFS** — wąż sam jedzie do jabłka (BFS + flood-fill bezpieczeństwa, kara za ślepe zaułki), na arenie z przeszkodami; `?mode=autopilot`. Klawisz **T** włącza/wyłącza autopilota też w innych trybach — https://antlerpaw.github.io/snake-3d/?mode=autopilot
@@ -47,3 +48,7 @@ Tryby debila (`snake-modes.js`, wybór w menu albo `?mode=`):
 - 🧬 AI Bullshit — gra sama mutuje zasady co generację (4 jabłka), log commitów mutacji na ekranie
 - 🛸 Autopilot BFS — wąż sam jedzie do jabłka, T przełącza autopilota w każdym trybie
 - 🦠 Ewolucja — pokolenia autopilota, mutacja wag + selekcja najlepszego
+- 🔥 Combo — mnożnik za szybkie kości, przerwa zeruje serię
+- 🏹 Łowca — jeleń co tick celuje w głowę
+- 🌑 Zaćmienie debila — ciemność co 30 ticków na 10 ticków
+- 🍎 Grawitacja kości — jabłko spada co 4 ticki
