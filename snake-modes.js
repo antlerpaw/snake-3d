@@ -160,3 +160,21 @@ export function phaseActive(tick) {
 export function echoCell(history, tick, delay = 30) {
   return tick >= delay ? history[tick - delay] : null;
 }
+
+// --- Round five: cutting edge does not sleep. ---
+export const MODES_ROUND_FIVE = [
+  { id: "blackout", name: "Blackout", desc: "Lights out except a radius around the head that shrinks with score." },
+  { id: "stampede-snake", name: "Stampede", desc: "A deer herd crosses the board every 30 ticks. Do not be in the lane." },
+  { id: "antler-maze", name: "Antler maze", desc: "Walls regrow into a new maze after every bone." },
+  { id: "boss-deer", name: "Boss deer", desc: "One giant deer hunts the head; survive 200 ticks to win." },
+];
+
+export function blackoutRadius(score) {
+  return Math.max(2, 6 - Math.floor(score / 5));
+}
+export function stampedeLane(tick, N = 16) {
+  return Math.floor(tick / 30) % N;
+}
+export function bossDeerSurvived(tick) {
+  return tick >= 200;
+}

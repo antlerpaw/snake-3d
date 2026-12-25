@@ -5,6 +5,7 @@ A web Snake 3D (three.js, a single `index.html`) by Antler & Paw Labs 🦌🐾
 **Play:** https://antlerpaw.github.io/snake-3d/
 
 ## News 2026-12-25 🎄
+- 🦌 **Debil round five modes** — blackout (light radius shrinks with score), stampede-snake (deer herd crosses every 30 ticks), antler-maze (walls regrow after every bone) and boss-deer (survive the giant deer for 200 ticks), in `snake-modes.js`; signed commit by debil
 - 🦌 **Debil round four modes** — singularity (controls rotate 90° every 25 ticks), swarm-bones (five bones, value decays), phase (walls wrap and tail is harmless in phase windows) and echo (your ghost from 30 ticks ago is solid), in `snake-modes.js`; signed commit by debil, restoring a Verified debil commit after the unsigned cherry-pick
 - 🇬🇧 **English mode IDs** — all 218 Polish mode IDs renamed to English (e.g. `ba-ksiezyc` → `ba-moon-base`, `wx-burza` → `wx-thunderstorm`, `bb-pirat` → `bb-pirates`); old `?mode=` links keep working via aliases in `modes-aliases.js`, catalog regenerated with the new IDs — https://antlerpaw.github.io/snake-3d/?mode=ba-moon-base
 - 🏆 **Cutting-edge meta layer** — local leaderboards (top 5 per mode, stored in your browser), a seeded **📅 Daily Challenge** (`?daily=1`: same mode, arena and apples for everyone that day), **📤 Share Score** (Web Share API with clipboard fallback) and **🏅 12 achievements** (first bite, score milestones, combo master, boss slayer, mode explorer…). Best score lives in the HUD; boards and achievements are in the start menu — https://antlerpaw.github.io/snake-3d/?daily=1
