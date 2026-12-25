@@ -21,3 +21,10 @@ test('mobile renderer stays light', () => {
   assert.match(html, /IS_MOBILE/);
   assert.match(html, /antialias:\s*!IS_MOBILE|antialias:!IS_MOBILE/);
 });
+
+test('rewind buffer does not shadow window.history (bug #222)', () => {
+  assert.doesNotMatch(html, /\blet history\b/);
+  assert.doesNotMatch(html, /(?<!window\.)\bhistory\.replaceState/);
+  assert.match(html, /let rewindHistory=\[\]/);
+  assert.equal((html.match(/window\.history\.replaceState/g) || []).length, 2);
+});

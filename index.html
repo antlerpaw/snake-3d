@@ -700,7 +700,7 @@ function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '
     :mode==='falling-bone'?`🍎 jabłko spada co 4 ticki · rząd ${appleCell.z+1}/${N}`
     :(EXTRA[mode]||isInfiniteId(mode))?`${cfg().hud||''} ${cfg().timer?`⏱️ ${Math.ceil(timeLeft)}s`:''} ${cfg().target?`🎯 ${score}/${cfg().target}`:''} ${mode==='turf-war'?`🟩 terytorium ${turf.size}`:''} ${hazards.length?`⚠️ ${hazards.length}`:''}`:''}
 function reset(keepEvo){
-  history=[];rewinding=false;
+  rewindHistory=[];rewinding=false;
   rng=daily?mulberry32(daily.seed):Math.random;runRecorded=false;goldenEaten=false;comboMax=1;
   snake=[{x:5,z:HALF},{x:4,z:HALF},{x:3,z:HALF}];prevSnake=snake.map(c=>({...c}));recording=[];ghostIdx=0;
   dir={x:1,z:0};nextDir={x:1,z:0};score=0;aiScore=0;acc=0;
@@ -763,7 +763,7 @@ function gameOver(msg){
   $('start').textContent='↻ PLAY AGAIN';$('overlay').style.display='flex';updateBest();
 }
 // ===== Save / load / export / import + time rewind =====
-let history=[],rewinding=false,rewindStart=0,rewoundTicks=0,lastRewindAt=0,rDownAt=0;
+let rewindHistory=[],rewinding=false,rewindStart=0,rewoundTicks=0,lastRewindAt=0,rDownAt=0;
 const HISTORY_CAP=900; // ~2.5 min of ticks at 170ms
 function captureState(){
   return {game:'snake3d',version:1,savedAt:new Date().toISOString(),
@@ -833,7 +833,7 @@ function loadSaveObject(raw){
     SETTINGS.arena=s.arena;saveSettings();
     toast(`📂 Save is on a ${s.arena}×${s.arena} arena — reloading to load it…`);
     setTimeout(()=>location.reload(),450);return true}
-  history=[];rewinding=false;applyState(s);
+  rewindHistory=[];rewinding=false;applyState(s);
   $('overlay').style.display='none';state='paused';
   $('pauseStats').textContent=`📂 Loaded ${MODES[mode]} · 🍎 ${score} · 🐍 ${snake.length} · saved ${s.savedAt.slice(0,16).replace('T',' ')}`;
   $('pause').style.display='flex';sfx('click');
@@ -860,11 +860,11 @@ async function importSaveFile(file){
 }
 function pushHistory(){
   if(state!=='playing')return;
-  history.push(captureState());
-  if(history.length>HISTORY_CAP)history.shift();
+  rewindHistory.push(captureState());
+  if(rewindHistory.length>HISTORY_CAP)rewindHistory.shift();
 }
 function startRewind(){
-  if(!history.length){if(state==='playing')toast('⏪ No time to rewind yet!');return}
+  if(!rewindHistory.length){if(state==='playing')toast('⏪ No time to rewind yet!');return}
   if(state==='over'||state==='paused'){$('overlay').style.display='none';$('pause').style.display='none';state='playing'}
   if(state!=='playing')return;
   rewinding=true;rewindStart=performance.now();rewoundTicks=0;lastRewindAt=0;acc=0;
@@ -873,10 +873,10 @@ function stopRewind(){if(rewinding&&rewoundTicks>0)toast(`⏪ Rewound ${rewoundT
 function rewindStep(now){
   if(now-rewindStart<160||now-lastRewindAt<55)return; // tap R = restart, hold R = rewind
   lastRewindAt=now;
-  const s=history.pop();
+  const s=rewindHistory.pop();
   if(!s){stopRewind();toast('⏪ Start of time reached!');return}
   applyState(s);rewoundTicks++;
-  if(rewoundTicks%10===1)toast(`⏪ Rewinding… ${history.length} ticks of history left`);
+  if(rewoundTicks%10===1)toast(`⏪ Rewinding… ${rewindHistory.length} ticks of history left`);
 }
 
 function aiChoose(){
@@ -1081,7 +1081,7 @@ function selectMode(m){m=resolveMode(m); // old Polish ?mode= IDs keep working
   if(!MODES[m]&&!isInfiniteId(m))m='classic';mode=registerMode(m);daily=null;$('dailyinfo').textContent='';
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===m));
   const d=ALL_DEBIL_MODES.find(x=>x.id===m);$('modedesc').textContent=d?d.desc:(LOCAL_DESC[m]||'');
-  const u=new URL(location.href);u.searchParams.set('mode',m);u.searchParams.delete('daily');history.replaceState(null,'',u);
+  const u=new URL(location.href);u.searchParams.set('mode',m);u.searchParams.delete('daily');window.history.replaceState(null,'',u);
   reset();renderMeta('scores');
 }
 function selectDaily(){
@@ -1091,7 +1091,7 @@ function selectDaily(){
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===mode));
   $('dailyinfo').textContent=`📅 Daily challenge ${date}: ${MODES[mode]} — same seeded arena & apples for everyone today!`;
   $('modedesc').textContent=LOCAL_DESC[mode]||'';
-  const u=new URL(location.href);u.searchParams.set('daily','1');u.searchParams.delete('mode');history.replaceState(null,'',u);
+  const u=new URL(location.href);u.searchParams.set('daily','1');u.searchParams.delete('mode');window.history.replaceState(null,'',u);
   reset();renderMeta('scores');
 }
 async function shareScore(){
