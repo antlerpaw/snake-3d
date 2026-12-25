@@ -11,6 +11,10 @@ addEventListener('error', e => {
   errors.push(`${new Date().toISOString()} ${e.message || 'error'} @ ${e.filename || ''}:${e.lineno || ''}`);
   if (errors.length > 10) errors.shift();
 });
+document.querySelector('canvas')?.addEventListener('webglcontextlost', () => {
+  errors.push(`${new Date().toISOString()} webglcontextlost`);
+  if (errors.length > 10) errors.shift();
+});
 addEventListener('unhandledrejection', e => {
   errors.push(`${new Date().toISOString()} unhandled: ${e.reason && e.reason.message || e.reason}`);
   if (errors.length > 10) errors.shift();

@@ -28,3 +28,10 @@ test('rewind buffer does not shadow window.history (bug #222)', () => {
   assert.match(html, /let rewindHistory=\[\]/);
   assert.equal((html.match(/window\.history\.replaceState/g) || []).length, 2);
 });
+
+test('webgl context loss pauses blind stepping and reloads on restore (autopilot blank bug)', () => {
+  assert.match(html, /webglcontextrestored/);
+  assert.match(html, /if\(contextLost\)return/);
+  const bug = readFileSync(new URL('../bug-report.js', import.meta.url), 'utf8');
+  assert.match(bug, /webglcontextlost/);
+});

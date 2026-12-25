@@ -238,7 +238,9 @@ function makeRenderer(){
     catch(e2){window.__bootError&&window.__bootError('WebGL unavailable: '+(e2.message||e2));throw e2}}
 }
 const renderer=makeRenderer();
-renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();window.__gameBooted=false;window.__bootError&&window.__bootError('WebGL context lost. Reload to keep playing.')});
+let contextLost=false;
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=true;window.__gameBooted=false;window.__bootError&&window.__bootError('WebGL context lost. Reload to keep playing.')});
+renderer.domElement.addEventListener('webglcontextrestored',()=>location.reload());
 renderer.setPixelRatio(SETTINGS.quality==='low'||IS_MOBILE?1:Math.min(devicePixelRatio,SETTINGS.quality==='medium'?1.5:2));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=SETTINGS.quality!=='low'&&!IS_MOBILE;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -1323,6 +1325,7 @@ else selectMode(new URLSearchParams(location.search).get('mode')||'classic');
 if(localStorage.getItem(PENDING_LOAD_KEY)){localStorage.removeItem(PENDING_LOAD_KEY);loadGame()}
 function loop(now){
   requestAnimationFrame(loop);
+  if(contextLost)return; // canvas is blank: never step the game blind (bug: autopilot blank, HUD alive)
   const dt=Math.min(100,now-last);last=now;
   if(state==='replay'&&replayData){
     acc+=dt;const rt=Math.max(40,(replayData.tickMs||170));
