@@ -6,6 +6,7 @@ Webowy Snake 3D (three.js, jeden `index.html`) od Antler & Paw Labs 🦌🐾
 
 ## Nowości 2026-12-25 🎄
 
+- 🧬 **AI Bullshit** — Snake w stylu [jelni/ai-bullshit](https://github.com/jelni/ai-bullshit): LLM „poprawia” zasady gry co generację (4 jabłka; oryginał co 30 min), bez nadzoru człowieka. Mutować może wszystko: prędkość ticka, przeszkody, rozmiar areny, portale, odwrócone sterowanie, duch, wartość jabłka, wzrost, power-upy, stażysta, mgła, długość ogona, kolor nieba, złota kość i tarcza. Licznik generacji w HUD, log commitów mutacji na ekranie, co 3. generacja podwójna mutacja. Wybór w menu albo `?mode=ai-bullshit` — https://antlerpaw.github.io/snake-3d/?mode=ai-bullshit
 - 🦌 **Tryby debila, runda 2** — bramy poroża (otwierają się i zamykają co 6 ticków), mgła nad lasem (widać promień 4, jabłko świeci), szlak kości (kości w kolejności, bonus za serię) i tryb stażysty (co 9 ticków frankenstein-jr losowo skręca wężem); wybór `?mode=antler-gates` / `?mode=fog` / `?mode=bone-trail` / `?mode=intern-snake`
 
 - 👑 **Boss jeleń** — wielki jeleń goni twoją głowę; każde 5 jabłek łamie mu poroże, 3 trafienia = wygrana, przy 1 HP przyspiesza
@@ -37,3 +38,4 @@ Tryby debila (`snake-modes.js`, wybór w menu albo `?mode=`):
 - 🌫️ Mgła nad lasem — widać tylko promień 4 od głowy, jabłko świeci w mgle
 - 🦴 Szlak kości — zbieraj kości w kolejności, bonus za serię bez błędu
 - 🧑‍🎓 Tryb stażysty — co 9 ticków frankenstein-jr losowo zmienia kierunek węża
+- 🧬 AI Bullshit — gra sama mutuje zasady co generację (4 jabłka), log commitów mutacji na ekranie
