@@ -142,8 +142,8 @@ import {resolveMode} from './modes-aliases.js';
 import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
 const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES,...BATCH_C_MODES,...BATCH_E_MODES,...BATCH_D_MODES};
 const cfg=()=>EXTRA[mode]||{};
-import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
-const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO,...MODES_ROUND_THREE];
+import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,MODES_ROUND_FOUR,MODES_ROUND_FIVE,MODES_SWARM,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
+const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO,...MODES_ROUND_THREE,...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM];
 const SETTINGS=(()=>{try{const s={speed:1,arena:21,quality:'high',ghost:true,...JSON.parse(localStorage.getItem('snake3d-settings')||'{}')};
   if(![21,25,31].includes(s.arena))s.arena=21;if(!['low','medium','high'].includes(s.quality))s.quality='high';
   s.speed=Math.min(2,Math.max(.5,+s.speed||1));return s}catch(e){return{speed:1,arena:21,quality:'high',ghost:true}}})();
@@ -360,6 +360,7 @@ const MODES={classic:'🌿 Classic',speed:'⚡ Speed',walls:'🧱 Walls',ai:'�
  boss:'👑 Boss Deer','day-night':'🌗 Day / Night',powerups:'⭐ Power-ups',mirror:'🪞 Reversed Controls',
  'antler-gates':'🦌 Antler Gates',fog:'🌫️ Foggy Forest','bone-trail':'🦴 Bone Trail','intern-snake':'🧑‍🎓 Intern Mode','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 BFS Autopilot',evolve:'🦠 Evolution',combo:'🔥 Combo',hunter:'🏹 Hunter','solar-eclipse':"🌑 debil's Eclipse",'falling-bone':'🍎 Bone Gravity',versus:'👥 2 Players (Split Controls)'};
 for(const[k,v]of Object.entries(EXTRA))MODES[k]=v.label;
+for(const d of [...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM])if(!MODES[d.id])MODES[d.id]='🦌 '+d.name;
 const LOCAL_DESC={classic:'Classic Snake 3D: eat apples, grow, avoid walls and your own tail.',
  speed:'Faster every apple. Reflexes decide.',walls:'Arena full of obstacle walls.',
  ai:'A purple flood-fill AI snake rivals you for apples.',forest:'Deer forest: more trees every level.',
@@ -383,6 +384,7 @@ const LOCAL_DESC={classic:'Classic Snake 3D: eat apples, grow, avoid walls and y
  'falling-bone':'The apple falls one row every 4 ticks; catch it before it drops off the arena.',
  versus:'Local 2-player duel on one keyboard: Player 1 (green) uses WASD, Player 2 (purple) uses the arrow keys. Eat apples, grow, and make the other snake crash — walls, tails and head-on collisions all count.'};
 for(const[k,v]of Object.entries(EXTRA))LOCAL_DESC[k]=v.desc;
+for(const d of [...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM])if(!LOCAL_DESC[d.id])LOCAL_DESC[d.id]=d.desc;
 function toast(s){const t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast._h);toast._h=setTimeout(()=>t.style.opacity=0,1300)}
 function occupied(c,ignoreAi){
   if(snake.some(s=>s.x===c.x&&s.z===c.z))return true;

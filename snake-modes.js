@@ -182,7 +182,7 @@ export function bossDeerSurvived(tick) {
 // --- Swarm rounds: czlowiek said swarm the fuck out of this. ---
 export const MODES_SWARM = [
   { id: "nebula", name: "Nebula", desc: "Bones drift like stars toward the nearest gravity well.", tickMod: 5, intensity: 1 },
-  { id: "volcano", name: "Volcano", desc: "Lava tiles erupt every 40 ticks; the floor is briefly honest.", tickMod: 6, intensity: 2 },
+  { id: "volcano-swarm", name: "Volcano swarm", desc: "Lava tiles erupt every 40 ticks; the floor is briefly honest.", tickMod: 6, intensity: 2 },
   { id: "tide", name: "Tide", desc: "Water rises from the bottom, shrinking safe rows each cycle.", tickMod: 7, intensity: 3 },
   { id: "aurora", name: "Aurora", desc: "Colors cycle and only matching-color bones score double.", tickMod: 8, intensity: 4 },
   { id: "monsoon", name: "Monsoon", desc: "Rain pushes the snake sideways every 6 ticks.", tickMod: 9, intensity: 5 },
@@ -191,7 +191,7 @@ export const MODES_SWARM = [
   { id: "jungle", name: "Jungle", desc: "Vines grow walls that rot away after 50 ticks.", tickMod: 12, intensity: 3 },
   { id: "cave", name: "Cave", desc: "Darkness with sonar pings revealing bones briefly.", tickMod: 13, intensity: 4 },
   { id: "reef", name: "Reef", desc: "Currents rotate the board's drift direction.", tickMod: 14, intensity: 5 },
-  { id: "storm", name: "Storm", desc: "Lightning strikes random rows with a 5-tick warning.", tickMod: 15, intensity: 1 },
+  { id: "storm-swarm", name: "Storm swarm", desc: "Lightning strikes random rows with a 5-tick warning.", tickMod: 15, intensity: 1 },
   { id: "eclipse-swarm", name: "Eclipse swarm", desc: "Dark phases get longer every cycle.", tickMod: 16, intensity: 2 },
   { id: "meteor", name: "Meteor", desc: "Meteors land as temporary walls.", tickMod: 17, intensity: 3 },
   { id: "bloom", name: "Bloom", desc: "Flowers bloom into bonus bones, then wilt.", tickMod: 18, intensity: 4 },

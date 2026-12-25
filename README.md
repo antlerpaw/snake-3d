@@ -5,6 +5,7 @@ A web Snake 3D (three.js, a single `index.html`) by Antler & Paw Labs 🦌🐾
 **Play:** https://antlerpaw.github.io/snake-3d/
 
 ## News 2026-12-25 🎄
+- 📖 **README audit (507 modes)** — debil rounds four/five and his 40 swarm modes are now wired into the menu/search and the full English catalog below (they were only in `snake-modes.js` before); catalog regenerated from all mode files. House rule: **every update updates this README** (News entry + catalog regen).
 - 👥 **2 Players + Replay/Ghost + Settings** — local split-controls duel (`?mode=versus`: 🟢 Player 1 WASD vs 🟣 Player 2 arrow keys, head-on goes to the longer snake), every run is recorded: **👻 Watch Replay** plays it back and your best run per mode races you as a translucent ghost rival, plus ⚙️ settings for speed (0.7×–2×), arena size (21×21 / 25×25 / 31×31) and quality (pixel ratio + shadows), all persisted — https://antlerpaw.github.io/snake-3d/?mode=versus
 - 🦌 **Debil swarm batch** — 40 themed swarm modes in `snake-modes.js` (nebula, volcano, tide, aurora, monsoon, migration, rut, fawn, pack, solstice, wormhole, mirror-maze and 28 more, each with tick modifier and intensity scaling); signed commit by debil
 - 🐝 **SWARM batch D: +50 modes (458 total)** — event horizon, deep sea, neon district, orbital station, haunted manor, sky fortress, cyber arena, dragon peak, clockwork city, spaceport, quantum garden, antler sanctum and the flagship Cutting Edge II; catalog in `modes-batch-d.js`, pick e.g. `?mode=bd-event-horizon` / `?mode=bd-cutting-edge-2` — https://antlerpaw.github.io/snake-3d/?mode=bd-cutting-edge-2
@@ -66,7 +67,7 @@ debil's modes (`snake-modes.js`, pick in the menu or via `?mode=`):
 - 🌑 debil's Eclipse — darkness for 10 ticks every 30 ticks
 - 🍎 Bone Gravity — the apple falls every 4 ticks
 
-## 📖 Mode catalog (459 — all explained)
+## 📖 Mode catalog (507 — all explained)
 
 Like in ai-bullshit: every mode has a name, a description of how it works, and its parameters. Click a name to play, or use the 🔎 search in the game menu.
 
@@ -531,3 +532,51 @@ Like in ai-bullshit: every mode has a name, a description of how it works, and i
 | 457 | [⏳ Chrono Vault](https://antlerpaw.github.io/snake-3d/?mode=bd-chrono-vault) | `bd-chrono-vault` | Time fog, mirror clocks and golden seconds. _(tick 106 ms, 13 obstacles, fog, apple +3, growth +2, shrinking arena, golden bones, shield)_ |
 | 458 | [🦌 Antler Sanctum](https://antlerpaw.github.io/snake-3d/?mode=bd-antler-sanctum) | `bd-antler-sanctum` | Sacred deer, antler obstacles and golden offerings. _(tick 119 ms, walls wrap (portals), golden bones)_ |
 | 459 | [🔪 Cutting Edge II](https://antlerpaw.github.io/snake-3d/?mode=bd-cutting-edge-2) | `bd-cutting-edge-2` | Everything at once, faster: portals, fog, ghost, deer, gold, shield, intern, shrink. _(tick 60 ms, 12 obstacles, walls wrap (portals), fog, ghost (passes through tail), apple +3, growth +1, shrinking arena, deer opponent, golden bones, shield, intern turns)_ |
+| 460 | [🦌 Singularity](https://antlerpaw.github.io/snake-3d/?mode=singularity) | `singularity` | Controls rotate 90 degrees every 25 ticks. North is a rumor. _(debil round/swarm)_ |
+| 461 | [🦌 Swarm bones](https://antlerpaw.github.io/snake-3d/?mode=swarm-bones) | `swarm-bones` | Five bones at once, each worth less the longer it sits. _(debil round/swarm)_ |
+| 462 | [🦌 Phase shift](https://antlerpaw.github.io/snake-3d/?mode=phase) | `phase` | Every 20 ticks the snake phases: walls wrap, tail is harmless, for 5 ticks. _(debil round/swarm)_ |
+| 463 | [🦌 Echo snake](https://antlerpaw.github.io/snake-3d/?mode=echo) | `echo` | Your ghost from 30 ticks ago is solid. Do not meet yourself. _(debil round/swarm)_ |
+| 464 | [🦌 Blackout](https://antlerpaw.github.io/snake-3d/?mode=blackout) | `blackout` | Lights out except a radius around the head that shrinks with score. _(debil round/swarm)_ |
+| 465 | [🦌 Stampede](https://antlerpaw.github.io/snake-3d/?mode=stampede-snake) | `stampede-snake` | A deer herd crosses the board every 30 ticks. Do not be in the lane. _(debil round/swarm)_ |
+| 466 | [🦌 Antler maze](https://antlerpaw.github.io/snake-3d/?mode=antler-maze) | `antler-maze` | Walls regrow into a new maze after every bone. _(debil round/swarm)_ |
+| 467 | [🦌 Boss deer](https://antlerpaw.github.io/snake-3d/?mode=boss-deer) | `boss-deer` | One giant deer hunts the head; survive 200 ticks to win. _(debil round/swarm)_ |
+| 468 | [🦌 Nebula](https://antlerpaw.github.io/snake-3d/?mode=nebula) | `nebula` | Bones drift like stars toward the nearest gravity well. _(debil round/swarm, tick modifier 5, intensity 1)_ |
+| 469 | [🦌 Volcano swarm](https://antlerpaw.github.io/snake-3d/?mode=volcano-swarm) | `volcano-swarm` | Lava tiles erupt every 40 ticks; the floor is briefly honest. _(debil round/swarm, tick modifier 6, intensity 2)_ |
+| 470 | [🦌 Tide](https://antlerpaw.github.io/snake-3d/?mode=tide) | `tide` | Water rises from the bottom, shrinking safe rows each cycle. _(debil round/swarm, tick modifier 7, intensity 3)_ |
+| 471 | [🦌 Aurora](https://antlerpaw.github.io/snake-3d/?mode=aurora) | `aurora` | Colors cycle and only matching-color bones score double. _(debil round/swarm, tick modifier 8, intensity 4)_ |
+| 472 | [🦌 Monsoon](https://antlerpaw.github.io/snake-3d/?mode=monsoon) | `monsoon` | Rain pushes the snake sideways every 6 ticks. _(debil round/swarm, tick modifier 9, intensity 5)_ |
+| 473 | [🦌 Desert](https://antlerpaw.github.io/snake-3d/?mode=desert) | `desert` | Heat drains score unless you keep eating. _(debil round/swarm, tick modifier 10, intensity 1)_ |
+| 474 | [🦌 Glacier](https://antlerpaw.github.io/snake-3d/?mode=glacier) | `glacier` | Ice expands from corners, one ring per bone. _(debil round/swarm, tick modifier 11, intensity 2)_ |
+| 475 | [🦌 Jungle](https://antlerpaw.github.io/snake-3d/?mode=jungle) | `jungle` | Vines grow walls that rot away after 50 ticks. _(debil round/swarm, tick modifier 12, intensity 3)_ |
+| 476 | [🦌 Cave](https://antlerpaw.github.io/snake-3d/?mode=cave) | `cave` | Darkness with sonar pings revealing bones briefly. _(debil round/swarm, tick modifier 13, intensity 4)_ |
+| 477 | [🦌 Reef](https://antlerpaw.github.io/snake-3d/?mode=reef) | `reef` | Currents rotate the board's drift direction. _(debil round/swarm, tick modifier 14, intensity 5)_ |
+| 478 | [🦌 Storm swarm](https://antlerpaw.github.io/snake-3d/?mode=storm-swarm) | `storm-swarm` | Lightning strikes random rows with a 5-tick warning. _(debil round/swarm, tick modifier 15, intensity 1)_ |
+| 479 | [🦌 Eclipse swarm](https://antlerpaw.github.io/snake-3d/?mode=eclipse-swarm) | `eclipse-swarm` | Dark phases get longer every cycle. _(debil round/swarm, tick modifier 16, intensity 2)_ |
+| 480 | [🦌 Meteor](https://antlerpaw.github.io/snake-3d/?mode=meteor) | `meteor` | Meteors land as temporary walls. _(debil round/swarm, tick modifier 17, intensity 3)_ |
+| 481 | [🦌 Bloom](https://antlerpaw.github.io/snake-3d/?mode=bloom) | `bloom` | Flowers bloom into bonus bones, then wilt. _(debil round/swarm, tick modifier 18, intensity 4)_ |
+| 482 | [🦌 Frostbite](https://antlerpaw.github.io/snake-3d/?mode=frostbite) | `frostbite` | Speed drops unless you eat warm bones. _(debil round/swarm, tick modifier 19, intensity 5)_ |
+| 483 | [🦌 Wildfire](https://antlerpaw.github.io/snake-3d/?mode=wildfire) | `wildfire` | Fire spreads across tiles behind you. _(debil round/swarm, tick modifier 20, intensity 1)_ |
+| 484 | [🦌 Quicksand](https://antlerpaw.github.io/snake-3d/?mode=quicksand) | `quicksand` | Slow tiles sink you if you linger. _(debil round/swarm, tick modifier 21, intensity 2)_ |
+| 485 | [🦌 Rapids](https://antlerpaw.github.io/snake-3d/?mode=rapids) | `rapids` | River lanes carry the snake downstream. _(debil round/swarm, tick modifier 5, intensity 3)_ |
+| 486 | [🦌 Summit](https://antlerpaw.github.io/snake-3d/?mode=summit) | `summit` | Altitude rises; controls get heavier each bone. _(debil round/swarm, tick modifier 6, intensity 4)_ |
+| 487 | [🦌 Abyss](https://antlerpaw.github.io/snake-3d/?mode=abyss) | `abyss` | The center is a pit that grows with score. _(debil round/swarm, tick modifier 7, intensity 5)_ |
+| 488 | [🦌 Harvest](https://antlerpaw.github.io/snake-3d/?mode=harvest) | `harvest` | Seasonal bones worth triple for 30 ticks. _(debil round/swarm, tick modifier 8, intensity 1)_ |
+| 489 | [🦌 Migration](https://antlerpaw.github.io/snake-3d/?mode=migration) | `migration` | Deer lanes sweep the board in formation. _(debil round/swarm, tick modifier 9, intensity 2)_ |
+| 490 | [🦌 Rut](https://antlerpaw.github.io/snake-3d/?mode=rut) | `rut` | Deer charge lanes telegraphed by antler marks. _(debil round/swarm, tick modifier 10, intensity 3)_ |
+| 491 | [🦌 Fawn](https://antlerpaw.github.io/snake-3d/?mode=fawn) | `fawn` | A fawn follows you; protect it from walls. _(debil round/swarm, tick modifier 11, intensity 4)_ |
+| 492 | [🦌 Pack](https://antlerpaw.github.io/snake-3d/?mode=pack) | `pack` | Puppygirls herd bones toward you, badly. _(debil round/swarm, tick modifier 12, intensity 5)_ |
+| 493 | [🦌 Den](https://antlerpaw.github.io/snake-3d/?mode=den) | `den` | Return bones to the den to bank points. _(debil round/swarm, tick modifier 13, intensity 1)_ |
+| 494 | [🦌 Trail](https://antlerpaw.github.io/snake-3d/?mode=trail) | `trail` | Your scent trail attracts deer opponents. _(debil round/swarm, tick modifier 14, intensity 2)_ |
+| 495 | [🦌 Antler rain](https://antlerpaw.github.io/snake-3d/?mode=antler-rain) | `antler-rain` | Antlers fall as spikes with shadows first. _(debil round/swarm, tick modifier 15, intensity 3)_ |
+| 496 | [🦌 Moonlight](https://antlerpaw.github.io/snake-3d/?mode=moonlight) | `moonlight` | Only moonlit tiles are safe at night phase. _(debil round/swarm, tick modifier 16, intensity 4)_ |
+| 497 | [🦌 Dawn](https://antlerpaw.github.io/snake-3d/?mode=dawn) | `dawn` | Sunrise expands safe light from the east. _(debil round/swarm, tick modifier 17, intensity 5)_ |
+| 498 | [🦌 Dusk](https://antlerpaw.github.io/snake-3d/?mode=dusk) | `dusk` | Sunset shrinks safe light from the west. _(debil round/swarm, tick modifier 18, intensity 1)_ |
+| 499 | [🦌 Solstice](https://antlerpaw.github.io/snake-3d/?mode=solstice) | `solstice` | Longest day: double speed, double score. _(debil round/swarm, tick modifier 19, intensity 2)_ |
+| 500 | [🦌 Equinox](https://antlerpaw.github.io/snake-3d/?mode=equinox) | `equinox` | Balance: every bone flips day and night. _(debil round/swarm, tick modifier 20, intensity 3)_ |
+| 501 | [🦌 Comet](https://antlerpaw.github.io/snake-3d/?mode=comet) | `comet` | A comet bone streaks across; catch the tail. _(debil round/swarm, tick modifier 21, intensity 4)_ |
+| 502 | [🦌 Orbit](https://antlerpaw.github.io/snake-3d/?mode=orbit) | `orbit` | Bones orbit the center; time your intercept. _(debil round/swarm, tick modifier 5, intensity 5)_ |
+| 503 | [🦌 Gravity well](https://antlerpaw.github.io/snake-3d/?mode=gravity-well) | `gravity-well` | A well bends your turns toward it. _(debil round/swarm, tick modifier 6, intensity 1)_ |
+| 504 | [🦌 Wormhole](https://antlerpaw.github.io/snake-3d/?mode=wormhole) | `wormhole` | Paired holes relocate you and flip direction. _(debil round/swarm, tick modifier 7, intensity 2)_ |
+| 505 | [🦌 Timeslip](https://antlerpaw.github.io/snake-3d/?mode=timeslip) | `timeslip` | Every 50 ticks you replay your last 10 moves. _(debil round/swarm, tick modifier 8, intensity 3)_ |
+| 506 | [🦌 Echo chamber](https://antlerpaw.github.io/snake-3d/?mode=echo-chamber) | `echo-chamber` | Two echo snakes from different delays. _(debil round/swarm, tick modifier 9, intensity 4)_ |
+| 507 | [🦌 Mirror maze](https://antlerpaw.github.io/snake-3d/?mode=mirror-maze) | `mirror-maze` | A mirrored snake moves opposite; both can die. _(debil round/swarm, tick modifier 10, intensity 5)_ |
