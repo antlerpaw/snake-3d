@@ -1,26 +1,31 @@
 # Snake 3D 🐍🦌
 
 [![CI](https://github.com/antlerpaw/snake-3d/actions/workflows/ci.yml/badge.svg)](https://github.com/antlerpaw/snake-3d/actions/workflows/ci.yml)
-[![Modes](https://img.shields.io/badge/modes-507-brightgreen)](#-mode-catalog-507--all-explained)
+[![Modes](https://img.shields.io/badge/modes-3%2C686%2C907-brightgreen)](#-mode-catalog-507-handcrafted--3686400-generated--all-explained)
 [![Play](https://img.shields.io/badge/play-GitHub%20Pages-blue)](https://antlerpaw.github.io/snake-3d/)
 [![No build step](https://img.shields.io/badge/build-none%20%28three.js%29-lightgrey)](#-development)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](#-credits)
 
-**507 modes. One snake. Zero build step.** ✨
+**3,686,907 modes. One snake. Zero build step.** ✨
 
 Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) — a
 three.js arena with deer, bones, portals, weather, bosses and an intern who
-occasionally steers for you. Every mode is explained in the
-[catalog](#-mode-catalog-507--all-explained) below, searchable in-game, and
-deep-linkable with `?mode=`.
+occasionally steers for you. **507 handcrafted modes** plus the ♾️ **Infinite
+Engine**: **3,686,400 generated modes** (3,686,907 total), every one explained
+in the [catalog](#-mode-catalog-507-handcrafted--3686400-generated--all-explained)
+below, searchable in-game by mechanics, and deep-linkable with `?mode=`.
 
 ### ▶️ [Play now](https://antlerpaw.github.io/snake-3d/) · [📅 Daily Challenge](https://antlerpaw.github.io/snake-3d/?daily=1) · [👥 2 Players](https://antlerpaw.github.io/snake-3d/?mode=versus) · [🧬 Mutation Engine](https://antlerpaw.github.io/snake-3d/?mode=mutation-engine)
 
 ## ✨ Features
 
-- 🐍 **507 modes** — classic, speed, walls, boss deer, day/night, portals,
-  weather disasters, arena tournaments, chaos, Christmas, hardcore esports
-  and hundreds of themed parametric modes. Search 🔎 in the menu or link
+- 🐍 **3,686,907 modes** — 507 handcrafted (classic, speed, walls, boss deer,
+  day/night, portals, weather disasters, arena tournaments, chaos, Christmas,
+  hardcore esports…) plus ♾️ **Infinite Engine**: 3,686,400 virtual modes
+  generated combinatorially from hazard x speed x obstacles x apple value x
+  growth x goal x rival x chaos x 64 flag subsets, decoded on demand from IDs
+  like `inf-2k4f9` at zero repo bloat. Search 🔎 by mechanics
+  (`ludicrous laser boss mirror`), roll 🎲 Random Infinite Mode, or link
   straight to any of them with `?mode=<id>`.
 - 👥 **2-player split controls** — Player 1 (green) on WASD vs Player 2
   (purple) on arrow keys, one keyboard, shared apples, head-on goes to the
@@ -62,13 +67,14 @@ deep-linkable with `?mode=`.
 | **T** | Toggle A\* autopilot |
 | **C** | Cycle camera (orbit / top / follow / cinematic) |
 | **M** | Mute / unmute sound |
-| 🔎 search in the menu | Filter 507 modes by name or ID |
+| 🔎 search in the menu | Filter 507 handcrafted modes + search 3,686,400 generated modes by mechanics (e.g. `fog golden deer`) |
 | `?mode=<id>` · `?daily=1` | Deep-link a mode or the daily challenge |
 
 Old mode links keep working: renamed IDs resolve through
 `modes-aliases.js` and rewrite to the current English ID.
 
 ## News 2026-12-25 🎄
+- ♾️ **Infinite Engine: 3,686,907 modes (GOTY push)** — 507 handcrafted modes plus **3,686,400 generated virtual modes** (`modes-infinite.js`): every ID like `inf-2k4f9` encodes one tuple across hazard (10) x speed (5) x obstacles (4) x apple value (3) x growth (2) x goal (4) x rival (4) x chaos (3) x flag subsets (64), decoded on demand into a normal parametric config — deep-linkable, searchable by mechanics in the menu, saveable, leaderboarded, zero repo bloat. Balance guardrails keep every tuple playable; 🎲 Random Infinite Mode rolls one for you. Tests in `tests/infinite.test.mjs` — https://antlerpaw.github.io/snake-3d/?mode=inf-93ci
 - 💾 **Save/load, time rewind, skins & themes** — **💾 Save Game / 📂 Load Game** (also **Ctrl+S / Ctrl+O**, and in the pause menu) snapshot the full run (mode, snake, AI, deer, hazards, mutations, score…) to localStorage; **⬇️ Export / ⬆️ Import** move the save between devices as JSON (validated on import, arena-size mismatches auto-reload into the right arena). **Hold R** (or the ⏪ Rewind button) rewinds time tick by tick through up to 900 ticks of history — even back from death into a new timeline; a quick tap of R still restarts. New ⚙️ pickers: 8 snake skins (🎀 Puppygirl Pink, 🦴 Golden Bone, 🌌 Galaxy…) and 8 arena themes (🌃 Neon Night, 🌅 Sunset, 🍭 Candy Kingdom, 🕳️ The Void…), both persisted. Pure logic in `snake-save.js`, tests in `tests/save.test.mjs` — https://antlerpaw.github.io/snake-3d/
 - 📚 **README overhaul** — hero, feature tour, controls, architecture, development and roadmap sections; the Mutation Engine mode got its new name (`?mode=mutation-engine`). Every mode still explained in the full catalog below.
 - 🛸 **Depth update: A* autopilot, dynamic portals, real weather** — the autopilot now pathfinds with **A*** and only takes the apple after simulating the eat and **verifying the head can still reach the tail** (otherwise it stalls safely; HUD shows ✅ verified / 🛡️ stalling); **dynamic portal pairs** spawn and relocate in portal/wrap modes (step in one glowing ring, exit its twin — the autopilot routes through them too); **blizzard** drifts grow in clusters and melt, never sealing off the apple, and **storm** lightning columns are telegraphed in yellow before they strike, always with an escape gap. Pure logic in `snake-depth.js`, unit tests in `tests/depth.test.mjs` — https://antlerpaw.github.io/snake-3d/?mode=autopilot
@@ -134,9 +140,29 @@ debil's modes (`snake-modes.js`, pick in the menu or via `?mode=`):
 - 🌑 debil's Eclipse — darkness for 10 ticks every 30 ticks
 - 🍎 Bone Gravity — the apple falls every 4 ticks
 
-## 📖 Mode catalog (507 — all explained)
+## 📖 Mode catalog (507 handcrafted + 3,686,400 generated — all explained)
 
-Every mode has a name, a description of how it works, and its parameters. Click a name to play, or use the 🔎 search in the game menu.
+Every handcrafted mode has a name, a description of how it works, and its parameters. Click a name to play, or use the 🔎 search in the game menu.
+
+### ♾️ Infinite Engine: 3,686,400 generated modes
+
+On top of the 507 handcrafted modes below, the **Infinite Engine** (`modes-infinite.js`) generates **3,686,400 virtual modes** combinatorially — **3,686,907 modes total**. Nothing is stored per-mode: an ID like `inf-2k4f9` encodes one tuple across the mechanic axes and is decoded on demand into a normal parametric config, so every generated mode is deep-linkable, searchable, saveable and leaderboarded like a handcrafted one.
+
+| Axis | Options |
+|---|---|
+| Hazard | calm, blizzard, storm, lava, wildfire, downpour, vortex, meteor, minefield, laser (10) |
+| Speed | chill 200 ms, steady 165, brisk 140, turbo 118, ludicrous 98 (5) |
+| Obstacles | 0 / 5 / 10 / 16 (4) |
+| Apple value | +1 / +2 / +3 (3) |
+| Growth | +0 score attack / +2 per apple (2) |
+| Goal | endless, sprint 10 in 90 s, sprint 20 in 90 s, marathon 35 in 120 s (4) |
+| Rival | solo, AI rival, deer chase, boss deer (4) |
+| Chaos | pure, intern turns, shrinking arena (3) |
+| Flags | any subset of portals/wrap, fog, reversed controls, ghost tail, golden bones, shield (64) |
+
+10 x 5 x 4 x 3 x 2 x 4 x 4 x 3 x 64 = **3,686,400**. Balance guardrails keep every tuple playable (hazard density scales with crowding/speed; reversed-controls + intern gets a tick floor). Search the virtual catalog by mechanics in the menu (try `ludicrous laser boss mirror`), roll 🎲 Random Infinite Mode, or deep-link any ID, e.g. [inf-0](https://antlerpaw.github.io/snake-3d/?mode=inf-0), [inf-93ci](https://antlerpaw.github.io/snake-3d/?mode=inf-93ci) (#424242), [inf-58xd](https://antlerpaw.github.io/snake-3d/?mode=inf-58xd).
+
+### 🖐️ Handcrafted modes (507)
 
 | # | Mode | ID | How it works |
 |---|---|---|---|

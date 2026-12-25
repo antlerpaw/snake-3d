@@ -81,7 +81,9 @@
 <div id="overlay"><div class="card">
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Eat apples, grow long, don't bite your tail.<br>Controls: WASD / arrows / swipe / buttons. P pause, tap R restart, <b>hold R to rewind time</b>, T autopilot.</p>
-  <input id="modesearch" placeholder="🔎 Search modes… (507 modes)">
+  <input id="modesearch" placeholder="🔎 Search 3,686,907 modes… try: ludicrous laser boss mirror">
+  <p id="infinfo">♾️ <b>Infinite Engine:</b> 507 handcrafted + 3,686,400 generated modes. Search by mechanics, or roll one: <button id="infbtn" type="button">🎲 Random Infinite Mode</button></p>
+  <div class="modes" id="infresults" style="display:none"></div>
   <div class="modes" id="modes">
     <button data-mode="classic" class="sel">🌿 Classic</button>
     <button data-mode="speed">⚡ Speed</button>
@@ -149,11 +151,13 @@ import {BATCH_C_MODES} from './modes-batch-c.js';
 import {BATCH_D_MODES} from './modes-batch-d.js';
 import {BATCH_E_MODES} from './modes-batch-e.js';
 import {resolveMode} from './modes-aliases.js';
+import {INFINITE_COUNT,isInfiniteId,infiniteModeById,randomInfiniteId,searchInfinite} from './modes-infinite.js';
 import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
 import {SKINS,THEMES,SAVE_KEY,PENDING_LOAD_KEY,validateSave} from './snake-save.js';
 import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
 const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES,...BATCH_C_MODES,...BATCH_E_MODES,...BATCH_D_MODES};
-const cfg=()=>EXTRA[mode]||{};
+let infCache={id:null,cfg:null};
+const cfg=()=>EXTRA[mode]||(isInfiniteId(mode)?(infCache.id===mode?infCache.cfg:(infCache={id:mode,cfg:infiniteModeById(mode)}).cfg):{});
 import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,MODES_ROUND_FOUR,MODES_ROUND_FIVE,MODES_SWARM,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
 const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO,...MODES_ROUND_THREE,...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM];
 const SETTINGS=(()=>{try{const s={speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest',...JSON.parse(localStorage.getItem('snake3d-settings')||'{}')};
@@ -450,6 +454,9 @@ const LOCAL_DESC={classic:'Classic Snake 3D: eat apples, grow, avoid walls and y
  versus:'Local 2-player duel on one keyboard: Player 1 (green) uses WASD, Player 2 (purple) uses the arrow keys. Eat apples, grow, and make the other snake crash — walls, tails and head-on collisions all count.'};
 for(const[k,v]of Object.entries(EXTRA))LOCAL_DESC[k]=v.desc;
 for(const d of [...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM])if(!LOCAL_DESC[d.id])LOCAL_DESC[d.id]=d.desc;
+const HAND_MODE_COUNT=Object.keys(MODES).length;
+const TOTAL_MODE_COUNT=HAND_MODE_COUNT+INFINITE_COUNT;
+function registerMode(m){if(isInfiniteId(m)&&!MODES[m]){const c=infiniteModeById(m);MODES[m]=c.label;LOCAL_DESC[m]=c.desc}return m}
 function toast(s){const t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast._h);toast._h=setTimeout(()=>t.style.opacity=0,1300)}
 function occupied(c,ignoreAi){
   if(snake.some(s=>s.x===c.x&&s.z===c.z))return true;
@@ -596,7 +603,7 @@ function die(msg){
     dir={x:1,z:0};nextDir={x:1,z:0};placeApple();hud();return}
   gameOver(msg)}
 function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '+snake.length;
-  $('modepill').textContent=MODES[mode];$('ai').style.display=(mode==='ai'||mode==='versus')?'':'none';$('ai').textContent=(mode==='versus'?'🟣 P2 🍎 ':'🤖 🍎 ')+aiScore;
+  $('modepill').textContent=MODES[mode];$('ai').style.display=(mode==='ai'||mode==='versus'||cfg().ai)?'':'none';$('ai').textContent=(mode==='versus'?'🟣 P2 🍎 ':'🤖 🍎 ')+aiScore;
   $('extra').textContent=mode==='versus'?`🟢 P1 WASD 🍎 ${score} · 🟣 P2 arrows 🍎 ${aiScore}`
     :mode==='speedrun'?`⏱️ ${Math.ceil(timeLeft)}s · ${score}/10`
     :mode==='forest'?`🌲 poziom ${levelForScore(score)}`
@@ -618,7 +625,7 @@ function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '
     :mode==='hunter'?'🏹 the hunter deer targets your head every tick!'
     :mode==='solar-eclipse'?(eclipseDark(tickCount)?'🌑 ECLIPSE — only head & apple visible':`☀️ jasno · zaćmienie za ${30-tickCount%40} ticków`)
     :mode==='falling-bone'?`🍎 jabłko spada co 4 ticki · rząd ${appleCell.z+1}/${N}`
-    :EXTRA[mode]?`${cfg().hud||''} ${cfg().timer?`⏱️ ${Math.ceil(timeLeft)}s`:''} ${cfg().target?`🎯 ${score}/${cfg().target}`:''} ${mode==='turf-war'?`🟩 terytorium ${turf.size}`:''} ${hazards.length?`⚠️ ${hazards.length}`:''}`:''}
+    :(EXTRA[mode]||isInfiniteId(mode))?`${cfg().hud||''} ${cfg().timer?`⏱️ ${Math.ceil(timeLeft)}s`:''} ${cfg().target?`🎯 ${score}/${cfg().target}`:''} ${mode==='turf-war'?`🟩 terytorium ${turf.size}`:''} ${hazards.length?`⚠️ ${hazards.length}`:''}`:''}
 function reset(keepEvo){
   history=[];rewinding=false;
   rng=daily?mulberry32(daily.seed):Math.random;runRecorded=false;goldenEaten=false;comboMax=1;
@@ -699,8 +706,8 @@ function captureState(){
     skin:SETTINGS.skin,theme:SETTINGS.theme};
 }
 function applyState(s){
-  mode=MODES[s.mode]?s.mode:'classic';
-  daily=s.daily?dailyChallenge(s.daily,Object.keys(MODES)):null;
+  mode=(MODES[s.mode]||isInfiniteId(s.mode))?registerMode(s.mode):'classic';
+  daily=s.daily?dailyChallenge(s.daily,Object.keys(MODES).filter(id=>!isInfiniteId(id))):null;
   score=s.score;aiScore=s.aiScore;snake=s.snake.map(c=>({...c}));aiSnake=s.aiSnake.map(c=>({...c}));
   prevSnake=snake.map(c=>({...c}));prevAi=aiSnake.map(c=>({...c}));
   dir={...s.dir};nextDir={...s.nextDir};aiDir={...s.aiDir};p2Dir={...s.p2Dir};p2NextDir={...s.p2NextDir};
@@ -891,7 +898,7 @@ function step(){
   if((mode==='boss'||cfg().boss)&&head.x===deer.x&&head.z===deer.z)return die('👑 The boss deer trampled you!');
   if(mode==='hunter'&&head.x===deer.x&&head.z===deer.z)return die('🏹 The hunter caught you!');
   snake.unshift(head);
-  if(eats){let gain=((mode==='day-night'&&sun.intensity<.7)?2:1)*(cfg().appleValue||1);for(let i=0;i<(cfg().growth||0);i++)snake.push({...snake[snake.length-1]});if(EXTRA[mode]&&cfg().growth===0)snake.pop();
+  if(eats){let gain=((mode==='day-night'&&sun.intensity<.7)?2:1)*(cfg().appleValue||1);for(let i=0;i<(cfg().growth||0);i++)snake.push({...snake[snake.length-1]});if((EXTRA[mode]||isInfiniteId(mode))&&cfg().growth===0)snake.pop();
     if(mode==='mutation-engine'){gain*=bull.appleValue;applesEaten++;
       for(let i=0;i<bull.growth;i++)snake.push({...snake[snake.length-1]})}
     if(mode==='bone-trail'){trailStreak=(tickCount-lastEatTick<=60)?trailStreak+1:1;
@@ -998,7 +1005,7 @@ addEventListener('touchend',e=>{
   if(Math.abs(dx)>Math.abs(dy))setDir(Math.sign(dx),0);else setDir(0,Math.sign(dy));
 },{passive:true});
 function selectMode(m){m=resolveMode(m); // old Polish ?mode= IDs keep working
-  if(!MODES[m])m='classic';mode=m;daily=null;$('dailyinfo').textContent='';
+  if(!MODES[m]&&!isInfiniteId(m))m='classic';mode=registerMode(m);daily=null;$('dailyinfo').textContent='';
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===m));
   const d=ALL_DEBIL_MODES.find(x=>x.id===m);$('modedesc').textContent=d?d.desc:(LOCAL_DESC[m]||'');
   const u=new URL(location.href);u.searchParams.set('mode',m);u.searchParams.delete('daily');history.replaceState(null,'',u);
@@ -1006,7 +1013,7 @@ function selectMode(m){m=resolveMode(m); // old Polish ?mode= IDs keep working
 }
 function selectDaily(){
   const date=todayUTC();
-  daily=dailyChallenge(date,Object.keys(MODES));
+  daily=dailyChallenge(date,Object.keys(MODES).filter(id=>!isInfiniteId(id)));
   mode=daily.modeId;
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===mode));
   $('dailyinfo').textContent=`📅 Daily challenge ${date}: ${MODES[mode]} — same seeded arena & apples for everyone today!`;
@@ -1028,8 +1035,18 @@ async function shareScore(){
 }
 for(const[k,v]of Object.entries(EXTRA)){const b=document.createElement('button');b.dataset.mode=k;b.textContent=v.label;$('modes').appendChild(b)}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
-$('modesearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
-  document.querySelectorAll('[data-mode]').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none')});
+let searchTimer=null;
+$('modesearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();
+  document.querySelectorAll('#modes [data-mode]').forEach(b=>b.style.display=!q||b.textContent.toLowerCase().includes(q)||b.dataset.mode.includes(q)?'':'none');
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{const box=$('infresults');box.innerHTML='';
+    const hits=q.length>=2?searchInfinite(q,48):[];
+    box.style.display=hits.length?'grid':'none';
+    for(const hit of hits){const b=document.createElement('button');b.dataset.mode=hit.id;
+      b.textContent=hit.label;b.title=hit.desc+' ('+hit.id+')';
+      if(hit.id===mode)b.classList.add('sel');
+      b.addEventListener('click',()=>selectMode(hit.id));box.appendChild(b)}},160)});
+$('infbtn').addEventListener('click',()=>selectMode(randomInfiniteId()));
 function startGame(){reset();state='playing';$('overlay').style.display='none';
   ghostMesh.group.visible=!!(SETTINGS.ghost&&ghostData&&ghostData.frames&&ghostData.frames.length>2);
   if(ghostMesh.group.visible)toast('👻 Ghost rival active: beat your best run (🍎 '+ghostData.score+')!');
@@ -1067,7 +1084,7 @@ function startReplay(){
   if(!replayData||!replayData.frames||replayData.frames.length<2){
     toast('👻 No replay yet — play a run first, it records automatically!');return}
   if(replayData.arena!==N){toast(`👻 Replay was recorded on a ${replayData.arena}×${replayData.arena} arena — switch arena size in settings to watch it.`);return}
-  mode=replayData.mode in MODES?replayData.mode:'classic';
+  mode=(replayData.mode in MODES||isInfiniteId(replayData.mode))?registerMode(replayData.mode):'classic';
   state='replay';replayIdx=0;acc=0;$('overlay').style.display='none';ghostMesh.group.visible=false;
   applyFrame(replayData.frames[0]);
   toast(`👻 Replay: ${MODES[mode]} · 🍎 ${replayData.score} · Esc to stop`)}
@@ -1082,7 +1099,7 @@ function syncSettingsUI(){
   $('setSpeed').value=String(SETTINGS.speed);$('setArena').value=String(SETTINGS.arena);
   $('setQuality').value=SETTINGS.quality;
   $('ghostbtn').textContent='👻 Ghost: '+(SETTINGS.ghost?'on':'off');
-  $('modesearch').placeholder=`🔎 Search modes… (${Object.keys(MODES).length} modes)`}
+  $('modesearch').placeholder=`🔎 Search ${TOTAL_MODE_COUNT.toLocaleString('en-US')} modes… try: ludicrous laser boss mirror`}
 $('setSpeed').addEventListener('change',e=>{SETTINGS.speed=+e.target.value;saveSettings();
   toast('⚙️ Speed '+SETTINGS.speed+'× — applies from the next run');reset()});
 $('setArena').addEventListener('change',e=>{SETTINGS.arena=+e.target.value;saveSettings();

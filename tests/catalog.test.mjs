@@ -154,7 +154,7 @@ test('index.html wires in every mode collection', () => {
 
 test('README catalog count is in sync and lists every mode exactly once', () => {
   const readme = read('README.md');
-  const heading = readme.match(/## 📖 Mode catalog \((\d+) — all explained\)/);
+  const heading = readme.match(/## 📖 Mode catalog \((\d+) handcrafted/);
   assert.ok(heading, 'README has a mode catalog heading');
   const catalog = readme.slice(heading.index);
   const rows = [...catalog.matchAll(/^\| (\d+) \| .*? \| `([^`]+)` \|/gm)];
