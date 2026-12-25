@@ -1,0 +1,90 @@
+// Snake 3D modes (debil dept., Antler & Paw Labs)
+// Pure logic, no three.js: cwel wires these into index.html rendering/input.
+// Board cells are [row, col] on an N x N board, same as the base game.
+
+export const MODES = [
+  { id: "classic", name: "Klasyk", desc: "Ściany zabijają, kości rosną, prędkość rośnie." },
+  { id: "forest", name: "Las jeleni", desc: "Co poziom przybywa drzew-przeszkód, deterministycznie z seeda." },
+  { id: "deer-chase", name: "Jeleń przeciwnik", desc: "AI jelenia goni kość i może ją ukraść, zanim do niej dojdziesz." },
+  { id: "portal", name: "Portale", desc: "Ściany nie zabijają: wychodzisz z drugiej strony planszy." },
+  { id: "shrinking", name: "Kurczący się las", desc: "Co 5 kości plansza kurczy się o pierścień." },
+  { id: "golden-bone", name: "Złota kość", desc: "Co 7 kości pojawia się złota, znika po 40 tickach, warta 5." },
+  { id: "speedrun", name: "Speedrun", desc: "Zbierz 10 kości, zanim skończy się czas; każdy tick boli." },
+  { id: "maze", name: "Labirynt poroża", desc: "Stały labirynt z przerwami, kość zawsze po drugiej stronie." },
+];
+
+export function levelForScore(score) {
+  return Math.floor(score / 5) + 1;
+}
+
+export function tickForScore(score, base = 180) {
+  // Faster every bone, floor at 80ms, same curve as the base game.
+  return Math.max(80, base - score * 4);
+}
+
+function seeded(seedStr) {
+  let s = [...String(seedStr)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return () => (s = (s * 1103515245 + 12345) >>> 0) / 4294967296;
+}
+
+export function obstaclesForLevel(level, N = 16, seed = "2026-12-25", snake = []) {
+  // Forest mode: 2 new trees per level past the first, never on the snake
+  // and never sealing the center spawn area.
+  const rng = seeded(`${seed}-forest-${level}`);
+  const taken = new Set(snake.map(p => p.join(",")));
+  const out = [];
+  const want = Math.max(0, (level - 1) * 2);
+  while (out.length < want) {
+    const cell = [Math.floor(rng() * N), Math.floor(rng() * N)];
+    const key = cell.join(",");
+    if (taken.has(key)) continue;
+    if (Math.abs(cell[0] - N / 2) <= 1 && Math.abs(cell[1] - N / 2) <= 1) continue;
+    taken.add(key);
+    out.push(cell);
+  }
+  return out;
+}
+
+export function wrapCell(cell, N = 16) {
+  // Portal mode: leaving one wall enters through the opposite one.
+  return [((cell[0] % N) + N) % N, ((cell[1] % N) + N) % N];
+}
+
+export function boardBounds(score, N = 16) {
+  // Shrinking mode: one ring every 5 bones, never below 8x8.
+  const ring = Math.min(Math.floor(score / 5), Math.floor((N - 8) / 2));
+  return { min: ring, max: N - 1 - ring };
+}
+
+export function goldenBone(score, tick, spawnedAt) {
+  // Golden bone appears after every 7th bone and expires after 40 ticks.
+  const active = score > 0 && score % 7 === 0 && tick - spawnedAt < 40;
+  return { active, value: active ? 5 : 1, ticksLeft: active ? 40 - (tick - spawnedAt) : 0 };
+}
+
+// Deer opponent AI: BFS shortest path to the bone, avoiding the snake body
+// and obstacles. Falls back to any safe step. Moves every second tick, so a
+// thinking player can outrun it; a greedy one loses bones to the deer.
+export function deerStep(deer, food, snake = [], obstacles = [], N = 16) {
+  const blocked = new Set([...snake, ...obstacles].map(p => p.join(",")));
+  blocked.delete(deer.join(","));
+  const queue = [[deer, null]];
+  const seen = new Set([deer.join(",")]);
+  while (queue.length) {
+    const [cell, first] = queue.shift();
+    if (cell[0] === food[0] && cell[1] === food[1] && first) return first;
+    for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+      const nxt = [cell[0] + dr, cell[1] + dc];
+      const key = nxt.join(",");
+      if (nxt[0] < 0 || nxt[0] >= N || nxt[1] < 0 || nxt[1] >= N) continue;
+      if (blocked.has(key) || seen.has(key)) continue;
+      seen.add(key);
+      queue.push([nxt, first || nxt]);
+    }
+  }
+  return deer; // boxed in: deer grazes, board approves
+}
+
+export function deerStealsBone(deer, food) {
+  return deer[0] === food[0] && deer[1] === food[1];
+}

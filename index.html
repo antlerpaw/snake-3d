@@ -27,7 +27,7 @@
 </head>
 <body>
 <div id="game"></div>
-<div id="hud"><span class="pill" id="score">🍎 0</span><span class="pill" id="len">🐍 3</span><span class="pill" id="modepill">Klasyczny</span><span class="pill" id="ai" style="display:none">🤖 0</span></div>
+<div id="hud"><span class="pill" id="score">🍎 0</span><span class="pill" id="len">🐍 3</span><span class="pill" id="modepill">Klasyczny</span><span class="pill" id="ai" style="display:none">🤖 0</span><span class="pill" id="extra"></span></div>
 <div id="toast"></div>
 <div id="touch">
   <span></span><button data-dir="0,-1">▲</button><span></span>
@@ -41,13 +41,22 @@
     <button data-mode="speed">⚡ Speed</button>
     <button data-mode="walls">🧱 Ściany</button>
     <button data-mode="ai">🤖 vs AI wąż</button>
+    <button data-mode="forest">🌲 Las jeleni</button>
+    <button data-mode="deer-chase">🦌 Jeleń przeciwnik</button>
+    <button data-mode="portal">🌀 Portale</button>
+    <button data-mode="shrinking">🌳 Kurczący się las</button>
+    <button data-mode="golden-bone">🦴 Złota kość</button>
+    <button data-mode="speedrun">⏱️ Speedrun</button>
+    <button data-mode="maze">🦌 Labirynt poroża</button>
   </div>
+  <p id="modedesc"></p>
   <p id="result"></p>
   <button id="start">▶ GRAJ</button>
 </div></div>
 
 <script type="module">
 import * as THREE from 'three';
+import {MODES as DEBIL_MODES,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone} from './snake-modes.js';
 const N=21, HALF=(N-1)/2;
 const $=id=>document.getElementById(id);
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -116,26 +125,65 @@ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.4),fenceMat);stem
 const leaf=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),new THREE.MeshStandardMaterial({color:0x22c55e}));
 leaf.scale.set(1,.35,.55);leaf.position.set(.2,.58,0);apple.add(leaf);scene.add(apple);
 
+// deer opponent (deer-chase) + golden bone
+const deerMesh=new THREE.Group();
+{const brown=new THREE.MeshStandardMaterial({color:0x9a6a3b}),dark=new THREE.MeshStandardMaterial({color:0x6b4423});
+ const body=new THREE.Mesh(new THREE.SphereGeometry(.48,16,12),brown);body.scale.set(1,.85,1.35);body.position.y=.75;body.castShadow=true;deerMesh.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.3,14,10),brown);head.position.set(0,1.25,.62);head.castShadow=true;deerMesh.add(head);
+ for(const sx of[-1,1])for(const sz of[-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.07,.06,.75),dark);
+   leg.position.set(.28*sx,.38,.38*sz);deerMesh.add(leg)}
+ for(const sx of[-1,1]){let px=.16*sx,py=1.5;for(let i=0;i<3;i++){const a=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.5),dark);
+   a.position.set(px,py,.55);a.rotation.z=-.55*sx;a.rotation.x=-.3;deerMesh.add(a);px+=.2*sx;py+=.3}}
+ deerMesh.visible=false;scene.add(deerMesh)}
+const goldenMesh=new THREE.Group();
+{const gold=new THREE.MeshStandardMaterial({color:0xffd23f,metalness:.65,roughness:.25});
+ const bar=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.72,10),gold);bar.rotation.z=Math.PI/2;goldenMesh.add(bar);
+ for(const sx of[-1,1])for(const sy of[-1,1]){const k=new THREE.Mesh(new THREE.SphereGeometry(.19,12,10),gold);
+   k.position.set(.38*sx,.15*sy,0);goldenMesh.add(k)}
+ goldenMesh.position.y=.5;goldenMesh.visible=false;scene.add(goldenMesh)}
+
 // obstacles (walls mode)
 const obstacleGroup=new THREE.Group();scene.add(obstacleGroup);
 let obstacles=[];
+function buildObstacleCells(cells,trees){
+  obstacleGroup.clear();obstacles=cells.map(c=>({...c}));
+  const mat=new THREE.MeshStandardMaterial({color:0x9a3412});
+  for(const c of cells){
+    if(trees){
+      const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,1),fenceMat);
+      trunk.position.set(c.x-HALF,.5,c.z-HALF);trunk.castShadow=true;obstacleGroup.add(trunk);
+      const top=new THREE.Mesh(new THREE.ConeGeometry(.62,1.7,8),new THREE.MeshStandardMaterial({color:0x1e6b2e}));
+      top.position.set(c.x-HALF,1.8,c.z-HALF);top.castShadow=true;obstacleGroup.add(top);
+    }else{
+      const b=new THREE.Mesh(new THREE.BoxGeometry(.94,1.15,.94),mat);
+      b.position.set(c.x-HALF,.58,c.z-HALF);b.castShadow=true;b.receiveShadow=true;obstacleGroup.add(b)}}
+}
+function mazeCells(){const cells=[];
+  for(let z=2;z<N-2;z++){if(z!==6&&z!==14)cells.push({x:6,z});if(z!==10)cells.push({x:14,z})}
+  for(let x=7;x<14;x++){if(x!==10)cells.push({x,z:10})}
+  return cells}
 function buildObstacles(on){
-  obstacleGroup.clear();obstacles=[];
-  if(!on)return;
+  if(!on){buildObstacleCells([]);return}
+  if(mode==='maze'){buildObstacleCells(mazeCells());return}
   const cells=[];
   for(let i=3;i<=7;i++){cells.push({x:i,z:5});cells.push({x:N-1-i,z:N-6})}
   for(let i=8;i<=12;i++){cells.push({x:5,z:i});cells.push({x:N-6,z:N-1-i})}
-  const mat=new THREE.MeshStandardMaterial({color:0x9a3412});
-  for(const c of cells){obstacles.push(c);
-    const b=new THREE.Mesh(new THREE.BoxGeometry(.94,1.15,.94),mat);
-    b.position.set(c.x-HALF,.58,c.z-HALF);b.castShadow=true;b.receiveShadow=true;obstacleGroup.add(b)}
+  buildObstacleCells(cells);
+}
+function forestObstacles(){
+  const cells=obstaclesForLevel(levelForScore(score),N,'2026-12-25',snake.map(c=>[c.z,c.x]))
+    .map(([z,x])=>({x,z})).filter(c=>!(c.x===appleCell.x&&c.z===appleCell.z));
+  buildObstacleCells(cells,true);
 }
 
 let mode='classic',state='menu',score=0,aiScore=0,tickMs=170,acc=0,last=performance.now();
 let snake=[],prevSnake=[],dir={x:1,z:0},nextDir={x:1,z:0};
 let aiSnake=[],prevAi=[],aiDir={x:-1,z:0};
 let appleCell={x:15,z:10};
-const MODES={classic:'🌿 Klasyczny',speed:'⚡ Speed',walls:'🧱 Ściany',ai:'🤖 vs AI wąż'};
+let tickCount=0,deer={x:18,z:18},goldenCell=null,goldenSpawnTick=-999,timeLeft=60,level=1;
+const MODES={classic:'🌿 Klasyczny',speed:'⚡ Speed',walls:'🧱 Ściany',ai:'🤖 vs AI wąż',
+ forest:'🌲 Las jeleni','deer-chase':'🦌 Jeleń przeciwnik',portal:'🌀 Portale',shrinking:'🌳 Kurczący się las',
+ 'golden-bone':'🦴 Złota kość',speedrun:'⏱️ Speedrun',maze:'🦌 Labirynt poroża'};
 function toast(s){const t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast._h);toast._h=setTimeout(()=>t.style.opacity=0,1300)}
 function occupied(c,ignoreAi){
   if(snake.some(s=>s.x===c.x&&s.z===c.z))return true;
@@ -143,18 +191,34 @@ function occupied(c,ignoreAi){
   return obstacles.some(s=>s.x===c.x&&s.z===c.z);
 }
 function placeApple(){
+  const b=mode==='shrinking'?boardBounds(score,N):{min:0,max:N-1};
+  for(let i=0;i<500;i++){const c={x:b.min+Math.floor(Math.random()*(b.max-b.min+1)),z:b.min+Math.floor(Math.random()*(b.max-b.min+1))};
+    if(!occupied(c)&&!(goldenCell&&c.x===goldenCell.x&&c.z===goldenCell.z)){appleCell=c;apple.position.set(c.x-HALF,.46,c.z-HALF);return}}
+}
+function placeGolden(){
   for(let i=0;i<500;i++){const c={x:Math.floor(Math.random()*N),z:Math.floor(Math.random()*N)};
-    if(!occupied(c)){appleCell=c;apple.position.set(c.x-HALF,.46,c.z-HALF);return}}
+    if(!occupied(c)&&!(c.x===appleCell.x&&c.z===appleCell.z)){goldenCell=c;goldenSpawnTick=tickCount;
+      goldenMesh.position.set(c.x-HALF,.5,c.z-HALF);goldenMesh.visible=true;toast('🦴 Złota kość! +5, szybko!');return}}
 }
 function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '+snake.length;
-  $('modepill').textContent=MODES[mode];$('ai').style.display=mode==='ai'?'':'none';$('ai').textContent='🤖 🍎 '+aiScore}
+  $('modepill').textContent=MODES[mode];$('ai').style.display=mode==='ai'?'':'none';$('ai').textContent='🤖 🍎 '+aiScore;
+  $('extra').textContent=mode==='speedrun'?`⏱️ ${Math.ceil(timeLeft)}s · ${score}/10`
+    :mode==='forest'?`🌲 poziom ${levelForScore(score)}`
+    :mode==='shrinking'?`🌳 pierścień ${boardBounds(score,N).min}`
+    :mode==='golden-bone'&&goldenCell?`🦴 ${goldenBone(score,tickCount,goldenSpawnTick).ticksLeft} ticków`
+    :mode==='deer-chase'?'🦌 jeleń goni kość!':''}
 function reset(){
   snake=[{x:5,z:10},{x:4,z:10},{x:3,z:10}];prevSnake=snake.map(c=>({...c}));
   dir={x:1,z:0};nextDir={x:1,z:0};score=0;aiScore=0;acc=0;
   tickMs=mode==='speed'?115:170;
   aiSnake=mode==='ai'?[{x:15,z:4},{x:16,z:4},{x:17,z:4}]:[];prevAi=aiSnake.map(c=>({...c}));aiDir={x:-1,z:0};
   aiMesh.group.visible=mode==='ai';
-  buildObstacles(mode==='walls');placeApple();hud();
+  tickCount=0;timeLeft=60;level=1;goldenCell=null;goldenMesh.visible=false;
+  deer={x:N-3,z:N-3};deerMesh.visible=mode==='deer-chase';
+  deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
+  buildObstacles(mode==='walls'||mode==='maze');
+  if(mode==='forest')forestObstacles();
+  placeApple();hud();
   playerMesh.sync(snake,1,prevSnake);if(mode==='ai')aiMesh.sync(aiSnake,1,prevAi);
 }
 function gameOver(msg){
@@ -186,18 +250,37 @@ function aiChoose(){
   if(best)aiDir=best;
 }
 function step(){
+  tickCount++;
   prevSnake=snake.map(c=>({...c}));prevAi=aiSnake.map(c=>({...c}));
   dir=nextDir;
-  const head={x:snake[0].x+dir.x,z:snake[0].z+dir.z};
-  if(head.x<0||head.z<0||head.x>=N||head.z>=N)return gameOver('💥 Ściana areny!');
+  let head={x:snake[0].x+dir.x,z:snake[0].z+dir.z};
+  if(mode==='portal'){const w=wrapCell([head.z,head.x],N);head={x:w[1],z:w[0]};prevSnake[0]={...head}}
+  else if(head.x<0||head.z<0||head.x>=N||head.z>=N)return gameOver('💥 Ściana areny!');
+  if(mode==='shrinking'){const b=boardBounds(score,N);
+    if(head.x<b.min||head.x>b.max||head.z<b.min||head.z>b.max)return gameOver('🌳 Las się skurczył!')}
   if(obstacles.some(s=>s.x===head.x&&s.z===head.z))return gameOver('🧱 Wpadłeś w przeszkodę!');
   const eats=head.x===appleCell.x&&head.z===appleCell.z;
   const bodyToCheck=eats?snake:snake.slice(0,-1);
   if(bodyToCheck.some(s=>s.x===head.x&&s.z===head.z))return gameOver('🌀 Ugryzłeś własny ogon!');
   if(mode==='ai'&&aiSnake.some(s=>s.x===head.x&&s.z===head.z))return gameOver('🤖 Zderzenie z AI wężem!');
+  const eatsGolden=mode==='golden-bone'&&goldenCell&&head.x===goldenCell.x&&head.z===goldenCell.z;
   snake.unshift(head);
-  if(eats){score++;toast('🍎 +1');if(mode==='speed')tickMs=Math.max(62,tickMs-4);placeApple()}
+  if(eats){score++;toast('🍎 +1');if(mode==='speed')tickMs=Math.max(62,tickMs-4);
+    if(mode==='forest'&&levelForScore(score)!==level){level=levelForScore(score);forestObstacles();toast('🌲 Poziom '+level+' — więcej drzew!')}
+    if(mode==='golden-bone'&&score%7===0&&!goldenCell)placeGolden();
+    if(mode==='speedrun'&&score>=10){hud();return gameOver('🏆 Speedrun ukończony!')}
+    placeApple()}
+  else if(eatsGolden){score+=5;for(let i=0;i<4;i++)snake.push({...snake[snake.length-1]});
+    goldenCell=null;goldenMesh.visible=false;toast('🦴 +5!')}
   else snake.pop();
+  if(mode==='golden-bone'&&goldenCell&&!goldenBone(score,tickCount,goldenSpawnTick).active){
+    goldenCell=null;goldenMesh.visible=false;toast('🦴 Złota kość zniknęła')}
+  if(mode==='deer-chase'&&tickCount%2===0){
+    const nxt=deerStep([deer.z,deer.x],[appleCell.z,appleCell.x],
+      snake.map(c=>[c.z,c.x]),obstacles.map(c=>[c.z,c.x]),N);
+    deer={x:nxt[1],z:nxt[0]};deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
+    if(deerStealsBone([deer.z,deer.x],[appleCell.z,appleCell.x])){toast('🦌 Jeleń ukradł kość!');placeApple()}
+  }
 
   if(mode==='ai'&&aiSnake.length){
     aiChoose();
@@ -231,17 +314,24 @@ addEventListener('touchend',e=>{
   if(Math.hypot(dx,dy)<24)return;
   if(Math.abs(dx)>Math.abs(dy))setDir(Math.sign(dx),0);else setDir(0,Math.sign(dy));
 },{passive:true});
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
-  mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x===b));reset();
-}));
+function selectMode(m){
+  if(!MODES[m])m='classic';mode=m;
+  document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===m));
+  const d=DEBIL_MODES.find(x=>x.id===m);$('modedesc').textContent=d?d.desc:'';
+  const u=new URL(location.href);u.searchParams.set('mode',m);history.replaceState(null,'',u);
+  reset();
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
 function startGame(){reset();state='playing';$('overlay').style.display='none';toast(MODES[mode]+' — jedz jabłka! 🍎')}
 $('start').addEventListener('click',startGame);
 
-reset();
+selectMode(new URLSearchParams(location.search).get('mode')||'classic');
 function loop(now){
   requestAnimationFrame(loop);
   const dt=Math.min(100,now-last);last=now;
   if(state==='playing'){
+    if(mode==='speedrun'){timeLeft-=dt/1000;hud();
+      if(timeLeft<=0){timeLeft=0;gameOver('⏱️ Czas minął!')}}
     acc+=dt;
     while(acc>=tickMs&&state==='playing'){acc-=tickMs;step()}
     const frac=Math.min(1,acc/tickMs);
@@ -250,6 +340,8 @@ function loop(now){
   }
   const t=now/1000;
   apple.position.y=.46+Math.sin(t*3.2)*.09;apple.rotation.y=t*1.6;
+  goldenMesh.rotation.y=t*2.4;goldenMesh.position.y=.5+Math.sin(t*4)*.1;
+  if(deerMesh.visible)deerMesh.position.y=Math.abs(Math.sin(t*7))*.12;
   if(snake.length){const h=playerMesh.meshes[0];if(h){camera.position.x+=(h.position.x*.22-camera.position.x)*.03;
     camera.lookAt(h.position.x*.35,0,1+h.position.z*.18)}}
   renderer.render(scene,camera);
