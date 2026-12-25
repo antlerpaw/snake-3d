@@ -27,3 +27,9 @@ test('swipe handler ignores touches that start on buttons (bug #304)', () => {
   assert.match(html, /tOnButton=!!\(e\.target\.closest&&e\.target\.closest\('#touch,button'\)\)/);
   assert.match(html, /if\(tOnButton\)return/);
 });
+
+test('typing in form fields is not eaten by game keys (bug #402)', () => {
+  assert.match(html, /const typingTarget=e=>\{const t=e\.target;/);
+  assert.match(html, /t\.tagName==='INPUT'\|\|t\.tagName==='TEXTAREA'\|\|t\.tagName==='SELECT'\|\|t\.isContentEditable/);
+  assert.match(html, /addEventListener\('keydown',e=>\{\n  if\(typingTarget\(e\)\)return;/);
+});

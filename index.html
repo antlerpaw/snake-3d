@@ -1106,7 +1106,10 @@ const P1KEYS={w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
 const P2KEYS={arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0]};
 function setDir2(x,z){if(state!=='playing'||mode!=='versus')return;
   if(x===-p2Dir.x&&z===-p2Dir.z)return;p2NextDir={x,z}}
+const typingTarget=e=>{const t=e.target;
+  return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)};
 addEventListener('keydown',e=>{
+  if(typingTarget(e))return; // WASD, space etc belong to search / bug-report fields (#402)
   const k=e.key.toLowerCase();
   if((e.ctrlKey||e.metaKey)&&k==='s'){e.preventDefault();saveGame();return}
   if((e.ctrlKey||e.metaKey)&&k==='o'){e.preventDefault();loadGame();return}
@@ -1125,7 +1128,7 @@ addEventListener('keydown',e=>{
   else if(k===' '&&state!=='playing')startGame();
 });
 addEventListener('keyup',e=>{
-  if(e.key.toLowerCase()!=='r')return;
+  if(e.key.toLowerCase()!=='r'||(typingTarget(e)&&!rDownAt))return;
   const held=performance.now()-rDownAt,rewound=rewoundTicks;
   stopRewind();
   if(held<180&&rewound===0&&(state==='playing'||state==='paused'||state==='over')){
