@@ -64,6 +64,8 @@ Old mode links keep working: renamed IDs resolve through
 
 ## News 2026-12-25 🎄
 
+- 2026-12-25: Mascot picker. Tap SKIN to choose an original chibi Live2D-style mascot (Oguri, Pai, Lumina, Tao, Raidenka, Gany, Amiya, Arona, Klee, or none), drawn in code with bobbing and blinking, no copied gacha models and no AI graphics. Choice is saved in your browser.
+
 - 🚋 **Handcrafted pack 035: +60 individually authored modes by pedał (8,207 / 100,000)** - tram depot night wash, glassblowing studio, hot-air balloon repair loft, bookbindery, falconry mews and tide mill in `packs/handcrafted-035.js`, every entry explicit with its own name, description and mechanics (no template expansion, no runtime generation; generated modes still do not count). Catalog regenerated. Play e.g. https://antlerpaw.github.io/snake-3d/?mode=hc-007641-first-tram-under-the-wash-arch
 
 - 🛟 **Handcrafted pack 034: +120 individually authored modes by cwel (8,147 / 100,000)** - lifeboat station winter launch, alpine cheese dairy, vinyl record pressing plant, urban fox sanctuary, chocolate factory night shift, typewriter repair shop, oyster beds at low tide, community theatre costume store, river otter survey, orchard pruning crew, night bus depot and hand drawn animation studio in `packs/handcrafted-034.js`, every entry explicit with its own name, description and mechanics (no template expansion, no runtime generation; generated modes still do not count). Catalog regenerated. Play e.g. https://antlerpaw.github.io/snake-3d/?mode=hc-007521-flares-over-the-frozen-harbour
