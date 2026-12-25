@@ -1279,7 +1279,7 @@ function tone(f0,f1,dur,type='sine',gain=.16,delay=0){if(!soundOn||!audioCtx)ret
   o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+dur);
   g.gain.setValueAtTime(gain,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
   o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+dur+.02)}
-function sfx(name){ensureAudio();if(!soundOn)return;
+function sfx(name){ensureAudio();if(!soundOn)return;var km={eat:'eat',golden:'sparkle',power:'power',die:'lose',click:'click',mutate:'sparkle',win:'win'};if(window.kawaiiSfx&&km[name]&&kawaiiSfx(km[name]))return;
   if(name==='eat'){tone(620,980,.12,'triangle',.2);tone(1240,1560,.1,'sine',.1,.05)}
   else if(name==='golden'){[880,1174,1568,2093].forEach((f,i)=>tone(f,f,.16,'triangle',.16,i*.07))}
   else if(name==='power'){tone(440,1320,.28,'sawtooth',.07)}
@@ -1404,5 +1404,6 @@ function loop(now){
 requestAnimationFrame(loop);
 </script>
 <script type="module" src="./bug-report.js?v=5"></script>
+<script src="sfx.js"></script>
 </body>
 </html>
