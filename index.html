@@ -100,7 +100,7 @@
     <button data-mode="bone-trail">🦴 Bone Trail</button>
     <button data-mode="intern-snake">🧑‍🎓 Intern Mode</button>
     <button data-mode="ai-bullshit">🧬 AI Bullshit</button>
-    <button data-mode="autopilot">🛸 BFS Autopilot</button>
+    <button data-mode="autopilot">🛸 A* Autopilot</button>
     <button data-mode="evolve">🦠 Evolution</button>
     <button data-mode="combo">🔥 Combo</button>
     <button data-mode="hunter">🏹 Hunter</button>
@@ -139,6 +139,7 @@ import {BATCH_C_MODES} from './modes-batch-c.js';
 import {BATCH_D_MODES} from './modes-batch-d.js';
 import {BATCH_E_MODES} from './modes-batch-e.js';
 import {resolveMode} from './modes-aliases.js';
+import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
 import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
 const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES,...BATCH_C_MODES,...BATCH_E_MODES,...BATCH_D_MODES};
 const cfg=()=>EXTRA[mode]||{};
@@ -265,12 +266,56 @@ const trailMarkers=[makeBoneMarker(0xffffff,.85),makeBoneMarker(0xcccccc,.65)];
 const hazardGroup=new THREE.Group();scene.add(hazardGroup);
 let hazards=[],turf=new Set();
 const HAZARD_COLORS={snow:0xffffff,lightning:0xffe600,rubble:0x8d6e63,lava:0xff5722,vortex:0x9e9e9e,meteor:0xff7043,rain:0x42a5f5,fire:0xff9800,mine:0x212121,laser:0xff1744,blackhole:0x4a148c,'black-hole':0x4a148c,spikes:0xb0bec5,meteors:0xff7043,'deer-wave':0x9a6a3b,'shrinking-zone':0xff5722,teleport:0xab47bc,ice:0xb3e5fc,water:0x0288d1};
+let portalPairs=[],lightningCols=[];
+const portalGroup=new THREE.Group();scene.add(portalGroup);
+const PORTAL_COLORS=[0x22d3ee,0xe879f9,0xfacc15];
+function syncPortals(){portalGroup.clear();
+  portalPairs.forEach((pr,i)=>{for(const c of[pr.a,pr.b]){
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.09,10,24),
+      new THREE.MeshStandardMaterial({color:PORTAL_COLORS[i%3],emissive:PORTAL_COLORS[i%3],emissiveIntensity:.9}));
+    ring.position.set(c.x-HALF,.55,c.z-HALF);ring.castShadow=true;portalGroup.add(ring)}})}
+function lethalHazards(){const out=hazards.filter(h=>tickCount<h.until&&h.type!=='teleport');
+  for(const col of lightningCols)if(lightningPhase(col,tickCount)==='strike')out.push(...col.cells);
+  return out}
 function syncHazards(){hazardGroup.clear();
-  for(const h of hazards){const m=new THREE.Mesh(new THREE.BoxGeometry(.9,h.type==='laser'?1.6:.55,.9),
+  for(const h of hazards){
+    if(h.type==='snow'){ // blizzard drift: a growing snow mound
+      const age=Math.min(1,(tickCount-(h.bornTick||0))/30);
+      const m=new THREE.Mesh(new THREE.SphereGeometry(.32+.25*age,12,8),
+        new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x8899aa,transparent:true,opacity:.96}));
+      m.scale.y=.55;m.position.set(h.x-HALF,.18,h.z-HALF);m.castShadow=true;hazardGroup.add(m);continue}
+    const m=new THREE.Mesh(new THREE.BoxGeometry(.9,h.type==='laser'?1.6:.55,.9),
     new THREE.MeshStandardMaterial({color:HAZARD_COLORS[h.type]||0xff5722,emissive:HAZARD_COLORS[h.type]||0x331100,transparent:true,opacity:.92}));
-    m.position.set(h.x-HALF,.35,h.z-HALF);m.castShadow=true;hazardGroup.add(m)}}
-function spawnHazard(){const c=cfg();if(!c.hazard)return;
+    m.position.set(h.x-HALF,.35,h.z-HALF);m.castShadow=true;hazardGroup.add(m)}
+  for(const col of lightningCols){const phase=lightningPhase(col,tickCount);
+    if(phase==='done')continue;
+    for(const c of col.cells){ // warning = translucent telegraph, strike = solid bolt column
+      const m=new THREE.Mesh(new THREE.BoxGeometry(.92,phase==='strike'?3.2:.12,.92),
+        new THREE.MeshStandardMaterial({color:0xffe600,emissive:0xffe600,
+          emissiveIntensity:phase==='strike'?1.6:.35,transparent:true,opacity:phase==='strike'?.95:.4}));
+      m.position.set(c.x-HALF,phase==='strike'?1.6:.08,c.z-HALF);hazardGroup.add(m)}}}
+function spawnHazard(){const c=cfg();
+  // dynamic portal pairs relocate on a timer (portal mode + wrap modes)
+  if(mode==='portal'||cfg().wrap){
+    portalPairs=portalPairs.filter(pr=>tickCount<pr.untilTick);
+    if(tickCount%140===0&&portalPairs.length<2){
+      const pr=spawnPortalPair({rng,N,snake,apple:appleCell,obstacles,hazards:lethalHazards(),tick:tickCount});
+      if(pr){portalPairs.push(pr);toast('🌀 A portal pair opened!')}}
+    syncPortals()}
+  lightningCols=lightningCols.filter(col=>lightningPhase(col,tickCount)!=='done');
+  if(!c.hazard){if(lightningCols.length)syncHazards();return}
   hazards=hazards.filter(h=>tickCount<h.until);if(!c.spawnEvery){syncHazards();return}
+  if(c.hazard==='snow'){ // blizzard: clustered drifts, fair placement, they melt
+    if(tickCount%(c.spawnEvery||6)===0){
+      const d=planBlizzardDrift({rng,N,snake,apple:appleCell,obstacles,hazards,tick:tickCount,
+        life:c.hazardLife?c.hazardLife*2:90,maxDrifts:c.maxHazards||26});
+      if(d)hazards.push(d)}
+    syncHazards();return}
+  if(c.hazard==='lightning'){ // storm: telegraphed lightning columns with a gap
+    if(!lightningCols.length&&tickCount%28===0){
+      const col=planLightningColumn({rng,N,snake,apple:appleCell,tick:tickCount});
+      if(col){lightningCols.push(col);toast('⛈️ Lightning column incoming — clear the yellow line!')}}
+    syncHazards();return}
   if(tickCount%(c.spawnEvery||6)!==0||hazards.length>=(c.maxHazards||12))return;
   for(let i=0;i<200;i++){const cell={x:Math.floor(rng()*N),z:Math.floor(rng()*N)};
     if(Math.abs(cell.x-snake[0].x)+Math.abs(cell.z-snake[0].z)<3)continue;
@@ -358,13 +403,13 @@ const MODES={classic:'🌿 Classic',speed:'⚡ Speed',walls:'🧱 Walls',ai:'�
  forest:'🌲 Deer Forest','deer-chase':'🦌 Deer Opponent',portal:'🌀 Portals',shrinking:'🌳 Shrinking Forest',
  'golden-bone':'🦴 Golden Bone',speedrun:'⏱️ Speedrun',maze:'🦌 Antler Maze',
  boss:'👑 Boss Deer','day-night':'🌗 Day / Night',powerups:'⭐ Power-ups',mirror:'🪞 Reversed Controls',
- 'antler-gates':'🦌 Antler Gates',fog:'🌫️ Foggy Forest','bone-trail':'🦴 Bone Trail','intern-snake':'🧑‍🎓 Intern Mode','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 BFS Autopilot',evolve:'🦠 Evolution',combo:'🔥 Combo',hunter:'🏹 Hunter','solar-eclipse':"🌑 debil's Eclipse",'falling-bone':'🍎 Bone Gravity',versus:'👥 2 Players (Split Controls)'};
+ 'antler-gates':'🦌 Antler Gates',fog:'🌫️ Foggy Forest','bone-trail':'🦴 Bone Trail','intern-snake':'🧑‍🎓 Intern Mode','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 A* Autopilot',evolve:'🦠 Evolution',combo:'🔥 Combo',hunter:'🏹 Hunter','solar-eclipse':"🌑 debil's Eclipse",'falling-bone':'🍎 Bone Gravity',versus:'👥 2 Players (Split Controls)'};
 for(const[k,v]of Object.entries(EXTRA))MODES[k]=v.label;
 for(const d of [...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM])if(!MODES[d.id])MODES[d.id]='🦌 '+d.name;
 const LOCAL_DESC={classic:'Classic Snake 3D: eat apples, grow, avoid walls and your own tail.',
  speed:'Faster every apple. Reflexes decide.',walls:'Arena full of obstacle walls.',
  ai:'A purple flood-fill AI snake rivals you for apples.',forest:'Deer forest: more trees every level.',
- 'deer-chase':'The deer BFS-chases the bone and steals it. Beat it there!',portal:'Walls are portals: exit one side, enter the other.',
+ 'deer-chase':'The deer BFS-chases the bone and steals it. Beat it there!',portal:'Walls wrap, and dynamic portal pairs spawn across the arena — step in one ring, exit its twin. Pairs relocate every so often.',
  shrinking:'The forest shrinks ring by ring as you score.','golden-bone':'Golden bones worth +5, but they vanish fast.',
  speedrun:'Score 10 before the 60 s clock runs out.',maze:'An antler labyrinth with narrow gaps.',
  boss:'A huge deer chases your head. Every 5 apples break its antlers: 3 hits and you win!',
@@ -502,22 +547,13 @@ function floodSpace(from,blocked){
       if(m.x<0||m.z<0||m.x>=N||m.z>=N||seen.has(k)||blocked.has(k))continue;
       seen.add(k);q.push(m)}}
   return n}
+let autoSafe=false,autoVerified=false;
 function autopilotChoose(w){
-  const head=snake[0],tail=snake[snake.length-1];
-  const blocked=new Set([...snake.slice(0,-1),...obstacles].map(c=>c.x+','+c.z));
-  let best=null,bestCost=1e18;autoPath=999;
-  for(const d of[{x:1,z:0},{x:-1,z:0},{x:0,z:1},{x:0,z:-1}]){
-    if(d.x===-dir.x&&d.z===-dir.z)continue;
-    const c={x:head.x+d.x,z:head.z+d.z};
-    if(c.x<0||c.z<0||c.x>=N||c.z>=N||blocked.has(c.x+','+c.z))continue;
-    const dist=bfsDist(c,appleCell,blocked);
-    const space=floodSpace(c,blocked);
-    const tailDist=bfsDist(c,tail,blocked);
-    // kara za pułapkę: mniej wolnego miejsca niż długość węża
-    const trap=space<snake.length?(snake.length-space)*8:0;
-    const cost=dist*w.apple-space*w.space+(tailDist>=999?40:tailDist)*w.tail+trap;
-    if(cost<bestCost){bestCost=cost;best=d;autoPath=dist}}
-  return best}
+  const wrap=mode==='portal'||bull.wrap||!!cfg().wrap;
+  const m=chooseAutopilotMove({snake,dir,apple:appleCell,obstacles,
+    hazards:lethalHazards(),N,weights:w,portals:portalMap(portalPairs),wrap});
+  autoPath=m?m.pathLength:999;autoSafe=!!(m&&m.safe);autoVerified=!!(m&&m.verified);
+  return m?m.dir:null}
 let autoToggle=false;
 function evolveNext(msg){
   evoLast=score;
@@ -556,7 +592,7 @@ function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '
     :mode==='bone-trail'?`🦴 seria ${trailStreak} · bonus x${boneTrailBonus(Math.max(1,trailStreak))}`
     :mode==='intern-snake'?`🧑‍🎓 stażysta skręca za ${9-tickCount%9} ticków`
     :mode==='ai-bullshit'?`🧬 generacja ${gen} · mutacja za ${4-applesEaten%4} 🍎${shield?' · 🛡️':''}`
-    :mode==='autopilot'?`🛸 BFS do jabłka: ${autoPath>=999?'brak ścieżki!':autoPath} · T = przejmij ster`
+    :mode==='autopilot'?`🛸 A* path ${autoPath>=999?'none':autoPath} · ${autoVerified?'✅ eat verified (tail reachable)':autoSafe?'🛡️ stalling safely':'⚠️ no safe move'} · T = take over`
     :mode==='evolve'?`🦠 pokolenie ${evoGen} · best 🍎 ${evoBest} · poprzednie ${evoLast}`
     :mode==='combo'?`🔥 combo x${comboMultiplier(tickCount-lastEatTick)} · seria ${comboCount} · ${Math.max(0,31-(tickCount-lastEatTick))} ticków do resetu`
     :mode==='hunter'?'🏹 the hunter deer targets your head every tick!'
@@ -575,7 +611,7 @@ function reset(keepEvo){
   ghostData=SETTINGS.ghost?loadJSON('snake3d-ghost-'+mode):null;
   if(ghostData&&ghostData.arena!==N)ghostData=null;
   ghostMesh.group.visible=false;
-  tickCount=0;timeLeft=cfg().timer||60;hazards=[];turf=new Set();syncHazards();level=1;goldenCell=null;goldenMesh.visible=false;
+  tickCount=0;timeLeft=cfg().timer||60;hazards=[];lightningCols=[];portalPairs=[];turf=new Set();syncHazards();syncPortals();level=1;goldenCell=null;goldenMesh.visible=false;
   bossHp=3;shield=false;slowUntil=0;powerCell=null;powerType=null;powerMesh.visible=false;shieldRing.visible=false;
   scene.background.set(0x87ceeb);scene.fog.color.set(0x87ceeb);sun.intensity=1.6;hemi.intensity=.95;headLight.intensity=0;
   deer={x:N-3,z:N-3};deerMesh.visible=mode==='deer-chase'||mode==='boss'||mode==='hunter'||!!cfg().deer||!!cfg().boss;
@@ -698,6 +734,10 @@ function step(){
   if(mode==='shrinking'||cfg().shrink){const b=boardBounds(score,N);
     if(head.x<b.min||head.x>b.max||head.z<b.min||head.z>b.max)return die('🌳 The forest shrank!')}
   if(obstacles.some(s=>s.x===head.x&&s.z===head.z))return die('🧱 You hit an obstacle!');
+  const pExit=portalMap(portalPairs).get(head.x+','+head.z);
+  if(pExit){head={...pExit};prevSnake[0]={...head};burst(head.x-HALF,.8,head.z-HALF,0x22d3ee,36,3.5);sfx('golden');toast('🌀 Portal!')}
+  if(lightningCols.some(col=>lightningPhase(col,tickCount)==='strike'
+    &&col.cells.some(s=>s.x===head.x&&s.z===head.z)))return die('⛈️ Struck by lightning in '+MODES[mode]+'!');
   const hz=hazards.find(s=>s.x===head.x&&s.z===head.z);
   if(hz&&hz.type==='teleport'){head=randomFreeCell();prevSnake[0]={...head};toast('🌀 Teleport!')}
   else if(hz)return die('⚠️ A hazard got you in '+MODES[mode]+'!');

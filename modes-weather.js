@@ -18,7 +18,7 @@
 export const WEATHER_MODES = {
   blizzard: {
     label: "❄️ Blizzard",
-    desc: "A snowstorm buries the board in snowdrifts, and fog limits visibility. Apples are worth double.",
+    desc: "Real blizzard: snowdrifts grow in clusters and melt over time, never sealing off the apple or spawning on your head. Fog limits visibility, apples worth double.",
     tick: 200,
     hazard: "snow",
     spawnEvery: 6,
@@ -30,7 +30,7 @@ export const WEATHER_MODES = {
   },
   storm: {
     label: "⛈️ Storm",
-    desc: "Lightning strikes random cells and vanishes after a moment. Fast pace, apples worth double.",
+    desc: "Real storm: lightning columns are telegraphed in yellow first, then strike — always with a gap to escape through. Fast pace, apples worth double.",
     tick: 135,
     hazard: "lightning",
     spawnEvery: 5,
