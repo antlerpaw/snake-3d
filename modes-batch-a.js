@@ -1,6 +1,6 @@
 // Snake 3D SWARM batch A: 30 parameterized modes, Antler & Paw Labs
 export const BATCH_A_MODES={
- "ba-ksiezyc": {
+ "ba-moon-base": {
   "label": "🌙 Moon base",
   "desc": "Low gravity, portals and moon dust fog.",
   "tick": 85,
@@ -18,7 +18,7 @@ export const BATCH_A_MODES={
   "intern": false,
   "hud": "Low gravity, portals and moon dust fog."
  },
- "ba-mars": {
+ "ba-martian-storm": {
   "label": "🔴 Martian storm",
   "desc": "Red dust, meteors and a fast pace.",
   "tick": 98,
@@ -40,7 +40,7 @@ export const BATCH_A_MODES={
   "hazardLife": 28,
   "maxHazards": 9
  },
- "ba-ocean": {
+ "ba-ocean-depths": {
   "label": "🌊 Ocean depths",
   "desc": "Dark and slow, with golden bones on the bottom.",
   "tick": 111,
@@ -64,7 +64,7 @@ export const BATCH_A_MODES={
   "timer": 120,
   "target": 22
  },
- "ba-pustynia": {
+ "ba-desert-mirage": {
   "label": "🏜️ Desert mirage",
   "desc": "The heat reverses the controls, a shield protects you.",
   "tick": 124,
@@ -86,7 +86,7 @@ export const BATCH_A_MODES={
   "hazardLife": 34,
   "maxHazards": 11
  },
- "ba-dzungla": {
+ "ba-deer-jungle": {
   "label": "🌴 Deer jungle",
   "desc": "Dense obstacles and a deer in the brush.",
   "tick": 137,
@@ -108,7 +108,7 @@ export const BATCH_A_MODES={
   "hazardLife": 37,
   "maxHazards": 12
  },
- "ba-arktyka": {
+ "ba-arctic-slide": {
   "label": "🧊 Arctic slide",
   "desc": "Ice, a blizzard and wrap-around walls.",
   "tick": 150,
@@ -130,7 +130,7 @@ export const BATCH_A_MODES={
   "hazardLife": 40,
   "maxHazards": 13
  },
- "ba-wulkan2": {
+ "ba-heart-of-the-volcano": {
   "label": "🌋 Heart of the volcano",
   "desc": "Lava, gold and a hardcore pace.",
   "tick": 163,
@@ -152,7 +152,7 @@ export const BATCH_A_MODES={
   "hazardLife": 43,
   "maxHazards": 14
  },
- "ba-neon": {
+ "ba-neon-city": {
   "label": "💜 Neon city",
   "desc": "Lasers, portals, night apples x3.",
   "tick": 176,
@@ -175,7 +175,7 @@ export const BATCH_A_MODES={
   "maxHazards": 15,
   "ai": true
  },
- "ba-retro": {
+ "ba-retro-arcade": {
   "label": "🕹️ Retro arcade",
   "desc": "A sped-up classic, target 30 points.",
   "tick": 189,
@@ -199,7 +199,7 @@ export const BATCH_A_MODES={
   "timer": 120,
   "target": 28
  },
- "ba-ksiega": {
+ "ba-spell-library": {
   "label": "📚 Spell library",
   "desc": "The intern messes with the spells every so often.",
   "tick": 87,
@@ -221,7 +221,7 @@ export const BATCH_A_MODES={
   "hazardLife": 52,
   "maxHazards": 17
  },
- "ba-pociag": {
+ "ba-ghost-train": {
   "label": "🚂 Ghost train",
   "desc": "Fast, straightforward, no brakes.",
   "tick": 100,
@@ -243,7 +243,7 @@ export const BATCH_A_MODES={
   "hazardLife": 55,
   "maxHazards": 8
  },
- "ba-zamek": {
+ "ba-antler-castle": {
   "label": "🏰 Antler castle",
   "desc": "Maze-like obstacles and a boss deer.",
   "tick": 113,
@@ -266,7 +266,7 @@ export const BATCH_A_MODES={
   "maxHazards": 9,
   "boss": true
  },
- "ba-ogrod": {
+ "ba-puppygirl-garden": {
   "label": "🌸 Puppygirl garden",
   "desc": "Calm, pink, lots of bones.",
   "tick": 126,
@@ -288,7 +288,7 @@ export const BATCH_A_MODES={
   "hazardLife": 61,
   "maxHazards": 10
  },
- "ba-kosmos": {
+ "ba-cosmic-drift": {
   "label": "🚀 Cosmic drift",
   "desc": "Ghost through your tail, portals, zero friction.",
   "tick": 139,
@@ -306,7 +306,7 @@ export const BATCH_A_MODES={
   "intern": false,
   "hud": "Ghost through your tail, portals, zero friction."
  },
- "ba-piekarnia": {
+ "ba-bakery-at-dawn": {
   "label": "🥐 Bakery at dawn",
   "desc": "Apples worth double, growth +1.",
   "tick": 152,
@@ -330,7 +330,7 @@ export const BATCH_A_MODES={
   "timer": 120,
   "target": 34
  },
- "ba-laboratorium": {
+ "ba-mutation-lab": {
   "label": "🧪 Mutation lab",
   "desc": "The intern, fog and random hazards.",
   "tick": 165,
@@ -352,7 +352,7 @@ export const BATCH_A_MODES={
   "hazardLife": 70,
   "maxHazards": 13
  },
- "ba-stadion": {
+ "ba-champions-stadium": {
   "label": "🏟️ Champions' stadium",
   "desc": "A race against the clock to 25 points.",
   "tick": 178,
@@ -375,7 +375,7 @@ export const BATCH_A_MODES={
   "maxHazards": 14,
   "ai": true
  },
- "ba-las-noc": {
+ "ba-night-owl-forest": {
   "label": "🦉 Night owl forest",
   "desc": "Fog, a deer and golden bones.",
   "tick": 191,
@@ -397,7 +397,7 @@ export const BATCH_A_MODES={
   "hazardLife": 76,
   "maxHazards": 15
  },
- "ba-rzeka": {
+ "ba-raging-river": {
   "label": "🏞️ Raging river",
   "desc": "The current wraps the walls, obstacles float by.",
   "tick": 89,
@@ -419,7 +419,7 @@ export const BATCH_A_MODES={
   "hazardLife": 79,
   "maxHazards": 16
  },
- "ba-gory": {
+ "ba-mountain-trail": {
   "label": "⛰️ Mountain trail",
   "desc": "Steep, fast, a shrinking arena.",
   "tick": 102,
@@ -441,7 +441,7 @@ export const BATCH_A_MODES={
   "hazardLife": 82,
   "maxHazards": 17
  },
- "ba-jaskinia": {
+ "ba-crystal-cave": {
   "label": "🕳️ Crystal cave",
   "desc": "Dark, mines and crystal apples x3.",
   "tick": 115,
@@ -465,7 +465,7 @@ export const BATCH_A_MODES={
   "timer": 120,
   "target": 40
  },
- "ba-farma": {
+ "ba-deer-farm": {
   "label": "🚜 Deer farm",
   "desc": "The deer steals, the shield saves you.",
   "tick": 128,
@@ -487,7 +487,7 @@ export const BATCH_A_MODES={
   "hazardLife": 88,
   "maxHazards": 9
  },
- "ba-cyrk": {
+ "ba-interns-circus": {
   "label": "🎪 Intern's circus",
   "desc": "Reversed controls and teleports.",
   "tick": 141,
@@ -509,7 +509,7 @@ export const BATCH_A_MODES={
   "hazardLife": 91,
   "maxHazards": 10
  },
- "ba-biblioteka-noc": {
+ "ba-planetarium": {
   "label": "🌌 Planetarium",
   "desc": "Stars, portals and a calm pace.",
   "tick": 154,
@@ -531,7 +531,7 @@ export const BATCH_A_MODES={
   "hazardLife": 94,
   "maxHazards": 11
  },
- "ba-sahara-noc": {
+ "ba-caravan-at-dusk": {
   "label": "🐫 Caravan at dusk",
   "desc": "Long tail, gold, a timed target.",
   "tick": 167,
@@ -553,7 +553,7 @@ export const BATCH_A_MODES={
   "hazardLife": 97,
   "maxHazards": 12
  },
- "ba-miasto-deszcz": {
+ "ba-rainy-city": {
   "label": "🌂 Rainy city",
   "desc": "Slippery, fog, apples x2.",
   "tick": 180,
@@ -576,7 +576,7 @@ export const BATCH_A_MODES={
   "maxHazards": 13,
   "ai": true
  },
- "ba-lodowiec": {
+ "ba-cracking-glacier": {
   "label": "🏔️ Cracking glacier",
   "desc": "Snowdrifts, shrinking and a shield.",
   "tick": 193,
@@ -596,7 +596,7 @@ export const BATCH_A_MODES={
   "timer": 120,
   "target": 46
  },
- "ba-plaża": {
+ "ba-korone-beach": {
   "label": "🏖️ Korone beach",
   "desc": "Sun, wrap and a chill pace.",
   "tick": 91,
@@ -618,7 +618,7 @@ export const BATCH_A_MODES={
   "hazardLife": 106,
   "maxHazards": 15
  },
- "ba-podziemia": {
+ "ba-bone-mine": {
   "label": "⛏️ Bone mine",
   "desc": "Rubble, golden bones and a miner deer.",
   "tick": 104,
@@ -640,7 +640,7 @@ export const BATCH_A_MODES={
   "hazardLife": 109,
   "maxHazards": 16
  },
- "ba-final": {
+ "ba-antlerpaw-finale": {
   "label": "🏆 Antlerpaw finale",
   "desc": "Everything at once: boss, fog, target 40.",
   "tick": 117,

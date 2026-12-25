@@ -1,6 +1,6 @@
 // Snake 3D SWARM batch B: 30 parameterized modes, Antler & Paw Labs
 export const BATCH_B_MODES={
- "bb-neon": {
+ "bb-neon-night": {
   "label": "🌆 Neon night",
   "desc": "The city glows, the snake speeds up among the neon lights.",
   "tick": 110,
@@ -18,7 +18,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "The city glows, the snake speeds up among the neon lights."
  },
- "bb-pustynia": {
+ "bb-desert-heat": {
   "label": "🏜️ Desert heat",
   "desc": "Hot, few obstacles, golden apples.",
   "tick": 150,
@@ -36,7 +36,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Hot, few obstacles, golden apples."
  },
- "bb-dzungla": {
+ "bb-jungle": {
   "label": "🌴 Jungle",
   "desc": "Dense trees and a deer in the bushes.",
   "tick": 140,
@@ -54,7 +54,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Dense trees and a deer in the bushes."
  },
- "bb-arktyka": {
+ "bb-arctic": {
   "label": "🧊 Arctic",
   "desc": "Slippery, portals on the ice, fog.",
   "tick": 170,
@@ -72,7 +72,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Slippery, portals on the ice, fog."
  },
- "bb-wulkan2": {
+ "bb-volcano-slope": {
   "label": "🌋 Volcano slope",
   "desc": "Fast, tight, a shield to start.",
   "tick": 105,
@@ -90,7 +90,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Fast, tight, a shield to start."
  },
- "bb-ocean": {
+ "bb-ocean-depths": {
   "label": "🌊 Ocean depths",
   "desc": "The ghost snake swims through its tail.",
   "tick": 160,
@@ -108,7 +108,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "The ghost snake swims through its tail."
  },
- "bb-kosmos": {
+ "bb-space": {
   "label": "🚀 Space",
   "desc": "No walls, golden bones in the void.",
   "tick": 130,
@@ -126,7 +126,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "No walls, golden bones in the void."
  },
- "bb-zamek": {
+ "bb-castle": {
   "label": "🏰 Castle",
   "desc": "Stone obstacles and the intern.",
   "tick": 145,
@@ -144,7 +144,7 @@ export const BATCH_B_MODES={
   "intern": true,
   "hud": "Stone obstacles and the intern."
  },
- "bb-cyrk": {
+ "bb-circus": {
   "label": "🎪 Circus",
   "desc": "Reversed controls in the circus arena.",
   "tick": 125,
@@ -162,7 +162,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Reversed controls in the circus arena."
  },
- "bb-farma": {
+ "bb-farm": {
   "label": "🚜 Farm",
   "desc": "A calm farm, double apples.",
   "tick": 165,
@@ -180,7 +180,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "A calm farm, double apples."
  },
- "bb-szkola": {
+ "bb-school": {
   "label": "🏫 School",
   "desc": "The intern changes your direction in class.",
   "tick": 150,
@@ -198,7 +198,7 @@ export const BATCH_B_MODES={
   "intern": true,
   "hud": "The intern changes your direction in class."
  },
- "bb-laboratorium": {
+ "bb-laboratory": {
   "label": "🧪 Laboratory",
   "desc": "Mutations: growth +2, a shield.",
   "tick": 135,
@@ -216,7 +216,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Mutations: growth +2, a shield."
  },
- "bb-pociag": {
+ "bb-train": {
   "label": "🚂 Train",
   "desc": "A fast train, portals between the carriages.",
   "tick": 95,
@@ -234,7 +234,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "A fast train, portals between the carriages."
  },
- "bb-samolot": {
+ "bb-airplane": {
   "label": "✈️ Airplane",
   "desc": "High up, fast, no obstacles.",
   "tick": 100,
@@ -252,7 +252,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "High up, fast, no obstacles."
  },
- "bb-podziemia": {
+ "bb-underground": {
   "label": "🕳️ Underground",
   "desc": "Dark, fog, golden apples.",
   "tick": 175,
@@ -270,7 +270,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Dark, fog, golden apples."
  },
- "bb-ogrod": {
+ "bb-flower-garden": {
   "label": "🌸 Flower garden",
   "desc": "Flowers, a deer and a calm pace.",
   "tick": 170,
@@ -288,7 +288,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Flowers, a deer and a calm pace."
  },
- "bb-jesien": {
+ "bb-autumn-forest": {
   "label": "🍂 Autumn forest",
   "desc": "Leaves, fog and double points.",
   "tick": 155,
@@ -306,7 +306,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Leaves, fog and double points."
  },
- "bb-zima": {
+ "bb-winter-meadow": {
   "label": "⛄ Winter meadow",
   "desc": "Snow, a shield and golden bones.",
   "tick": 160,
@@ -324,7 +324,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Snow, a shield and golden bones."
  },
- "bb-lato": {
+ "bb-beach": {
   "label": "🏖️ Beach",
   "desc": "Beach, portals and fast apples.",
   "tick": 120,
@@ -342,7 +342,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Beach, portals and fast apples."
  },
- "bb-ksiezyc": {
+ "bb-moon": {
   "label": "🌙 Moon",
   "desc": "Low gravity, ghost and fog.",
   "tick": 180,
@@ -378,7 +378,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "The red planet, obstacles and a deer."
  },
- "bb-pieklo": {
+ "bb-hardcore-hell": {
   "label": "🔥 Hardcore hell",
   "desc": "Fastest, tightest, no shield.",
   "tick": 80,
@@ -396,7 +396,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Fastest, tightest, no shield."
  },
- "bb-niebo": {
+ "bb-zen-sky": {
   "label": "☁️ Zen sky",
   "desc": "Slow, no obstacles, pure zen.",
   "tick": 220,
@@ -414,7 +414,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Slow, no obstacles, pure zen."
  },
- "bb-impreza": {
+ "bb-party": {
   "label": "🎉 Party",
   "desc": "The intern's party chaos.",
   "tick": 115,
@@ -432,7 +432,7 @@ export const BATCH_B_MODES={
   "intern": true,
   "hud": "The intern's party chaos."
  },
- "bb-wyscig2": {
+ "bb-grand-prix": {
   "label": "🏎️ Grand Prix",
   "desc": "A race against time and obstacles.",
   "tick": 90,
@@ -450,7 +450,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "A race against time and obstacles."
  },
- "bb-rycerz": {
+ "bb-knight": {
   "label": "⚔️ Knight",
   "desc": "A shield, a deer and castle walls.",
   "tick": 130,
@@ -468,7 +468,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "A shield, a deer and castle walls."
  },
- "bb-pirat": {
+ "bb-pirates": {
   "label": "🏴‍☠️ Pirates",
   "desc": "Portals, gold and sea fog.",
   "tick": 135,
@@ -486,7 +486,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Portals, gold and sea fog."
  },
- "bb-robot": {
+ "bb-robots": {
   "label": "🤖 Robots",
   "desc": "Precise obstacles, fast tick.",
   "tick": 110,
@@ -504,7 +504,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Precise obstacles, fast tick."
  },
- "bb-dinozaur": {
+ "bb-dinosaurs": {
   "label": "🦕 Dinosaurs",
   "desc": "Giant obstacles, a dinosaur deer.",
   "tick": 150,
@@ -522,7 +522,7 @@ export const BATCH_B_MODES={
   "intern": false,
   "hud": "Giant obstacles, a dinosaur deer."
  },
- "bb-jednorozec": {
+ "bb-unicorn": {
   "label": "🦄 Unicorn",
   "desc": "A rainbow, golden apples and a shield.",
   "tick": 145,

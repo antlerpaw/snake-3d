@@ -1,6 +1,6 @@
 // Snake 3D SWARM catalog: 200 parameterized modes (10 workers x 20), Antler & Paw Labs
 export const SWARM_MODES={
- "wx-slonce": {
+ "wx-sunny-meadow": {
   "label": "☀️ Sunny Meadow",
   "desc": "Perfect hunting weather, with no obstacles and no fog.",
   "tick": 160,
@@ -18,7 +18,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Perfect hunting weather, with no obstacles and no fog."
  },
- "wx-deszcz": {
+ "wx-torrential-rain": {
   "label": "🌧️ Torrential Rain",
   "desc": "Slippery and wet, the snake speeds up between puddles.",
   "tick": 120,
@@ -36,7 +36,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Slippery and wet, the snake speeds up between puddles."
  },
- "wx-burza": {
+ "wx-thunderstorm": {
   "label": "⛈️ Thunderstorm",
   "desc": "Lightning reverses your controls and scares the deer.",
   "tick": 100,
@@ -54,7 +54,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Lightning reverses your controls and scares the deer."
  },
- "wx-snieg": {
+ "wx-blizzard": {
   "label": "🌨️ Blizzard",
   "desc": "Thick snow covers the board, but golden apples still shine.",
   "tick": 180,
@@ -72,7 +72,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Thick snow covers the board, but golden apples still shine."
  },
- "wx-mgla": {
+ "wx-thick-fog": {
   "label": "🌫️ Thick Fog",
   "desc": "You can only see the tip of your nose; ghosts guide you through the fog.",
   "tick": 200,
@@ -90,7 +90,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "You can only see the tip of your nose; ghosts guide you thro"
  },
- "wx-grad": {
+ "wx-hailstorm": {
   "label": "🧊 Hailstorm",
   "desc": "Ice balls fall everywhere, so a shield is essential.",
   "tick": 110,
@@ -108,7 +108,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Ice balls fall everywhere, so a shield is essential."
  },
- "wx-tecza": {
+ "wx-rainbow-after-the-rain": {
   "label": "🌈 Rainbow After the Rain",
   "desc": "A magic rainbow opens portals and multiplies your points.",
   "tick": 150,
@@ -126,7 +126,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A magic rainbow opens portals and multiplies your points."
  },
- "wx-wiatr": {
+ "wx-hurricane": {
   "label": "🌪️ Hurricane",
   "desc": "The wind whips the snake through walls at a dizzying pace.",
   "tick": 90,
@@ -144,7 +144,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The wind whips the snake through walls at a dizzying pace."
  },
- "wx-upal": {
+ "wx-heat-wave": {
   "label": "🥵 Heat Wave",
   "desc": "The heat melts the snake, shrinking it with every bite.",
   "tick": 130,
@@ -162,7 +162,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The heat melts the snake, shrinking it with every bite."
  },
- "wx-mroz": {
+ "wx-bitter-frost": {
   "label": "🥶 Bitter Frost",
   "desc": "Everything freezes; movement is slow and predictable.",
   "tick": 240,
@@ -180,7 +180,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Everything freezes; movement is slow and predictable."
  },
- "wx-zorza": {
+ "wx-northern-lights": {
   "label": "🌌 Northern Lights",
   "desc": "Colorful lights open portals between dimensions.",
   "tick": 170,
@@ -198,7 +198,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Colorful lights open portals between dimensions."
  },
- "wx-pyl": {
+ "wx-sandstorm": {
   "label": "🏜️ Sandstorm",
   "desc": "Sand in your eyes, deer fleeing across the dunes.",
   "tick": 140,
@@ -216,7 +216,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Sand in your eyes, deer fleeing across the dunes."
  },
- "wx-rosa": {
+ "wx-morning-dew": {
   "label": "💧 Morning Dew",
   "desc": "A calm morning; the intern helps collect the dew.",
   "tick": 190,
@@ -234,7 +234,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "A calm morning; the intern helps collect the dew."
  },
- "wx-zmierzch": {
+ "wx-dusk": {
   "label": "🌆 Dusk",
   "desc": "Night is falling and the ghosts are out for a walk.",
   "tick": 165,
@@ -252,7 +252,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Night is falling and the ghosts are out for a walk."
  },
- "wx-piorun-kulisty": {
+ "wx-ball-lightning": {
   "label": "⚡ Ball Lightning",
   "desc": "A ball of energy chases the snake and flips your directions.",
   "tick": 95,
@@ -270,7 +270,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A ball of energy chases the snake and flips your directions."
  },
- "wx-oblok": {
+ "wx-sea-of-clouds": {
   "label": "☁️ Sea of Clouds",
   "desc": "You glide above the clouds; walls do not exist.",
   "tick": 175,
@@ -288,7 +288,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "You glide above the clouds; walls do not exist."
  },
- "wx-suszi": {
+ "wx-drought": {
   "label": "🌵 Drought",
   "desc": "No water anywhere; golden apples are your only salvation.",
   "tick": 155,
@@ -306,7 +306,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "No water anywhere; golden apples are your only salvation."
  },
- "wx-powod": {
+ "wx-flood": {
   "label": "🌊 Flood",
   "desc": "Water floods the board and the portals are whirlpools.",
   "tick": 125,
@@ -324,7 +324,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Water floods the board and the portals are whirlpools."
  },
- "wx-zacmienie": {
+ "wx-solar-eclipse": {
   "label": "🌑 Solar Eclipse",
   "desc": "Total darkness; only the intern knows the way.",
   "tick": 210,
@@ -342,7 +342,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Total darkness; only the intern knows the way."
  },
- "wx-wiosna": {
+ "wx-spring-shower": {
   "label": "🌦️ Spring Shower",
   "desc": "Light rain and sunshine, deer bouncing across the meadow.",
   "tick": 145,
@@ -720,7 +720,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Final hardcore: 40 obstacles, fog, reversal and x4 growth. L"
  },
- "obs-kamienny-ogrod": {
+ "obs-stone-garden": {
   "label": "🪨 Stone Garden",
   "desc": "Boulders scattered across the whole board. Calm pace, clean dodging, no tricks.",
   "tick": 170,
@@ -738,7 +738,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Boulders scattered across the whole board. Calm pace, clean "
  },
- "obs-labirynt-poroza": {
+ "obs-antler-labyrinth-ii": {
   "label": "🧩 Antler Labyrinth II",
   "desc": "A dense antler maze with narrow passages. The bone always lurks behind a wall.",
   "tick": 185,
@@ -756,7 +756,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A dense antler maze with narrow passages. The bone always lu"
  },
- "obs-mur-lesny": {
+ "obs-forest-wall": {
   "label": "🧱 Forest Wall",
   "desc": "A long wall cuts the board in half, leaving one tight gate.",
   "tick": 175,
@@ -774,7 +774,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A long wall cuts the board in half, leaving one tight gate."
  },
- "obs-kolce-i-mgla": {
+ "obs-spikes-in-the-fog": {
   "label": "🌫️ Spikes in the Fog",
   "desc": "Fog hides the spikes until the last moment. Go slow or die fast.",
   "tick": 200,
@@ -792,7 +792,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Fog hides the spikes until the last moment. Go slow or die f"
  },
- "obs-tunel-portalowy": {
+ "obs-portal-tunnels": {
   "label": "🌀 Portal Tunnels",
   "desc": "Maze walls everywhere, but portals fling you to the other side.",
   "tick": 160,
@@ -810,7 +810,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Maze walls everywhere, but portals fling you to the other si"
  },
- "obs-zywoplot": {
+ "obs-hedge-of-doom": {
   "label": "🌿 Hedge of Doom",
   "desc": "A winding hedge creates dead ends. Turning back in a tight corridor is a death sentence.",
   "tick": 180,
@@ -828,7 +828,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A winding hedge creates dead ends. Turning back in a tight c"
  },
- "obs-wraki": {
+ "obs-scrapyard": {
   "label": "🚗 Scrapyard",
   "desc": "Wrecks and barrels block the routes. One shield saves you from your first mistake.",
   "tick": 165,
@@ -846,7 +846,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Wrecks and barrels block the routes. One shield saves you fr"
  },
- "obs-duch-przez-sciany": {
+ "obs-ghost-through-walls": {
   "label": "👻 Ghost Through Walls",
   "desc": "The maze is dense, but as a ghost you pass through obstacles. Your own tail still kills.",
   "tick": 150,
@@ -864,7 +864,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The maze is dense, but as a ghost you pass through obstacles"
  },
- "obs-kurczacy-labirynt": {
+ "obs-shrinking-labyrinth": {
   "label": "🗜️ Shrinking Labyrinth",
   "desc": "The board shrinks and the obstacles stay. Less and less room, more and more points.",
   "tick": 175,
@@ -882,7 +882,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The board shrinks and the obstacles stay. Less and less room"
  },
- "obs-jelen-w-labiryncie": {
+ "obs-deer-in-the-labyrinth": {
   "label": "🦌 Deer in the Labyrinth",
   "desc": "The deer chases the bone through the same maze as you. First come, first served.",
   "tick": 160,
@@ -900,7 +900,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The deer chases the bone through the same maze as you. First"
  },
- "obs-zlota-za-murem": {
+ "obs-golden-bone-behind-the-wall": {
   "label": "✨ Golden Bone Behind the Wall",
   "desc": "Golden bones appear in the worst corners of the maze. The risk pays off.",
   "tick": 170,
@@ -918,7 +918,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Golden bones appear in the worst corners of the maze. The ri"
  },
- "obs-odwrocony-labirynt": {
+ "obs-reversed-labyrinth": {
   "label": "🔀 Reversed Labyrinth",
   "desc": "Reversed controls, narrow corridors. Your brain burns, the snake grows double.",
   "tick": 190,
@@ -936,7 +936,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Reversed controls, narrow corridors. Your brain burns, the s"
  },
- "obs-stazysta-architekt": {
+ "obs-intern-architect": {
   "label": "🧑‍🎓 Intern Architect",
   "desc": "frankenstein-jr turns for you every so often. He designed the maze too.",
   "tick": 185,
@@ -954,7 +954,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "frankenstein-jr turns for you every so often. He designed th"
  },
- "obs-waz-na-krawedzi": {
+ "obs-snake-on-the-edge": {
   "label": "🧗 Snake on the Edge",
   "desc": "The outer walls let you through, but the inside is a minefield of boulders.",
   "tick": 155,
@@ -972,7 +972,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The outer walls let you through, but the inside is a minefie"
  },
- "obs-twierdza": {
+ "obs-deer-fortress": {
   "label": "🏰 Deer Fortress",
   "desc": "A fortress with one gate and treasure inside. A shield and portals help you get in and out.",
   "tick": 175,
@@ -990,7 +990,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A fortress with one gate and treasure inside. A shield and p"
  },
- "obs-pole-minowe": {
+ "obs-minefield": {
   "label": "💣 Minefield",
   "desc": "Fast pace and dense mines. Points x5, one life, reflexes or death.",
   "tick": 120,
@@ -1008,7 +1008,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Fast pace and dense mines. Points x5, one life, reflexes or "
  },
- "obs-bambusowy-gaj": {
+ "obs-bamboo-grove": {
   "label": "🎋 Bamboo Grove",
   "desc": "A bamboo forest growing in neat rows. Slalom between the poles; the pace grows with every bone.",
   "tick": 145,
@@ -1026,7 +1026,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A bamboo forest growing in neat rows. Slalom between the pol"
  },
- "obs-lodowe-sciany": {
+ "obs-ice-walls": {
   "label": "🧊 Ice Walls",
   "desc": "Slippery corridors of an ice maze and fog over the surface. No brakes.",
   "tick": 140,
@@ -1044,7 +1044,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Slippery corridors of an ice maze and fog over the surface. "
  },
- "obs-podziemia": {
+ "obs-antler-paw-underground": {
   "label": "🕳️ Antler & Paw Underground",
   "desc": "Dark underground halls, deer on patrol and golden bones in dead ends.",
   "tick": 180,
@@ -1062,7 +1062,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Dark underground halls, deer on patrol and golden bones in d"
  },
- "obs-ostateczny-labirynt": {
+ "obs-the-ultimate-labyrinth": {
   "label": "☠️ The Ultimate Labyrinth",
   "desc": "Everything at once: the densest maze, shrinking, the intern and reversed controls. Good luck, puppygirl.",
   "tick": 165,
@@ -1080,7 +1080,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Everything at once: the densest maze, shrinking, the intern "
  },
- "spd-rozgrzewka": {
+ "spd-speedrunner-warm-up": {
   "label": "🏃 Speedrunner Warm-Up",
   "desc": "Slightly cranked-up pace to start. Perfect for finding your rhythm before the real sprint.",
   "tick": 160,
@@ -1098,7 +1098,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Slightly cranked-up pace to start. Perfect for finding your "
  },
- "spd-sprint-lesny": {
+ "spd-forest-sprint": {
   "label": "🌲 Forest Sprint",
   "desc": "Faster, and between the trees. A slalom where one hesitation ends the run.",
   "tick": 140,
@@ -1116,7 +1116,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Faster, and between the trees. A slalom where one hesitation"
  },
- "spd-turbo-kosc": {
+ "spd-turbo-bone": {
   "label": "🦴 Turbo Bone",
   "desc": "The pace rises, and golden bones reward those who never lift their paw off the gas.",
   "tick": 130,
@@ -1134,7 +1134,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The pace rises, and golden bones reward those who never lift"
  },
- "spd-blyskawica": {
+ "spd-lightning-bolt": {
   "label": "⚡ Lightning Bolt",
   "desc": "Pure speed, zero obstacles. Just reflexes and an ever-longer tail.",
   "tick": 110,
@@ -1152,7 +1152,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Pure speed, zero obstacles. Just reflexes and an ever-longer"
  },
- "spd-rakieta": {
+ "spd-rocket-with-no-brakes": {
   "label": "🚀 Rocket With No Brakes",
   "desc": "Walls will not stop you, because the board wraps around. Only your own tail will.",
   "tick": 100,
@@ -1170,7 +1170,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Walls will not stop you, because the board wraps around. Onl"
  },
- "spd-wyscig-z-jeleniem": {
+ "spd-race-against-the-deer": {
   "label": "🦌 Race Against the Deer",
   "desc": "The deer sprints for the bone too. First come, first served — the loser is left holding the antlers.",
   "tick": 120,
@@ -1188,7 +1188,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The deer sprints for the bone too. First come, first served "
  },
- "spd-mgla-sprint": {
+ "spd-sprint-in-the-fog": {
   "label": "🌫️ Sprint in the Fog",
   "desc": "You race blind, seeing only a patch of forest in front of your nose. The bone glows; the rest is guesswork.",
   "tick": 125,
@@ -1206,7 +1206,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "You race blind, seeing only a patch of forest in front of yo"
  },
- "spd-odwrotny-bieg": {
+ "spd-backwards-run": {
   "label": "🔄 Backwards Run",
   "desc": "Reversed controls, high pace. Your brain says left, your paws go right, the wall says hello.",
   "tick": 135,
@@ -1224,7 +1224,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Reversed controls, high pace. Your brain says left, your paw"
  },
- "spd-duch-sprinter": {
+ "spd-sprinter-ghost": {
   "label": "👻 Sprinter Ghost",
   "desc": "You pass through your own tail, so your only enemies are the wall and your confidence.",
   "tick": 95,
@@ -1260,7 +1260,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Portals shorten the route, but at this pace it is easy to po"
  },
- "spd-kurczacy-sprint": {
+ "spd-shrinking-sprint": {
   "label": "🧱 Shrinking Sprint",
   "desc": "The board shrinks, the pace does not. Every bone makes it tighter and faster in your head.",
   "tick": 120,
@@ -1278,7 +1278,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The board shrinks, the pace does not. Every bone makes it ti"
  },
- "spd-stazysta-na-gazie": {
+ "spd-intern-on-the-gas": {
   "label": "🧑‍💻 Intern on the Gas",
   "desc": "frankenstein-jr yanks the steering wheel every so often. You sprint, he helps. Allegedly.",
   "tick": 130,
@@ -1296,7 +1296,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "frankenstein-jr yanks the steering wheel every so often. You"
  },
- "spd-predkosc-swiatla": {
+ "spd-speed-of-light": {
   "label": "💨 Speed of Light",
   "desc": "70 ms per move. The board wraps, the bones are golden, and you are mostly a memory.",
   "tick": 70,
@@ -1314,7 +1314,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "70 ms per move. The board wraps, the bones are golden, and y"
  },
- "spd-autostrada-jeleni": {
+ "spd-deer-highway": {
   "label": "🛣️ Deer Highway",
   "desc": "A fast route full of obstacles and a deer in the oncoming lane. A ticket for exceeding common sense.",
   "tick": 105,
@@ -1332,7 +1332,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A fast route full of obstacles and a deer in the oncoming la"
  },
- "spd-nocny-rajd": {
+ "spd-night-rally": {
   "label": "🌙 Night Rally",
   "desc": "Fog, portals and rally pace. The navigator lost the map, the deer lost its patience.",
   "tick": 110,
@@ -1350,7 +1350,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Fog, portals and rally pace. The navigator lost the map, the"
  },
- "spd-odwrotna-rakieta": {
+ "spd-reverse-rocket": {
   "label": "🎢 Reverse Rocket",
   "desc": "Reversed controls at rocket speed. The shield saves you once, then you are on your own.",
   "tick": 90,
@@ -1368,7 +1368,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Reversed controls at rocket speed. The shield saves you once"
  },
- "spd-duch-we-mgle": {
+ "spd-ghost-in-the-fog": {
   "label": "🕯️ Ghost in the Fog",
   "desc": "You see almost nothing, but you pass through your tail. A sprint through a phantom forest.",
   "tick": 100,
@@ -1386,7 +1386,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "You see almost nothing, but you pass through your tail. A sp"
  },
- "spd-final-speedruna": {
+ "spd-speedrun-final": {
   "label": "🏁 Speedrun Final",
   "desc": "Everything at once: a shrinking board, a deer, golden bones and a pace where you cannot see the finish.",
   "tick": 95,
@@ -1404,7 +1404,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Everything at once: a shrinking board, a deer, golden bones "
  },
- "spd-stazysta-turbo": {
+ "spd-turbo-intern": {
   "label": "🔥 Turbo Intern",
   "desc": "Maximum chaos: the intern yanks, controls are reversed, and you still have to finish first.",
   "tick": 85,
@@ -1422,7 +1422,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Maximum chaos: the intern yanks, controls are reversed, and "
  },
- "spd-absolutne-ekstremum": {
+ "spd-absolute-extreme": {
   "label": "☠️ Absolute Extreme",
   "desc": "55 ms, fog, a deer, portals, a shrinking board and the intern. Surviving is already a world record.",
   "tick": 55,
@@ -1440,7 +1440,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "55 ms, fog, a deer, portals, a shrinking board and the inter"
  },
- "deer-las-swit": {
+ "deer-forest-at-dawn": {
   "label": "🌲 Forest at Dawn",
   "desc": "A calm morning among the pines; the first deer step out into the clearing.",
   "tick": 150,
@@ -1458,7 +1458,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A calm morning among the pines; the first deer step out into"
  },
- "deer-rykowisko": {
+ "deer-the-rut": {
   "label": "🦌 The Rut",
   "desc": "Mating season: stags roar, the forest trembles, and points come faster.",
   "tick": 120,
@@ -1476,7 +1476,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Mating season: stags roar, the forest trembles, and points c"
  },
- "deer-mgla-nad-bagnem": {
+ "deer-fog-over-the-swamp": {
   "label": "🌫️ Fog Over the Swamp",
   "desc": "Thick fog over the wetlands — you only see a patch of the board.",
   "tick": 140,
@@ -1494,7 +1494,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Thick fog over the wetlands — you only see a patch of the bo"
  },
- "deer-zloty-jelen": {
+ "deer-golden-deer": {
   "label": "✨ Golden Deer",
   "desc": "The legendary golden deer circles the forest. Catch it before it vanishes.",
   "tick": 110,
@@ -1512,7 +1512,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The legendary golden deer circles the forest. Catch it befor"
  },
- "deer-stado-w-panice": {
+ "deer-panicked-herd": {
   "label": "💨 Panicked Herd",
   "desc": "A spooked herd stampedes across the board and scrambles your directions.",
   "tick": 90,
@@ -1530,7 +1530,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A spooked herd stampedes across the board and scrambles your"
  },
- "deer-puszcza-gesta": {
+ "deer-dense-primeval-forest": {
   "label": "🌳 Dense Primeval Forest",
   "desc": "The trees grow so thick that every turn is a fight for survival.",
   "tick": 130,
@@ -1548,7 +1548,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The trees grow so thick that every turn is a fight for survi"
  },
- "deer-polana-ksiezycowa": {
+ "deer-moonlit-clearing": {
   "label": "🌙 Moonlit Clearing",
   "desc": "A night clearing in moonlight; deer ghosts pass through obstacles.",
   "tick": 125,
@@ -1566,7 +1566,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A night clearing in moonlight; deer ghosts pass through obst"
  },
- "deer-stazysta-lesniczy": {
+ "deer-intern-forester": {
   "label": "🧑‍🌾 Intern Forester",
   "desc": "Frankenstein-jr on his internship gets lost in the forest and breaks something every few moments.",
   "tick": 135,
@@ -1584,7 +1584,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Frankenstein-jr on his internship gets lost in the forest an"
  },
- "deer-trop-w-sniegu": {
+ "deer-tracks-in-the-snow": {
   "label": "❄️ Tracks in the Snow",
   "desc": "A winter forest, hoofprints in the snow and slower, slippery movement.",
   "tick": 170,
@@ -1602,7 +1602,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A winter forest, hoofprints in the snow and slower, slippery"
  },
- "deer-wodopoj": {
+ "deer-watering-hole-at-dusk": {
   "label": "💧 Watering Hole at Dusk",
   "desc": "Deer come down to the watering hole; portals between the stream banks.",
   "tick": 130,
@@ -1620,7 +1620,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Deer come down to the watering hole; portals between the str"
  },
- "deer-poroze-krola": {
+ "deer-antlers-of-the-forest-king": {
   "label": "👑 Antlers of the Forest King",
   "desc": "The Forest King does not forgive mistakes: fast play and huge antler obstacles.",
   "tick": 95,
@@ -1638,7 +1638,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The Forest King does not forgive mistakes: fast play and hug"
  },
- "deer-bagienne-ognie": {
+ "deer-swamp-lights": {
   "label": "🔥 Swamp Lights",
   "desc": "Will-o'-the-wisps lead you into the swamp; controls reverse without warning.",
   "tick": 115,
@@ -1656,7 +1656,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Will-o'-the-wisps lead you into the swamp; controls reverse "
  },
- "deer-jelen-duch": {
+ "deer-ghost-deer": {
   "label": "👻 Ghost Deer",
   "desc": "A spectral deer passes through trees — you do too, but only sometimes.",
   "tick": 120,
@@ -1674,7 +1674,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A spectral deer passes through trees — you do too, but only "
  },
- "deer-wiosenne-cieleta": {
+ "deer-spring-fawns": {
   "label": "🌸 Spring Fawns",
   "desc": "Little fawns everywhere: lots of deer, little room, adorable chaos.",
   "tick": 140,
@@ -1692,7 +1692,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Little fawns everywhere: lots of deer, little room, adorable"
  },
- "deer-burza-nad-puszcza": {
+ "deer-storm-over-the-forest": {
   "label": "⛈️ Storm Over the Forest",
   "desc": "Lightning, wind and panicked deer. The forest in survival mode.",
   "tick": 85,
@@ -1710,7 +1710,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Lightning, wind and panicked deer. The forest in survival mo"
  },
- "deer-stary-dab": {
+ "deer-the-old-oak": {
   "label": "🌰 The Old Oak",
   "desc": "Portals and forest guardians circle the ancient oak.",
   "tick": 145,
@@ -1728,7 +1728,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Portals and forest guardians circle the ancient oak."
  },
- "deer-jesienne-liscie": {
+ "deer-autumn-leaves": {
   "label": "🍂 Autumn Leaves",
   "desc": "Leaves block your view, and the snake shrinks with every lap around the clearing.",
   "tick": 125,
@@ -1746,7 +1746,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Leaves block your view, and the snake shrinks with every lap"
  },
- "deer-nocny-lowca": {
+ "deer-night-hunter": {
   "label": "🏹 Night Hunter",
   "desc": "Darkness, fog and one golden target. A mistake costs everything.",
   "tick": 100,
@@ -1764,7 +1764,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Darkness, fog and one golden target. A mistake costs everyth"
  },
- "deer-labirynt-korzeni": {
+ "deer-root-labyrinth": {
   "label": "🪵 Root Labyrinth",
   "desc": "Roots form a maze, and portals are the only shortcut.",
   "tick": 150,
@@ -1782,7 +1782,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Roots form a maze, and portals are the only shortcut."
  },
- "deer-wielka-migracja": {
+ "deer-the-great-migration": {
   "label": "🧭 The Great Migration",
   "desc": "The whole herd moves through the forest: maximum deer and total chaos.",
   "tick": 80,
@@ -1800,7 +1800,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The whole herd moves through the forest: maximum deer and to"
  },
- "chaos-stazysta-pierwszy-dzien": {
+ "chaos-intern-day-one": {
   "label": "🧑‍💻 Intern: Day One",
   "desc": "Frankenstein-jr just arrived and everything is already flashing. Calm pace, light chaos.",
   "tick": 140,
@@ -1818,7 +1818,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Frankenstein-jr just arrived and everything is already flash"
  },
- "chaos-stazysta-prod": {
+ "chaos-intern-pushed-to-prod": {
   "label": "🔥 Intern Pushed to Prod",
   "desc": "Friday 16:59, the deploy went out. Fast, dense and no rollback.",
   "tick": 75,
@@ -1836,7 +1836,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Friday 16:59, the deploy went out. Fast, dense and no rollba"
  },
- "chaos-kawa-zamiast-snu": {
+ "chaos-coffee-instead-of-sleep": {
   "label": "☕ Coffee Instead of Sleep",
   "desc": "Third espresso and your hands turn on their own. Very fast tick; golden apples save you.",
   "tick": 65,
@@ -1854,7 +1854,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Third espresso and your hands turn on their own. Very fast t"
  },
- "chaos-mgla-nad-serwerownia": {
+ "chaos-fog-over-the-server-room": {
   "label": "🌫️ Fog Over the Server Room",
   "desc": "You cannot see the board, only errors in the logs. Fog and obstacles.",
   "tick": 110,
@@ -1872,7 +1872,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "You cannot see the board, only errors in the logs. Fog and o"
  },
- "chaos-odwrotny-code-review": {
+ "chaos-reverse-code-review": {
   "label": "🔀 Reverse Code Review",
   "desc": "Comments say left, they mean right. Controls reversed.",
   "tick": 100,
@@ -1890,7 +1890,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Comments say left, they mean right. Controls reversed."
  },
- "chaos-duch-w-repo": {
+ "chaos-ghost-in-the-repo": {
   "label": "👻 Ghost in the Repo",
   "desc": "You pass through walls like an old commit through CI. Ghost mode.",
   "tick": 95,
@@ -1908,7 +1908,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "You pass through walls like an old commit through CI. Ghost "
  },
- "chaos-portale-hr": {
+ "chaos-hr-portals": {
   "label": "🌀 HR Portals",
   "desc": "You walk into an interview and walk out in another department. Portals everywhere.",
   "tick": 90,
@@ -1926,7 +1926,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "You walk into an interview and walk out in another departmen"
  },
- "chaos-jelenie-w-biurze": {
+ "chaos-deer-in-the-office": {
   "label": "🦌 Deer in the Office",
   "desc": "Deer have taken over the open space. Watch where you turn.",
   "tick": 105,
@@ -1944,7 +1944,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Deer have taken over the open space. Watch where you turn."
  },
- "chaos-zlote-jablko-budzetu": {
+ "chaos-golden-apple-of-the-budget": {
   "label": "🍎 Golden Apple of the Budget",
   "desc": "The Q4 budget has been found. Golden apples and a x5 multiplier.",
   "tick": 85,
@@ -1962,7 +1962,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The Q4 budget has been found. Golden apples and a x5 multipl"
  },
- "chaos-tarcza-szefa": {
+ "chaos-the-bosss-shield": {
   "label": "🛡️ The Boss's Shield",
   "desc": "The boss takes one mistake for you. You have a shield, but the pace rises.",
   "tick": 80,
@@ -1980,7 +1980,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The boss takes one mistake for you. You have a shield, but t"
  },
- "chaos-kurczenie-sie-deadline": {
+ "chaos-shrinking-deadline": {
   "label": "⏳ Shrinking Deadline",
   "desc": "The deadline shrinks, and so does the snake. Survive as long as you can.",
   "tick": 70,
@@ -1998,7 +1998,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The deadline shrinks, and so does the snake. Survive as long"
  },
- "chaos-wrap-around-swiata": {
+ "chaos-wrap-around-the-world": {
   "label": "🌍 Wrap Around the World",
   "desc": "Exit on one side, come back on the other. No walls, full chaos.",
   "tick": 90,
@@ -2016,7 +2016,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Exit on one side, come back on the other. No walls, full cha"
  },
- "chaos-stazysta-usuwa-baze": {
+ "chaos-intern-drops-the-database": {
   "label": "🗑️ Intern Drops the Database",
   "desc": "The DROP TABLE went through. Reversed controls, fog and panic.",
   "tick": 75,
@@ -2034,7 +2034,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The DROP TABLE went through. Reversed controls, fog and pani"
  },
- "chaos-nocny-deploy": {
+ "chaos-night-deploy": {
   "label": "🌙 Night Deploy",
   "desc": "Deploying at 3 AM. Fog, ghost and portals; coffee mandatory.",
   "tick": 85,
@@ -2052,7 +2052,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Deploying at 3 AM. Fog, ghost and portals; coffee mandatory."
  },
- "chaos-sprint-bez-backlogu": {
+ "chaos-sprint-without-a-backlog": {
   "label": "🏃 Sprint Without a Backlog",
   "desc": "Nobody knows what we are doing, but we are doing it fast. Extreme tick.",
   "tick": 55,
@@ -2070,7 +2070,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Nobody knows what we are doing, but we are doing it fast. Ex"
  },
- "chaos-labirynt-jiry": {
+ "chaos-jira-labyrinth": {
   "label": "🧩 Jira Labyrinth",
   "desc": "One ticket leads to another. Tons of obstacles, slow pace.",
   "tick": 130,
@@ -2088,7 +2088,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "One ticket leads to another. Tons of obstacles, slow pace."
  },
- "chaos-frankenstein-jr-szaleje": {
+ "chaos-frankenstein-jr-goes-wild": {
   "label": "🧟 Frankenstein-jr Goes Wild",
   "desc": "The intern stitched all the modes together at once. Everything enabled.",
   "tick": 70,
@@ -2106,7 +2106,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The intern stitched all the modes together at once. Everythi"
  },
- "chaos-cichy-piatek": {
+ "chaos-quiet-friday": {
   "label": "🤫 Quiet Friday",
   "desc": "Supposedly calm, but deer lurk around the corner. Gentle chaos.",
   "tick": 125,
@@ -2124,7 +2124,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Supposedly calm, but deer lurk around the corner. Gentle cha"
  },
- "chaos-awaria-klawiatury": {
+ "chaos-keyboard-failure": {
   "label": "⌨️ Keyboard Failure",
   "desc": "Keys work backwards and randomly in your head. Reverse plus speed.",
   "tick": 65,
@@ -2142,7 +2142,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Keys work backwards and randomly in your head. Reverse plus "
  },
- "chaos-ostateczny-chaos": {
+ "chaos-ultimate-chaos": {
   "label": "💥 Ultimate Chaos",
   "desc": "Batch finale: fast, dense, foggy and with the intern on board.",
   "tick": 60,
@@ -2160,7 +2160,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Batch finale: fast, dense, foggy and with the intern on boar"
  },
- "night-mgla-nad-lakami": {
+ "night-fog-over-the-meadows": {
   "label": "🌫️ Fog Over the Meadows",
   "desc": "Thick fog hides the bones; you only see a few tiles around your head.",
   "tick": 170,
@@ -2178,7 +2178,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Thick fog hides the bones; you only see a few tiles around y"
  },
- "night-ksiezycowa-polana": {
+ "night-moonlit-clearing": {
   "label": "🌕 Moonlit Clearing",
   "desc": "The full moon lights up the fog, but the deer are not sleeping.",
   "tick": 150,
@@ -2196,7 +2196,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The full moon lights up the fog, but the deer are not sleepi"
  },
- "night-czarna-godzina": {
+ "night-the-black-hour": {
   "label": "🕛 The Black Hour",
   "desc": "The darkest hour of the night: faster, denser, higher-scoring.",
   "tick": 120,
@@ -2214,7 +2214,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The darkest hour of the night: faster, denser, higher-scorin"
  },
- "night-latarnia-stazysty": {
+ "night-the-interns-lantern": {
   "label": "🔦 The Intern's Lantern",
   "desc": "The intern shines a flashlight and sometimes gets lost in the fog.",
   "tick": 160,
@@ -2232,7 +2232,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The intern shines a flashlight and sometimes gets lost in th"
  },
- "night-sowy-na-warcie": {
+ "night-owls-on-watch": {
   "label": "🦉 Owls on Watch",
   "desc": "Owls see through the fog and hint at where the bone is.",
   "tick": 180,
@@ -2250,7 +2250,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Owls see through the fog and hint at where the bone is."
  },
- "night-wilcza-noc": {
+ "night-wolf-night": {
   "label": "🐺 Wolf Night",
   "desc": "Howling in the distance; deer race through the fog.",
   "tick": 130,
@@ -2268,7 +2268,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Howling in the distance; deer race through the fog."
  },
- "night-swietliki": {
+ "night-fireflies": {
   "label": "✨ Fireflies",
   "desc": "Fireflies mark the way to the golden bones.",
   "tick": 165,
@@ -2286,7 +2286,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Fireflies mark the way to the golden bones."
  },
- "night-mglany-labirynt": {
+ "night-foggy-labyrinth": {
   "label": "🌀 Foggy Labyrinth",
   "desc": "Obstacles emerge from the fog at the last moment.",
   "tick": 155,
@@ -2304,7 +2304,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Obstacles emerge from the fog at the last moment."
  },
- "night-nocny-porter": {
+ "night-night-porter": {
   "label": "🚪 Night Porter",
   "desc": "Portals glow in the fog like doors to another forest.",
   "tick": 145,
@@ -2322,7 +2322,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Portals glow in the fog like doors to another forest."
  },
- "night-duch-poroza": {
+ "night-antler-ghost": {
   "label": "👻 Antler Ghost",
   "desc": "The deer ghost passes through walls; you do too — almost.",
   "tick": 150,
@@ -2340,7 +2340,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The deer ghost passes through walls; you do too — almost."
  },
- "night-odwrocona-polnoc": {
+ "night-reversed-north": {
   "label": "🧭 Reversed North",
   "desc": "In the fog the compass goes crazy: controls reversed.",
   "tick": 175,
@@ -2358,7 +2358,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "In the fog the compass goes crazy: controls reversed."
  },
- "night-senny-waz": {
+ "night-sleepy-snake": {
   "label": "😴 Sleepy Snake",
   "desc": "A slow night, but the snake shrinks from sleepiness.",
   "tick": 210,
@@ -2376,7 +2376,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "A slow night, but the snake shrinks from sleepiness."
  },
- "night-burza-nocna": {
+ "night-night-storm": {
   "label": "⛈️ Night Storm",
   "desc": "Lightning briefly scatters the fog; the pace rises.",
   "tick": 110,
@@ -2394,7 +2394,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Lightning briefly scatters the fog; the pace rises."
  },
- "night-mgla-i-tarcza": {
+ "night-fog-and-shield": {
   "label": "🛡️ Fog and Shield",
   "desc": "One shield for a nighttime stumble in the dark.",
   "tick": 160,
@@ -2412,7 +2412,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "One shield for a nighttime stumble in the dark."
  },
- "night-zlota-polnoc": {
+ "night-golden-midnight": {
   "label": "🦴 Golden Midnight",
   "desc": "At midnight golden bones rain down like stars.",
   "tick": 140,
@@ -2430,7 +2430,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "At midnight golden bones rain down like stars."
  },
- "night-jeleni-rajd": {
+ "night-night-deer-rally": {
   "label": "🦌 Night Deer Rally",
   "desc": "Three deer race you for bones in the fog.",
   "tick": 135,
@@ -2448,7 +2448,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Three deer race you for bones in the fog."
  },
- "night-kurczaca-sie-noc": {
+ "night-shrinking-night": {
   "label": "🌑 Shrinking Night",
   "desc": "Darkness eats the edges of the board; the fog thickens.",
   "tick": 150,
@@ -2466,7 +2466,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Darkness eats the edges of the board; the fog thickens."
  },
- "night-noc-bez-konca": {
+ "night-endless-night": {
   "label": "♾️ Endless Night",
   "desc": "World wrap, fog and ghosts — the night never ends.",
   "tick": 145,
@@ -2484,7 +2484,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "World wrap, fog and ghosts — the night never ends."
  },
- "night-mglisty-stazysta": {
+ "night-foggy-intern": {
   "label": "🧑‍💻 Foggy Intern",
   "desc": "The intern codes in the fog; everything works backwards.",
   "tick": 155,
@@ -2502,7 +2502,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The intern codes in the fog; everything works backwards."
  },
- "night-swit-nad-mgla": {
+ "night-dawn-over-the-fog": {
   "label": "🌅 Dawn Over the Fog",
   "desc": "The final stretch before dawn: fast and for big points.",
   "tick": 100,
@@ -2520,7 +2520,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The final stretch before dawn: fast and for big points."
  },
- "portal-lustrzane-blizniaki": {
+ "portal-mirror-twins": {
   "label": "🪞 Mirror Twins",
   "desc": "Two portals stare at each other like twins; controls are mirrored and the exit always surprises.",
   "tick": 160,
@@ -2538,7 +2538,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Two portals stare at each other like twins; controls are mir"
  },
- "portal-sala-luster": {
+ "portal-hall-of-mirrors": {
   "label": "🪩 Hall of Mirrors",
   "desc": "Four portals and reversed turns in a hall full of reflections. Do not trust your own eyes.",
   "tick": 145,
@@ -2556,7 +2556,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Four portals and reversed turns in a hall full of reflection"
  },
- "portal-korytarz-niekonczonosci": {
+ "portal-corridor-of-infinity": {
   "label": "♾️ Corridor of Infinity",
   "desc": "Walls wrap the board, and portals add shortcuts through an endless corridor.",
   "tick": 150,
@@ -2574,7 +2574,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Walls wrap the board, and portals add shortcuts through an e"
  },
- "portal-odwrocony-swiat": {
+ "portal-upside-down-world": {
   "label": "🙃 Upside-Down World",
   "desc": "Everything is backwards: turns, sense of direction and where you land.",
   "tick": 155,
@@ -2592,7 +2592,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Everything is backwards: turns, sense of direction and where"
  },
- "portal-mgliste-lustro": {
+ "portal-foggy-mirror": {
   "label": "🌫️ Foggy Mirror",
   "desc": "Fog eats the board; only portals and your head's reflection in the dark remain.",
   "tick": 175,
@@ -2610,7 +2610,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Fog eats the board; only portals and your head's reflection "
  },
- "portal-duch-przez-lustro": {
+ "portal-ghost-through-the-mirror": {
   "label": "👻 Ghost Through the Mirror",
   "desc": "As a ghost you pass through your own body and pop out of portals like from the afterlife.",
   "tick": 140,
@@ -2628,7 +2628,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "As a ghost you pass through your own body and pop out of por"
  },
- "portal-jelen-w-lustrze": {
+ "portal-deer-in-the-mirror": {
   "label": "🦌 Deer in the Mirror",
   "desc": "A deer lurks on the other side of the mirror and steals bones when you teleport without a plan.",
   "tick": 150,
@@ -2646,7 +2646,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A deer lurks on the other side of the mirror and steals bone"
  },
- "portal-zlote-odbicie": {
+ "portal-golden-reflection": {
   "label": "✨ Golden Reflection",
   "desc": "Golden bones shine in portal reflections. Collect them fast, before they vanish.",
   "tick": 135,
@@ -2664,7 +2664,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Golden bones shine in portal reflections. Collect them fast,"
  },
- "portal-stazysta-teleporter": {
+ "portal-intern-teleporter": {
   "label": "🧑‍💻 Intern Teleporter",
   "desc": "The intern keeps taking control and throwing you into a random portal. Good luck.",
   "tick": 150,
@@ -2682,7 +2682,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The intern keeps taking control and throwing you into a rand"
  },
- "portal-kalejdoskop": {
+ "portal-kaleidoscope": {
   "label": "🔮 Kaleidoscope",
   "desc": "Six portals, reversed controls and a board like a shaken kaleidoscope.",
   "tick": 130,
@@ -2700,7 +2700,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Six portals, reversed controls and a board like a shaken kal"
  },
- "portal-pekniete-lustro": {
+ "portal-cracked-mirror": {
   "label": "💥 Cracked Mirror",
   "desc": "Cracks are obstacles, and every trip through a portal shrinks the snake by a segment.",
   "tick": 160,
@@ -2718,7 +2718,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Cracks are obstacles, and every trip through a portal shrink"
  },
- "portal-ciemna-strona": {
+ "portal-dark-side-of-the-mirror": {
   "label": "🌑 Dark Side of the Mirror",
   "desc": "On the dark side you see almost nothing. Portals are the only lighthouses.",
   "tick": 165,
@@ -2736,7 +2736,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "On the dark side you see almost nothing. Portals are the onl"
  },
- "portal-labirynt-portali": {
+ "portal-portal-labyrinth": {
   "label": "🌀 Portal Labyrinth",
   "desc": "Eight portals in a maze of obstacles. A map in your head or doom in the reflections.",
   "tick": 155,
@@ -2754,7 +2754,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Eight portals in a maze of obstacles. A map in your head or "
  },
- "portal-szybkie-odbicie": {
+ "portal-fast-reflection": {
   "label": "⚡ Fast Reflection",
   "desc": "Lightning pace and portals on every corner. Reflexes or a wall.",
   "tick": 95,
@@ -2772,7 +2772,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Lightning pace and portals on every corner. Reflexes or a wa"
  },
- "portal-wolne-lustro": {
+ "portal-slow-mirror": {
   "label": "🐢 Slow Mirror",
   "desc": "A slow, meditative cruise through portals — but one mistake and the mirror cracks.",
   "tick": 220,
@@ -2790,7 +2790,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A slow, meditative cruise through portals — but one mistake "
  },
- "portal-jelen-przez-portal": {
+ "portal-deer-through-the-portal": {
   "label": "🦌 Deer Through the Portal",
   "desc": "The deer can use portals too. Escape through mirrors before the antlers catch you.",
   "tick": 140,
@@ -2808,7 +2808,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The deer can use portals too. Escape through mirrors before "
  },
- "portal-tarcza-lustrzana": {
+ "portal-mirror-shield": {
   "label": "🛡️ Mirror Shield",
   "desc": "A mirror shield protects you from one mistake; the rest depends on your turns.",
   "tick": 150,
@@ -2826,7 +2826,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "A mirror shield protects you from one mistake; the rest depe"
  },
- "portal-kurczace-odbicie": {
+ "portal-shrinking-reflection": {
   "label": "📉 Shrinking Reflection",
   "desc": "Every apple gives points, but the reflection shrinks the snake. Short snake, big risk.",
   "tick": 145,
@@ -2844,7 +2844,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Every apple gives points, but the reflection shrinks the sna"
  },
- "portal-stazysta-w-lustrze": {
+ "portal-intern-in-the-mirror": {
   "label": "🪞 Intern in the Mirror",
   "desc": "The intern steers your reflection and confuses left with right. Two heads, zero understanding.",
   "tick": 160,
@@ -2862,7 +2862,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The intern steers your reflection and confuses left with rig"
  },
- "portal-ostateczne-lustro": {
+ "portal-the-ultimate-mirror": {
   "label": "👑 The Ultimate Mirror",
   "desc": "Finale: fog, deer, intern, reversal and ten portals. Only a master of reflections survives.",
   "tick": 120,
@@ -3240,7 +3240,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Everything turns to gold — even the obstacles hurt more."
  },
- "xmas-choinka": {
+ "xmas-puppygirl-christmas-tree": {
   "label": "🎄 Puppygirl Christmas Tree",
   "desc": "Decorate the tree with your tail, collect baubles and do not crash into the presents under it.",
   "tick": 140,
@@ -3258,7 +3258,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Decorate the tree with your tail, collect baubles and do not"
  },
- "xmas-renifery": {
+ "xmas-reindeer-sleigh": {
   "label": "🦌 Reindeer Sleigh",
   "desc": "Reindeer race across the board; hold on to Santa's sleigh and catch golden bells.",
   "tick": 90,
@@ -3276,7 +3276,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Reindeer race across the board; hold on to Santa's sleigh an"
  },
- "xmas-pierniki": {
+ "xmas-gingerbread-puppygirl": {
   "label": "🍪 Gingerbread Puppygirl",
   "desc": "Sweet gingerbread grows fast, and icing makes your tail slide like on ice.",
   "tick": 160,
@@ -3294,7 +3294,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Sweet gingerbread grows fast, and icing makes your tail slid"
  },
- "xmas-snieg": {
+ "xmas-blizzard-in-the-kennel": {
   "label": "❄️ Blizzard in the Kennel",
   "desc": "Snow fog covers the board; puppygirl ears point the way to the presents.",
   "tick": 150,
@@ -3312,7 +3312,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Snow fog covers the board; puppygirl ears point the way to t"
  },
- "xmas-mikolaj": {
+ "xmas-ghost-santa": {
   "label": "🎅 Ghost Santa",
   "desc": "Pass through chimneys like Santa's ghost, but watch out for reversed controls.",
   "tick": 120,
@@ -3330,7 +3330,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Pass through chimneys like Santa's ghost, but watch out for "
  },
- "xmas-wigilia": {
+ "xmas-puppygirl-christmas-eve": {
   "label": "🍽️ Puppygirl Christmas Eve",
   "desc": "12 dishes on the table, every bite lengthens your tail, the intern serves compote.",
   "tick": 180,
@@ -3348,7 +3348,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "12 dishes on the table, every bite lengthens your tail, the "
  },
- "xmas-koleda": {
+ "xmas-portal-carol": {
   "label": "🎵 Portal Carol",
   "desc": "Carolers teleport you between houses; sing and collect little stars.",
   "tick": 110,
@@ -3366,7 +3366,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Carolers teleport you between houses; sing and collect littl"
  },
- "xmas-swiatelka": {
+ "xmas-neon-christmas-lights": {
   "label": "✨ Neon Christmas Lights",
   "desc": "Fast Christmas lights twinkle; golden baubles are worth five times more.",
   "tick": 70,
@@ -3384,7 +3384,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Fast Christmas lights twinkle; golden baubles are worth five"
  },
- "xmas-grinch": {
+ "xmas-grinch-steals-the-presents": {
   "label": "💚 Grinch Steals the Presents",
   "desc": "The Grinch chases the puppygirl; a gingerbread shield protects against tail theft.",
   "tick": 100,
@@ -3402,7 +3402,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The Grinch chases the puppygirl; a gingerbread shield protec"
  },
- "xmas-lodowisko": {
+ "xmas-puppygirl-ice-rink": {
   "label": "⛸️ Puppygirl Ice Rink",
   "desc": "A slippery surface, a wrapping board and reindeer sliding in circles.",
   "tick": 85,
@@ -3420,7 +3420,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "A slippery surface, a wrapping board and reindeer sliding in"
  },
- "xmas-gwiazda": {
+ "xmas-first-star": {
   "label": "⭐ First Star",
   "desc": "Wait for the first star in the darkness; fog and portals lead to the stable.",
   "tick": 170,
@@ -3438,7 +3438,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Wait for the first star in the darkness; fog and portals lea"
  },
- "xmas-prezenty": {
+ "xmas-present-factory": {
   "label": "🎁 Present Factory",
   "desc": "The intern wraps presents, the conveyor speeds up, and your tail grows like ribbon.",
   "tick": 95,
@@ -3456,7 +3456,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The intern wraps presents, the conveyor speeds up, and your "
  },
- "xmas-bombki": {
+ "xmas-explosive-baubles": {
   "label": "🔴 Explosive Baubles",
   "desc": "Fragile baubles are obstacles; the puppygirl ghost slips between the branches.",
   "tick": 130,
@@ -3474,7 +3474,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Fragile baubles are obstacles; the puppygirl ghost slips bet"
  },
- "xmas-kakao": {
+ "xmas-cocoa-with-marshmallows": {
   "label": "☕ Cocoa With Marshmallows",
   "desc": "Warm cocoa slows time; marshmallows shorten your tail and grant a shield.",
   "tick": 200,
@@ -3492,7 +3492,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Warm cocoa slows time; marshmallows shorten your tail and gr"
  },
- "xmas-sylwester": {
+ "xmas-puppygirl-new-years-eve": {
   "label": "🎆 Puppygirl New Year's Eve",
   "desc": "Fireworks, fast pace and golden confetti for the most persistent puppygirl.",
   "tick": 60,
@@ -3510,7 +3510,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "Fireworks, fast pace and golden confetti for the most persis"
  },
- "xmas-baltyk": {
+ "xmas-baltic-sea-in-winter": {
   "label": "🌊 Baltic Sea in Winter",
   "desc": "The frozen Baltic, fog from the sea and reindeer on an ice floe.",
   "tick": 145,
@@ -3528,7 +3528,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The frozen Baltic, fog from the sea and reindeer on an ice f"
  },
- "xmas-uszy": {
+ "xmas-ears-with-a-bow": {
   "label": "🎀 Ears With a Bow",
   "desc": "The bow on the puppygirl's ears glows in the dark and opens portals.",
   "tick": 115,
@@ -3546,7 +3546,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "The bow on the puppygirl's ears glows in the dark and opens "
  },
- "xmas-dzwonki": {
+ "xmas-sleigh-bells": {
   "label": "🔔 Sleigh Bells",
   "desc": "The sound of bells reverses your controls; follow Santa's reindeer.",
   "tick": 105,
@@ -3564,7 +3564,7 @@ export const SWARM_MODES={
   "intern": false,
   "hud": "The sound of bells reverses your controls; follow Santa's re"
  },
- "xmas-sniezka": {
+ "xmas-snowball-fight": {
   "label": "☃️ Snowball Fight",
   "desc": "Snowmen throw snowballs; a shield and ghosting save the puppygirl's tail.",
   "tick": 125,
@@ -3582,7 +3582,7 @@ export const SWARM_MODES={
   "intern": true,
   "hud": "Snowmen throw snowballs; a shield and ghosting save the pupp"
  },
- "xmas-final": {
+ "xmas-puppygirl-christmas-final": {
   "label": "👑 Puppygirl Christmas Final",
   "desc": "Everything at once: reindeer, portals, fog, gold and the intern in a Santa hat.",
   "tick": 80,

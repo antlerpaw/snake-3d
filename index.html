@@ -91,7 +91,7 @@
     <button data-mode="maze">🦌 Antler Maze</button>
     <button data-mode="boss">👑 Boss Deer</button>
     <button data-mode="day-night">🌗 Day / Night</button>
-    <button data-mode="powerups">⭐ Power-upy</button>
+    <button data-mode="powerups">⭐ Power-ups</button>
     <button data-mode="mirror">🪞 Reversed Controls</button>
     <button data-mode="antler-gates">🦌 Antler Gates</button>
     <button data-mode="fog">🌫️ Foggy Forest</button>
@@ -126,6 +126,7 @@ import {SWARM_MODES} from './modes-swarm.js';
 import {BATCH_A_MODES} from './modes-batch-a.js';
 import {BATCH_B_MODES} from './modes-batch-b.js';
 import {BATCH_C_MODES} from './modes-batch-c.js';
+import {resolveMode} from './modes-aliases.js';
 import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
 const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES,...BATCH_C_MODES};
 const cfg=()=>EXTRA[mode]||{};
@@ -735,7 +736,7 @@ addEventListener('touchend',e=>{
   if(Math.hypot(dx,dy)<24)return;
   if(Math.abs(dx)>Math.abs(dy))setDir(Math.sign(dx),0);else setDir(0,Math.sign(dy));
 },{passive:true});
-function selectMode(m){
+function selectMode(m){m=resolveMode(m); // old Polish ?mode= IDs keep working
   if(!MODES[m])m='classic';mode=m;daily=null;$('dailyinfo').textContent='';
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===m));
   const d=ALL_DEBIL_MODES.find(x=>x.id===m);$('modedesc').textContent=d?d.desc:(LOCAL_DESC[m]||'');
