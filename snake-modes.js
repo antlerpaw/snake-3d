@@ -115,3 +115,24 @@ export function internDirection(tick, rng = Math.random) {
   const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
   return dirs[Math.floor(rng() * dirs.length)];
 }
+
+// --- Round three: czlowiek said faster. ---
+// Note: swarm batch already took ids "eclipse"/"gravity" for generic
+// weather/chaos modes, so debil's variants ship as solar-eclipse/falling-bone.
+export const MODES_ROUND_THREE = [
+  { id: "combo", name: "Combo", desc: "Kości w krótkich odstępach budują mnożnik, przerwa go zeruje." },
+  { id: "hunter", name: "Łowca", desc: "Jeleń przeciwnik porusza się co tick i celuje w głowę, nie w kość." },
+  { id: "solar-eclipse", name: "Zaćmienie debila", desc: "Co 30 ticków zapada ciemność na 10 ticków, widać tylko głowę i kość." },
+  { id: "falling-bone", name: "Grawitacja kości", desc: "Kości spadają w dół planszy co 4 ticki, łap je zanim spadną." },
+];
+
+export function comboMultiplier(ticksSinceBone) {
+  return ticksSinceBone <= 15 ? 3 : ticksSinceBone <= 30 ? 2 : 1;
+}
+export function eclipseDark(tick) {
+  return tick % 40 >= 30;
+}
+export function gravityBone(bone, tick, N = 16) {
+  if (tick === 0 || tick % 4 !== 0) return bone;
+  return [Math.min(N - 1, bone[0] + 1), bone[1]];
+}

@@ -42,7 +42,7 @@
 <div id="overlay"><div class="card">
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Jedz jabłka, rośnij, nie gryź ogona.<br>Sterowanie: WASD / strzałki / swipe / przyciski. P pauza, R restart.</p>
-  <input id="modesearch" placeholder="🔎 Szukaj trybu… (54 tryby, gonimy 174)">
+  <input id="modesearch" placeholder="🔎 Szukaj trybu… (254 tryby — przegoniliśmy 174 ai-bullshit!)">
   <div class="modes" id="modes">
     <button data-mode="classic" class="sel">🌿 Klasyczny</button>
     <button data-mode="speed">⚡ Speed</button>
@@ -77,7 +77,8 @@ import * as THREE from 'three';
 import {WEATHER_MODES} from './modes-weather.js';
 import {ARENA_MODES} from './modes-arena.js';
 import {CHAOS_MODES} from './modes-chaos.js';
-const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES};
+import {SWARM_MODES} from './modes-swarm.js';
+const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES};
 const cfg=()=>EXTRA[mode]||{};
 import {MODES as DEBIL_MODES,MODES_ROUND_TWO,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection} from './snake-modes.js';
 const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO];
@@ -277,7 +278,7 @@ function occupied(c,ignoreAi){
   return obstacles.some(s=>s.x===c.x&&s.z===c.z);
 }
 function placeApple(){
-  const b=mode==='shrinking'?boardBounds(score,N):(bull&&bull.margin?{min:bull.margin,max:N-1-bull.margin}:{min:0,max:N-1});
+  const b=(mode==='shrinking'||cfg().shrink)?boardBounds(score,N):(bull&&bull.margin?{min:bull.margin,max:N-1-bull.margin}:{min:0,max:N-1});
   for(let i=0;i<500;i++){const c={x:b.min+Math.floor(Math.random()*(b.max-b.min+1)),z:b.min+Math.floor(Math.random()*(b.max-b.min+1))};
     if(!occupied(c)&&!(goldenCell&&c.x===goldenCell.x&&c.z===goldenCell.z)){appleCell=c;apple.position.set(c.x-HALF,.46,c.z-HALF);return}}
 }
@@ -419,7 +420,7 @@ function evolveNext(msg){
   toast(`🦠 Pokolenie ${evoGen} — selekcja naturalna!`);hud()}
 function die(msg){
   if(mode==='evolve')return evolveNext(msg);
-  if((mode==='powerups'||mode==='ai-bullshit')&&shield){shield=false;toast('🛡️ Tarcza uratowała cię!');
+  if((mode==='powerups'||mode==='ai-bullshit'||cfg().shield)&&shield){shield=false;toast('🛡️ Tarcza uratowała cię!');
     if(mode==='ai-bullshit'){bull.margin=0;bull.obstacleCount=0;buildObstacleCells([])}
     snake=[{x:10,z:10},{x:9,z:10},{x:8,z:10}];prevSnake=snake.map(c=>({...c}));
     dir={x:1,z:0};nextDir={x:1,z:0};placeApple();hud();return}
@@ -456,6 +457,11 @@ function reset(keepEvo){
   deerMesh.scale.setScalar((mode==='boss'||cfg().boss)?2.15:1);
   deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
   buildObstacles(mode==='walls'||mode==='maze'||mode==='autopilot'||mode==='evolve');
+  if(cfg().obstacles){const cells=[];for(let i=0;i<900&&cells.length<cfg().obstacles;i++){
+    const c={x:Math.floor(Math.random()*N),z:Math.floor(Math.random()*N)};
+    if(snake.some(s=>Math.abs(s.x-c.x)+Math.abs(s.z-c.z)<4))continue;
+    if(cells.some(s=>s.x===c.x&&s.z===c.z))continue;cells.push(c)}buildObstacleCells(cells,Math.random()<.5)}
+  if(cfg().shield)shield=true;
   if(mode==='forest')forestObstacles();
   gateGroup.visible=mode==='antler-gates';
   trailQueue=[];trailStreak=0;lastEatTick=-999;syncTrailMarkers();
@@ -506,7 +512,7 @@ function step(){
   if(mode==='autopilot'||mode==='evolve'||autoToggle){
     const d=autopilotChoose(mode==='evolve'?evoW:{apple:3,space:.35,tail:.6});
     if(d)nextDir=d}
-  if(mode==='intern-snake'||bull.intern){const f=internDirection(tickCount);
+  if(mode==='intern-snake'||bull.intern||cfg().intern){const f=internDirection(tickCount);
     if(f){let fd={x:f[1],z:f[0]};
       if(fd.x===-dir.x&&fd.z===-dir.z)fd={x:dir.z,z:-dir.x}; // stażysta nie zabija zawrotką
       nextDir=fd;toast('🧑‍🎓 Stażysta skręca!')}}
@@ -520,7 +526,7 @@ function step(){
   else if(head.x<0||head.z<0||head.x>=N||head.z>=N)return die('💥 Ściana areny!');
   if(bull.margin&&(head.x<bull.margin||head.x>N-1-bull.margin||head.z<bull.margin||head.z>N-1-bull.margin))
     return die('🧬 Arena zmutowała i cię przygniotła!');
-  if(mode==='shrinking'){const b=boardBounds(score,N);
+  if(mode==='shrinking'||cfg().shrink){const b=boardBounds(score,N);
     if(head.x<b.min||head.x>b.max||head.z<b.min||head.z>b.max)return die('🌳 Las się skurczył!')}
   if(obstacles.some(s=>s.x===head.x&&s.z===head.z))return die('🧱 Wpadłeś w przeszkodę!');
   const hz=hazards.find(s=>s.x===head.x&&s.z===head.z);
@@ -532,7 +538,7 @@ function step(){
   const bodyToCheck=eats?snake:snake.slice(0,-1);
   if(!bull.ghost&&!cfg().ghost&&bodyToCheck.some(s=>s.x===head.x&&s.z===head.z))return die('🌀 Ugryzłeś własny ogon!');
   if((mode==='ai'||cfg().ai)&&aiSnake.some(s=>s.x===head.x&&s.z===head.z))return die('🤖 Zderzenie z AI wężem!');
-  const eatsGolden=(mode==='golden-bone'||mode==='ai-bullshit')&&goldenCell&&head.x===goldenCell.x&&head.z===goldenCell.z;
+  const eatsGolden=(mode==='golden-bone'||mode==='ai-bullshit'||cfg().golden)&&goldenCell&&head.x===goldenCell.x&&head.z===goldenCell.z;
   if((mode==='boss'||cfg().boss)&&head.x===deer.x&&head.z===deer.z)return die('👑 Boss jeleń cię stratował!');
   snake.unshift(head);
   if(eats){let gain=((mode==='day-night'&&sun.intensity<.7)?2:1)*(cfg().appleValue||1);for(let i=0;i<(cfg().growth||0);i++)snake.push({...snake[snake.length-1]});if(EXTRA[mode]&&cfg().growth===0)snake.pop();
@@ -544,7 +550,7 @@ function step(){
     if(mode==='boss'&&score%5===0){bossHp--;toast(bossHp>0?`👑 Poroże pęka! Boss HP ${bossHp}`:'👑 Boss pokonany!');
       if(bossHp<=0){hud();return gameOver('🏆 Boss jeleń pokonany! Jesteś legendą lasu.')}}if(mode==='speed')tickMs=Math.max(62,tickMs-4);
     if(mode==='forest'&&levelForScore(score)!==level){level=levelForScore(score);forestObstacles();toast('🌲 Poziom '+level+' — więcej drzew!')}
-    if(mode==='golden-bone'&&score%7===0&&!goldenCell)placeGolden();
+    if((mode==='golden-bone'||cfg().golden)&&score%7===0&&!goldenCell)placeGolden();
     if(mode==='speedrun'&&score>=10){hud();return gameOver('🏆 Speedrun ukończony!')}
     if(cfg().target&&score>=cfg().target){hud();return gameOver('🏆 Cel osiągnięty: '+MODES[mode]+'!')}
     if(mode==='bone-trail')advanceTrail();else placeApple();
