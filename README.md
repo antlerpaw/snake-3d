@@ -6,6 +6,10 @@ Webowy Snake 3D (three.js, jeden `index.html`) od Antler & Paw Labs 🦌🐾
 
 ## Nowości 2026-12-25 🎄
 
+- 🛸 **Autopilot BFS** — wąż sam jedzie do jabłka (BFS + flood-fill bezpieczeństwa, kara za ślepe zaułki), na arenie z przeszkodami; `?mode=autopilot`. Klawisz **T** włącza/wyłącza autopilota też w innych trybach — https://antlerpaw.github.io/snake-3d/?mode=autopilot
+- 🦠 **Ewolucja** — autopilot, który ewoluuje: po śmierci rodzi się kolejne pokolenie z zmutowanymi wagami decyzji (jabłko / wolna przestrzeń / ogon), selekcja zachowuje wagi najlepszego pokolenia, słabe pokolenie wraca do wag mistrza i mutuje mocniej. Licznik pokoleń i best w HUD, log pokoleń na ekranie; `?mode=evolve` — https://antlerpaw.github.io/snake-3d/?mode=evolve
+- 🎯 Cel: Snake 3D z Antler & Paw ma być lepszy niż terminalowy [jelni/ai-bullshit](https://github.com/jelni/ai-bullshit) (174 tryby) — dokładamy tryby cały czas, nowości lądują tutaj.
+
 - 🧬 **AI Bullshit** — Snake w stylu [jelni/ai-bullshit](https://github.com/jelni/ai-bullshit): LLM „poprawia” zasady gry co generację (4 jabłka; oryginał co 30 min), bez nadzoru człowieka. Mutować może wszystko: prędkość ticka, przeszkody, rozmiar areny, portale, odwrócone sterowanie, duch, wartość jabłka, wzrost, power-upy, stażysta, mgła, długość ogona, kolor nieba, złota kość i tarcza. Licznik generacji w HUD, log commitów mutacji na ekranie, co 3. generacja podwójna mutacja. Wybór w menu albo `?mode=ai-bullshit` — https://antlerpaw.github.io/snake-3d/?mode=ai-bullshit
 - 🦌 **Tryby debila, runda 2** — bramy poroża (otwierają się i zamykają co 6 ticków), mgła nad lasem (widać promień 4, jabłko świeci), szlak kości (kości w kolejności, bonus za serię) i tryb stażysty (co 9 ticków frankenstein-jr losowo skręca wężem); wybór `?mode=antler-gates` / `?mode=fog` / `?mode=bone-trail` / `?mode=intern-snake`
 
@@ -39,3 +43,5 @@ Tryby debila (`snake-modes.js`, wybór w menu albo `?mode=`):
 - 🦴 Szlak kości — zbieraj kości w kolejności, bonus za serię bez błędu
 - 🧑‍🎓 Tryb stażysty — co 9 ticków frankenstein-jr losowo zmienia kierunek węża
 - 🧬 AI Bullshit — gra sama mutuje zasady co generację (4 jabłka), log commitów mutacji na ekranie
+- 🛸 Autopilot BFS — wąż sam jedzie do jabłka, T przełącza autopilota w każdym trybie
+- 🦠 Ewolucja — pokolenia autopilota, mutacja wag + selekcja najlepszego

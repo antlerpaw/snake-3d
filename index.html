@@ -62,6 +62,8 @@
     <button data-mode="bone-trail">🦴 Szlak kości</button>
     <button data-mode="intern-snake">🧑‍🎓 Tryb stażysty</button>
     <button data-mode="ai-bullshit">🧬 AI Bullshit</button>
+    <button data-mode="autopilot">🛸 Autopilot BFS</button>
+    <button data-mode="evolve">🦠 Ewolucja</button>
   </div>
   <p id="modedesc"></p>
   <p id="result"></p>
@@ -209,7 +211,7 @@ function buildObstacles(on){
   const cells=[];
   for(let i=3;i<=7;i++){cells.push({x:i,z:5});cells.push({x:N-1-i,z:N-6})}
   for(let i=8;i<=12;i++){cells.push({x:5,z:i});cells.push({x:N-6,z:N-1-i})}
-  buildObstacleCells(cells);
+  buildObstacleCells(cells.filter(c=>!snake.some(s=>Math.abs(s.x-c.x)+Math.abs(s.z-c.z)<3)));
 }
 function forestObstacles(){
   const cells=obstaclesForLevel(levelForScore(score),N,'2026-12-25',snake.map(c=>[c.z,c.x]))
@@ -225,6 +227,8 @@ let tickCount=0,deer={x:18,z:18},goldenCell=null,goldenSpawnTick=-999,timeLeft=6
 let bossHp=3,shield=false,slowUntil=0,powerCell=null,powerType=null,powerSpawnTick=0;
 let trailQueue=[],trailStreak=0,lastEatTick=-999;
 let gen=1,applesEaten=0,mutCount=0;
+let evoGen=1,evoBest=0,evoLast=0,autoPath=0;
+let evoW={apple:3,space:.35,tail:.6},evoBestW={...evoW};
 function freshBull(){return{speed:1,wrap:false,mirror:false,ghost:false,margin:0,appleValue:1,
   growth:0,powerups:false,intern:false,fog:false,obstacleCount:0}}
 let bull=freshBull();
@@ -232,12 +236,14 @@ const MODES={classic:'🌿 Klasyczny',speed:'⚡ Speed',walls:'🧱 Ściany',ai:
  forest:'🌲 Las jeleni','deer-chase':'🦌 Jeleń przeciwnik',portal:'🌀 Portale',shrinking:'🌳 Kurczący się las',
  'golden-bone':'🦴 Złota kość',speedrun:'⏱️ Speedrun',maze:'🦌 Labirynt poroża',
  boss:'👑 Boss jeleń','day-night':'🌗 Dzień / noc',powerups:'⭐ Power-upy',mirror:'🪞 Odwrócone sterowanie',
- 'antler-gates':'🦌 Bramy poroża',fog:'🌫️ Mgła nad lasem','bone-trail':'🦴 Szlak kości','intern-snake':'🧑‍🎓 Tryb stażysty','ai-bullshit':'🧬 AI Bullshit'};
+ 'antler-gates':'🦌 Bramy poroża',fog:'🌫️ Mgła nad lasem','bone-trail':'🦴 Szlak kości','intern-snake':'🧑‍🎓 Tryb stażysty','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 Autopilot BFS',evolve:'🦠 Ewolucja'};
 const LOCAL_DESC={boss:'Wielki jeleń goni twoją głowę. Każde 5 jabłek łamie mu poroże: 3 trafienia i wygrywasz!',
  'day-night':'Cykl dnia i nocy co 40 sekund. Nocą jabłka świecą i dają +2, ale widać mniej.',
  powerups:'Zbieraj gwiazdki: tarcza ratuje życie, spowolnienie, skrócenie ogona albo +3 punkty.',
  mirror:'Sterowanie odwrócone w obu osiach. Powodzenia, mózgu.',
- 'ai-bullshit':'Jak jelni/ai-bullshit, tylko Snake: LLM „poprawia” zasady gry co generację (4 jabłka), bez nadzoru człowieka. Prędkość, przeszkody, rozmiar areny, power-upy — wszystko może zmutować. Log commitów mutacji na ekranie.'};
+ 'ai-bullshit':'Jak jelni/ai-bullshit, tylko Snake: LLM „poprawia” zasady gry co generację (4 jabłka), bez nadzoru człowieka. Prędkość, przeszkody, rozmiar areny, power-upy — wszystko może zmutować. Log commitów mutacji na ekranie.',
+ autopilot:'Wąż sam jedzie: BFS do jabłka + flood-fill bezpieczeństwa, żeby nie zapędzić się w ślepy zaułek. Ty tylko patrzysz (T wyłącza/włącza autopilota też w innych trybach).',
+ evolve:'Autopilot ewoluuje: po śmierci rodzi się kolejne pokolenie z zmutowanymi wagami (jabłko / przestrzeń / ogon). Selekcja zachowuje wagi najlepszego pokolenia. Log pokoleń na ekranie.'};
 function toast(s){const t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast._h);toast._h=setTimeout(()=>t.style.opacity=0,1300)}
 function occupied(c,ignoreAi){
   if(snake.some(s=>s.x===c.x&&s.z===c.z))return true;
@@ -336,7 +342,57 @@ function mutate(){
   const texts=[...picks].map(i=>pool[i]());mutCount+=texts.length;
   bullLog(`🧬 gen ${gen} · commit ${Math.random().toString(16).slice(2,8)}: ${texts.join(' + ')}`);
   toast(`🧬 Generacja ${gen}: zasady zmutowały!`);hud()}
+function bfsDist(from,to,blocked){
+  if(from.x===to.x&&from.z===to.z)return 0;
+  const seen=new Set([from.x+','+from.z]);let q=[from],d=0;
+  while(q.length){d++;const nq=[];
+    for(const c of q)for(const dd of[{x:1,z:0},{x:-1,z:0},{x:0,z:1},{x:0,z:-1}]){
+      const n={x:c.x+dd.x,z:c.z+dd.z},k=n.x+','+n.z;
+      if(n.x<0||n.z<0||n.x>=N||n.z>=N||seen.has(k)||blocked.has(k))continue;
+      if(n.x===to.x&&n.z===to.z)return d;
+      seen.add(k);nq.push(n)}
+    q=nq}
+  return 999}
+function floodSpace(from,blocked){
+  const seen=new Set([from.x+','+from.z]),q=[from];let n=0;
+  while(q.length&&n<200){const c=q.pop();n++;
+    for(const dd of[{x:1,z:0},{x:-1,z:0},{x:0,z:1},{x:0,z:-1}]){
+      const m={x:c.x+dd.x,z:c.z+dd.z},k=m.x+','+m.z;
+      if(m.x<0||m.z<0||m.x>=N||m.z>=N||seen.has(k)||blocked.has(k))continue;
+      seen.add(k);q.push(m)}}
+  return n}
+function autopilotChoose(w){
+  const head=snake[0],tail=snake[snake.length-1];
+  const blocked=new Set([...snake.slice(0,-1),...obstacles].map(c=>c.x+','+c.z));
+  let best=null,bestCost=1e18;autoPath=999;
+  for(const d of[{x:1,z:0},{x:-1,z:0},{x:0,z:1},{x:0,z:-1}]){
+    if(d.x===-dir.x&&d.z===-dir.z)continue;
+    const c={x:head.x+d.x,z:head.z+d.z};
+    if(c.x<0||c.z<0||c.x>=N||c.z>=N||blocked.has(c.x+','+c.z))continue;
+    const dist=bfsDist(c,appleCell,blocked);
+    const space=floodSpace(c,blocked);
+    const tailDist=bfsDist(c,tail,blocked);
+    // kara za pułapkę: mniej wolnego miejsca niż długość węża
+    const trap=space<snake.length?(snake.length-space)*8:0;
+    const cost=dist*w.apple-space*w.space+(tailDist>=999?40:tailDist)*w.tail+trap;
+    if(cost<bestCost){bestCost=cost;best=d;autoPath=dist}}
+  return best}
+let autoToggle=false;
+function evolveNext(msg){
+  evoLast=score;
+  const improved=score>=evoBest;
+  if(improved){evoBest=score;evoBestW={...evoW}}
+  evoGen++;
+  const base=improved?evoW:evoBestW; // selekcja: słabe pokolenie wraca do wag mistrza
+  const amp=improved?.18:.45;        // ...i mutuje mocniej
+  evoW={apple:Math.max(.5,base.apple*(1+(Math.random()*2-1)*amp)),
+        space:Math.max(.02,base.space*(1+(Math.random()*2-1)*amp*1.6)),
+        tail:Math.max(.02,base.tail*(1+(Math.random()*2-1)*amp*1.6))};
+  reset(true);state='playing';$('overlay').style.display='none';
+  bullLog(`🦠 pokolenie ${evoGen} · poprzednie 🍎 ${evoLast} (best ${evoBest}) · wagi jabłko ${evoW.apple.toFixed(2)} przestrzeń ${evoW.space.toFixed(2)} ogon ${evoW.tail.toFixed(2)}`);
+  toast(`🦠 Pokolenie ${evoGen} — selekcja naturalna!`);hud()}
 function die(msg){
+  if(mode==='evolve')return evolveNext(msg);
   if((mode==='powerups'||mode==='ai-bullshit')&&shield){shield=false;toast('🛡️ Tarcza uratowała cię!');
     if(mode==='ai-bullshit'){bull.margin=0;bull.obstacleCount=0;buildObstacleCells([])}
     snake=[{x:10,z:10},{x:9,z:10},{x:8,z:10}];prevSnake=snake.map(c=>({...c}));
@@ -357,11 +413,13 @@ function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '
     :mode==='fog'?'🌫️ widać promień 4 — jabłko świeci'
     :mode==='bone-trail'?`🦴 seria ${trailStreak} · bonus x${boneTrailBonus(Math.max(1,trailStreak))}`
     :mode==='intern-snake'?`🧑‍🎓 stażysta skręca za ${9-tickCount%9} ticków`
-    :mode==='ai-bullshit'?`🧬 generacja ${gen} · mutacja za ${4-applesEaten%4} 🍎${shield?' · 🛡️':''}`:''}
-function reset(){
+    :mode==='ai-bullshit'?`🧬 generacja ${gen} · mutacja za ${4-applesEaten%4} 🍎${shield?' · 🛡️':''}`
+    :mode==='autopilot'?`🛸 BFS do jabłka: ${autoPath>=999?'brak ścieżki!':autoPath} · T = przejmij ster`
+    :mode==='evolve'?`🦠 pokolenie ${evoGen} · best 🍎 ${evoBest} · poprzednie ${evoLast}`:''}
+function reset(keepEvo){
   snake=[{x:5,z:10},{x:4,z:10},{x:3,z:10}];prevSnake=snake.map(c=>({...c}));
   dir={x:1,z:0};nextDir={x:1,z:0};score=0;aiScore=0;acc=0;
-  tickMs=mode==='speed'?115:170;
+  tickMs=mode==='speed'?115:mode==='autopilot'?105:mode==='evolve'?85:170;
   aiSnake=mode==='ai'?[{x:15,z:4},{x:16,z:4},{x:17,z:4}]:[];prevAi=aiSnake.map(c=>({...c}));aiDir={x:-1,z:0};
   aiMesh.group.visible=mode==='ai';
   tickCount=0;timeLeft=60;level=1;goldenCell=null;goldenMesh.visible=false;
@@ -370,13 +428,16 @@ function reset(){
   deer={x:N-3,z:N-3};deerMesh.visible=mode==='deer-chase'||mode==='boss';
   deerMesh.scale.setScalar(mode==='boss'?2.15:1);
   deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
-  buildObstacles(mode==='walls'||mode==='maze');
+  buildObstacles(mode==='walls'||mode==='maze'||mode==='autopilot'||mode==='evolve');
   if(mode==='forest')forestObstacles();
   gateGroup.visible=mode==='antler-gates';
   trailQueue=[];trailStreak=0;lastEatTick=-999;syncTrailMarkers();
   gen=1;applesEaten=0;mutCount=0;bull=freshBull();
-  $('mutlog').style.display=mode==='ai-bullshit'?'block':'none';$('mutlog').innerHTML='';
+  if(!keepEvo){evoGen=1;evoBest=0;evoLast=0;evoW={apple:3,space:.35,tail:.6};evoBestW={...evoW};autoToggle=false}
+  $('mutlog').style.display=(mode==='ai-bullshit'||mode==='evolve')?'block':'none';
+  if(!keepEvo)$('mutlog').innerHTML='';
   if(mode==='ai-bullshit')bullLog('🧬 gen 1 · commit 000000: codebase bez nadzoru człowieka. LLM poprawia zasady co 4 jabłka (oryginał: co 30 min).');
+  if(mode==='evolve'&&!keepEvo)bullLog('🦠 pokolenie 1 · wagi startowe jabłko 3.00 przestrzeń 0.35 ogon 0.60. Śmierć = mutacja + selekcja.');
   if(mode==='fog'){scene.background.set(0x223528);scene.fog.color.set(0x223528);
     scene.fog.near=14;scene.fog.far=34;sun.intensity=.55;hemi.intensity=.5;headLight.intensity=30}
   else{scene.fog.near=45;scene.fog.far=90}
@@ -415,6 +476,9 @@ function aiChoose(){
 function step(){
   tickCount++;
   prevSnake=snake.map(c=>({...c}));prevAi=aiSnake.map(c=>({...c}));
+  if(mode==='autopilot'||mode==='evolve'||autoToggle){
+    const d=autopilotChoose(mode==='evolve'?evoW:{apple:3,space:.35,tail:.6});
+    if(d)nextDir=d}
   if(mode==='intern-snake'||bull.intern){const f=internDirection(tickCount);
     if(f){let fd={x:f[1],z:f[0]};
       if(fd.x===-dir.x&&fd.z===-dir.z)fd={x:dir.z,z:-dir.x}; // stażysta nie zabija zawrotką
@@ -490,11 +554,13 @@ function step(){
   }
   hud();
 }
-function setDir(x,z){if(state!=='playing')return;if(mode==='mirror'||bull.mirror){x=-x;z=-z}if(x===-dir.x&&z===-dir.z)return;nextDir={x,z}}
+function setDir(x,z){if(state!=='playing'||mode==='autopilot'||mode==='evolve')return;if(mode==='mirror'||bull.mirror){x=-x;z=-z}if(x===-dir.x&&z===-dir.z)return;nextDir={x,z}}
 const KEYMAP={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
 addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(KEYMAP[k]){setDir(...KEYMAP[k]);e.preventDefault()}
+  else if(k==='t'&&state==='playing'&&mode!=='autopilot'&&mode!=='evolve'){
+    autoToggle=!autoToggle;toast(autoToggle?'🛸 Autopilot BFS przejmuje ster (T = oddaj)':'🎮 Sterujesz ty')}
   else if(k==='p'&&state==='playing'){state='paused';toast('⏸ Pauza')}
   else if(k==='p'&&state==='paused'){state='playing';toast('▶ Dalej')}
   else if(k==='r'){reset();state='playing';$('overlay').style.display='none'}
@@ -517,7 +583,7 @@ function selectMode(m){
   reset();
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
-function startGame(){reset();state='playing';$('overlay').style.display='none';toast(MODES[mode]+' — jedz jabłka! 🍎')}
+function startGame(){reset();state='playing';$('overlay').style.display='none';toast(MODES[mode]+((mode==='autopilot'||mode==='evolve')?' — patrz, jak jedzie sam 🛸':' — jedz jabłka! 🍎'))}
 $('start').addEventListener('click',startGame);
 
 selectMode(new URLSearchParams(location.search).get('mode')||'classic');
@@ -555,7 +621,7 @@ function loop(now){
       tl.visible=inside&&(!foggy||fogVisible([tl.userData.z,tl.userData.x],[snake[0].z,snake[0].x],4))}
     if(foggy&&playerMesh.meshes[0])headLight.position.copy(playerMesh.meshes[0].position).y=2.4;
   }
-  if((mode==='intern-snake'||mode==='ai-bullshit')&&state==='playing')hud();
+  if((mode==='intern-snake'||mode==='ai-bullshit'||mode==='autopilot'||mode==='evolve')&&state==='playing')hud();
   trailMarkers.forEach((m,i)=>{m.rotation.y=t*(2+i);m.position.y=.5+Math.sin(t*4+i)*.08});
   powerMesh.rotation.y=t*3;powerMesh.position.y=.6+Math.sin(t*4)*.14;
   shieldRing.visible=shield&&state==='playing';
