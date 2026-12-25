@@ -4,6 +4,15 @@ Webowy Snake 3D (three.js, jeden `index.html`) od Antler & Paw Labs 🦌🐾
 
 **Graj:** https://antlerpaw.github.io/snake-3d/
 
+## Nowości 2026-12-25 🎄
+
+- 👑 **Boss jeleń** — wielki jeleń goni twoją głowę; każde 5 jabłek łamie mu poroże, 3 trafienia = wygrana, przy 1 HP przyspiesza
+- 🌗 **Dzień / noc** — cykl 40 s, nocą ciemno, głowa świeci, jabłka dają +2
+- ⭐ **Power-upy** — tarcza (dodatkowe życie), spowolnienie czasu, skrócenie ogona, +3 punkty
+- 🪞 **Odwrócone sterowanie** — obie osie na odwrót
+- Tryby debila: las jeleni, jeleń przeciwnik, portale, kurczący się las, złota kość, speedrun, labirynt poroża
+- Wybór trybu w menu startowym albo `?mode=boss` / `?mode=day-night` / `?mode=powerups` / `?mode=mirror`
+
 Tryby:
 - 🌿 Klasyczny
 - ⚡ Speed — przyspiesza z każdym jabłkiem
