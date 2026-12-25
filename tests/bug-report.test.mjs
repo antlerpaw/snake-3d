@@ -20,7 +20,7 @@ test('bug report captures a screenshot before the modal covers the game', () => 
   assert.match(bug, /#game canvas/);
   assert.match(bug, /id="bugshot"/);
   assert.match(html, /preserveDrawingBuffer:true/);
-  assert.match(html, /bug-report\.js\?v=2/);
+  assert.match(html, /bug-report\.js\?v=3/);
 });
 
 test('bug form is mobile friendly and keeps fallbacks', () => {

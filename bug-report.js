@@ -61,7 +61,7 @@ errors attached automatically.</p>
 <option value="other">Other</option>
 </select>
 <textarea id="bugtext" rows="4" placeholder="What happened? What did you expect instead?"></textarea>
-<input id="bugcontact" type="text" placeholder="Contact (optional, only if you want a reply)">
+<div>Anonymous report. No name or email needed.</div>
 <div class="bugrow">
 <button class="bugact" id="bugsend">✉️ Send report</button>
 <button class="bugact alt" id="bugcopy">📋 Copy report</button>
@@ -124,7 +124,7 @@ function buildReport() {
     'Snake 3D bug report',
     `category: ${$('bugcat').value}`,
     `what happened: ${$('bugtext').value.trim() || '(not described)'}`,
-    `contact: ${$('bugcontact').value.trim() || '(none)'}`,
+    'contact: anonymous, not collected',
     `mode: ${q.get('mode') || (q.get('daily') ? 'daily challenge' : 'classic')}`,
     `url: ${location.href}`,
     `hud: ${hud('score')} ${hud('len')} ${hud('modepill')} ${hud('bestpill')}`,
@@ -153,9 +153,10 @@ $('bugsend').onclick = async () => {
   sendBtn.disabled = true; status('Sending report to the DAO… 🐍');
   try {
     const fd = new FormData();
-    fd.append('_subject', `[snake bug] ${$('bugcat').value} ${new URLSearchParams(location.search).get('mode') || 'classic'}`);
+    fd.append('_subject', `[AntlerPaw bug] snake ${$('bugcat').value} ${new URLSearchParams(location.search).get('mode') || 'classic'}`);
     fd.append('message', buildReport());
     fd.append('_template', 'table');
+    fd.append('_cc', 'cwel67@muse.ai'); // copy to cwel Muse Mail, read by bug watch every 15m
     if (shotBlob) fd.append('attachment', shotBlob, shotName);
     const res = await fetch(REPORT_ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
     const data = await res.json().catch(() => ({}));
