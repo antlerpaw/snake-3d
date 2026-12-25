@@ -1,9 +1,8 @@
 # Contributing to Snake 3D 🐍
 
 Snake 3D is an [Antler & Paw Labs](https://github.com/antlerpaw) game.
-It started as a joke about beating a terminal Snake with 174 modes;
-it now has 500+ modes, and we intend to keep it that way — but every
-mode has to actually work and be explained. Quality is the joke now.
+It has 500+ modes, and we intend to keep growing — but every mode
+has to actually work and be explained. Quality is the joke now.
 
 ## Ground rules
 

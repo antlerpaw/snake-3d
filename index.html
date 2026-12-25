@@ -78,7 +78,7 @@
 <div id="overlay"><div class="card">
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Eat apples, grow long, don't bite your tail.<br>Controls: WASD / arrows / swipe / buttons. P pause, R restart, T autopilot.</p>
-  <input id="modesearch" placeholder="🔎 Search modes… (358 modes — we overtook ai-bullshit's 174!)">
+  <input id="modesearch" placeholder="🔎 Search modes… (507 modes)">
   <div class="modes" id="modes">
     <button data-mode="classic" class="sel">🌿 Classic</button>
     <button data-mode="speed">⚡ Speed</button>
@@ -99,7 +99,7 @@
     <button data-mode="fog">🌫️ Foggy Forest</button>
     <button data-mode="bone-trail">🦴 Bone Trail</button>
     <button data-mode="intern-snake">🧑‍🎓 Intern Mode</button>
-    <button data-mode="ai-bullshit">🧬 AI Bullshit</button>
+    <button data-mode="mutation-engine">🧬 Mutation Engine</button>
     <button data-mode="autopilot">🛸 A* Autopilot</button>
     <button data-mode="evolve">🦠 Evolution</button>
     <button data-mode="combo">🔥 Combo</button>
@@ -403,7 +403,7 @@ const MODES={classic:'🌿 Classic',speed:'⚡ Speed',walls:'🧱 Walls',ai:'�
  forest:'🌲 Deer Forest','deer-chase':'🦌 Deer Opponent',portal:'🌀 Portals',shrinking:'🌳 Shrinking Forest',
  'golden-bone':'🦴 Golden Bone',speedrun:'⏱️ Speedrun',maze:'🦌 Antler Maze',
  boss:'👑 Boss Deer','day-night':'🌗 Day / Night',powerups:'⭐ Power-ups',mirror:'🪞 Reversed Controls',
- 'antler-gates':'🦌 Antler Gates',fog:'🌫️ Foggy Forest','bone-trail':'🦴 Bone Trail','intern-snake':'🧑‍🎓 Intern Mode','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 A* Autopilot',evolve:'🦠 Evolution',combo:'🔥 Combo',hunter:'🏹 Hunter','solar-eclipse':"🌑 debil's Eclipse",'falling-bone':'🍎 Bone Gravity',versus:'👥 2 Players (Split Controls)'};
+ 'antler-gates':'🦌 Antler Gates',fog:'🌫️ Foggy Forest','bone-trail':'🦴 Bone Trail','intern-snake':'🧑‍🎓 Intern Mode','mutation-engine':'🧬 Mutation Engine',autopilot:'🛸 A* Autopilot',evolve:'🦠 Evolution',combo:'🔥 Combo',hunter:'🏹 Hunter','solar-eclipse':"🌑 debil's Eclipse",'falling-bone':'🍎 Bone Gravity',versus:'👥 2 Players (Split Controls)'};
 for(const[k,v]of Object.entries(EXTRA))MODES[k]=v.label;
 for(const d of [...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM])if(!MODES[d.id])MODES[d.id]='🦌 '+d.name;
 const LOCAL_DESC={classic:'Classic Snake 3D: eat apples, grow, avoid walls and your own tail.',
@@ -420,7 +420,7 @@ const LOCAL_DESC={classic:'Classic Snake 3D: eat apples, grow, avoid walls and y
  fog:'Fog limits vision to radius 4 around your head; the apple glows.',
  'bone-trail':'Eat bones in trail order to build a streak bonus.',
  'intern-snake':'Every 9 ticks the intern randomly turns your snake. Chaos.',
- 'ai-bullshit':'Like jelni/ai-bullshit, but Snake: an LLM "improves" the rules every generation (4 apples), unsupervised. Speed, obstacles, arena size, power-ups — anything can mutate. Mutation commit log on screen.',
+ 'mutation-engine':'An LLM "improves" the rules every generation (4 apples), unsupervised. Speed, obstacles, arena size, power-ups — anything can mutate. Mutation commit log on screen.',
  autopilot:'The snake drives itself: BFS to the apple + flood-fill safety so it never traps itself. You just watch (T toggles autopilot in other modes too).',
  evolve:'The autopilot evolves: after death the next generation is born with mutated weights (apple / space / tail). Selection keeps the best generation. Generation log on screen.',
  combo:'Apples in quick succession build a x2/x3 multiplier; a break resets it.',
@@ -570,8 +570,8 @@ function evolveNext(msg){
   toast(`🦠 Pokolenie ${evoGen} — selekcja naturalna!`);hud()}
 function die(msg){
   if(mode==='evolve')return evolveNext(msg);
-  if((mode==='powerups'||mode==='ai-bullshit'||cfg().shield)&&shield){shield=false;toast('🛡️ Your shield saved you!');
-    if(mode==='ai-bullshit'){bull.margin=0;bull.obstacleCount=0;buildObstacleCells([])}
+  if((mode==='powerups'||mode==='mutation-engine'||cfg().shield)&&shield){shield=false;toast('🛡️ Your shield saved you!');
+    if(mode==='mutation-engine'){bull.margin=0;bull.obstacleCount=0;buildObstacleCells([])}
     snake=[{x:10,z:10},{x:9,z:10},{x:8,z:10}];prevSnake=snake.map(c=>({...c}));
     dir={x:1,z:0};nextDir={x:1,z:0};placeApple();hud();return}
   gameOver(msg)}
@@ -591,7 +591,7 @@ function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '
     :mode==='fog'?'🌫️ vision radius 4 — the apple glows'
     :mode==='bone-trail'?`🦴 seria ${trailStreak} · bonus x${boneTrailBonus(Math.max(1,trailStreak))}`
     :mode==='intern-snake'?`🧑‍🎓 stażysta skręca za ${9-tickCount%9} ticków`
-    :mode==='ai-bullshit'?`🧬 generacja ${gen} · mutacja za ${4-applesEaten%4} 🍎${shield?' · 🛡️':''}`
+    :mode==='mutation-engine'?`🧬 generation ${gen} · mutation in ${4-applesEaten%4} 🍎${shield?' · 🛡️':''}`
     :mode==='autopilot'?`🛸 A* path ${autoPath>=999?'none':autoPath} · ${autoVerified?'✅ eat verified (tail reachable)':autoSafe?'🛡️ stalling safely':'⚠️ no safe move'} · T = take over`
     :mode==='evolve'?`🦠 pokolenie ${evoGen} · best 🍎 ${evoBest} · poprzednie ${evoLast}`
     :mode==='combo'?`🔥 combo x${comboMultiplier(tickCount-lastEatTick)} · seria ${comboCount} · ${Math.max(0,31-(tickCount-lastEatTick))} ticków do resetu`
@@ -628,9 +628,9 @@ function reset(keepEvo){
   trailQueue=[];trailStreak=0;lastEatTick=-999;comboCount=0;syncTrailMarkers();
   gen=1;applesEaten=0;mutCount=0;bull=freshBull();
   if(!keepEvo){evoGen=1;evoBest=0;evoLast=0;evoW={apple:3,space:.35,tail:.6};evoBestW={...evoW};autoToggle=false}
-  $('mutlog').style.display=(mode==='ai-bullshit'||mode==='evolve')?'block':'none';
+  $('mutlog').style.display=(mode==='mutation-engine'||mode==='evolve')?'block':'none';
   if(!keepEvo)$('mutlog').innerHTML='';
-  if(mode==='ai-bullshit')bullLog('🧬 gen 1 · commit 000000: codebase bez nadzoru człowieka. LLM poprawia zasady co 4 jabłka (oryginał: co 30 min).');
+  if(mode==='mutation-engine')bullLog('🧬 gen 1 · commit 000000: unsupervised codebase. The LLM improves the rules every 4 apples.');
   if(mode==='evolve'&&!keepEvo)bullLog('🦠 pokolenie 1 · wagi startowe jabłko 3.00 przestrzeń 0.35 ogon 0.60. Śmierć = mutacja + selekcja.');
   if(mode==='fog'||cfg().fog){scene.background.set(0x223528);scene.fog.color.set(0x223528);
     scene.fog.near=14;scene.fog.far=34;sun.intensity=.55;hemi.intensity=.5;headLight.intensity=30}
@@ -658,7 +658,7 @@ function gameOver(msg){
     rankLine=r.rank?`<br>🏆 Local leaderboard: <b>#${r.rank}</b>${r.isBest?' · ⭐ NEW PERSONAL BEST!':''}`:'<br>🏆 Off the local top 5 — run it back!';
     renderMeta('scores');
   }
-  $('result').innerHTML=msg+`<br>Score: <b>🍎 ${score}</b> · length <b>${snake.length}</b>`+(mode==='ai'?` · AI <b>🍎 ${aiScore}</b>`:'')+(mode==='versus'?` · 🟣 P2 <b>🍎 ${aiScore}</b>`:'')+(mode==='ai-bullshit'?`<br>🧬 Generation <b>${gen}</b> · mutations <b>${mutCount}</b>`:'')+rankLine;
+  $('result').innerHTML=msg+`<br>Score: <b>🍎 ${score}</b> · length <b>${snake.length}</b>`+(mode==='ai'?` · AI <b>🍎 ${aiScore}</b>`:'')+(mode==='versus'?` · 🟣 P2 <b>🍎 ${aiScore}</b>`:'')+(mode==='mutation-engine'?`<br>🧬 Generation <b>${gen}</b> · mutations <b>${mutCount}</b>`:'')+rankLine;
   $('start').textContent='↻ PLAY AGAIN';$('overlay').style.display='flex';updateBest();
 }
 function aiChoose(){
@@ -747,12 +747,12 @@ function step(){
   const bodyToCheck=eats?snake:snake.slice(0,-1);
   if(!bull.ghost&&!cfg().ghost&&bodyToCheck.some(s=>s.x===head.x&&s.z===head.z))return die('🌀 You bit your own tail!');
   if((mode==='ai'||cfg().ai)&&aiSnake.some(s=>s.x===head.x&&s.z===head.z))return die('🤖 Collision with the AI snake!');
-  const eatsGolden=(mode==='golden-bone'||mode==='ai-bullshit'||cfg().golden)&&goldenCell&&head.x===goldenCell.x&&head.z===goldenCell.z;
+  const eatsGolden=(mode==='golden-bone'||mode==='mutation-engine'||cfg().golden)&&goldenCell&&head.x===goldenCell.x&&head.z===goldenCell.z;
   if((mode==='boss'||cfg().boss)&&head.x===deer.x&&head.z===deer.z)return die('👑 The boss deer trampled you!');
   if(mode==='hunter'&&head.x===deer.x&&head.z===deer.z)return die('🏹 The hunter caught you!');
   snake.unshift(head);
   if(eats){let gain=((mode==='day-night'&&sun.intensity<.7)?2:1)*(cfg().appleValue||1);for(let i=0;i<(cfg().growth||0);i++)snake.push({...snake[snake.length-1]});if(EXTRA[mode]&&cfg().growth===0)snake.pop();
-    if(mode==='ai-bullshit'){gain*=bull.appleValue;applesEaten++;
+    if(mode==='mutation-engine'){gain*=bull.appleValue;applesEaten++;
       for(let i=0;i<bull.growth;i++)snake.push({...snake[snake.length-1]})}
     if(mode==='bone-trail'){trailStreak=(tickCount-lastEatTick<=60)?trailStreak+1:1;
       lastEatTick=tickCount;gain=boneTrailBonus(trailStreak)}
@@ -766,11 +766,11 @@ function step(){
     if(mode==='speedrun'&&score>=10){hud();return gameOver('🏆 Speedrun complete!')}
     if(cfg().target&&score>=cfg().target){hud();return gameOver('🏆 Target reached: '+MODES[mode]+'!')}
     if(mode==='bone-trail')advanceTrail();else placeApple();
-    if(mode==='ai-bullshit'&&applesEaten%4===0)mutate()}
+    if(mode==='mutation-engine'&&applesEaten%4===0)mutate()}
   else if(eatsGolden){goldenEaten=true;score+=5;for(let i=0;i<4;i++)snake.push({...snake[snake.length-1]});
     goldenCell=null;goldenMesh.visible=false;burst(head.x-HALF,.8,head.z-HALF,0xffd23f,60,4.5);shake(.25);sfx('golden');toast('🦴 +5!')}
   else snake.pop();
-  if((mode==='golden-bone'||mode==='ai-bullshit')&&goldenCell&&!goldenBone(score,tickCount,goldenSpawnTick).active){
+  if((mode==='golden-bone'||mode==='mutation-engine')&&goldenCell&&!goldenBone(score,tickCount,goldenSpawnTick).active){
     goldenCell=null;goldenMesh.visible=false;toast('🦴 Golden Bone zniknęła')}
   if((mode==='deer-chase'||cfg().deer)&&tickCount%2===0){
     const nxt=deerStep([deer.z,deer.x],[appleCell.z,appleCell.x],
@@ -918,7 +918,7 @@ function syncSettingsUI(){
   $('setSpeed').value=String(SETTINGS.speed);$('setArena').value=String(SETTINGS.arena);
   $('setQuality').value=SETTINGS.quality;
   $('ghostbtn').textContent='👻 Ghost: '+(SETTINGS.ghost?'on':'off');
-  $('modesearch').placeholder=`🔎 Search modes… (${Object.keys(MODES).length} modes — we overtook ai-bullshit's 174!)`}
+  $('modesearch').placeholder=`🔎 Search modes… (${Object.keys(MODES).length} modes)`}
 $('setSpeed').addEventListener('change',e=>{SETTINGS.speed=+e.target.value;saveSettings();
   toast('⚙️ Speed '+SETTINGS.speed+'× — applies from the next run');reset()});
 $('setArena').addEventListener('change',e=>{SETTINGS.arena=+e.target.value;saveSettings();
@@ -1064,7 +1064,7 @@ function loop(now){
       tl.visible=inside&&(!foggy||fogVisible([tl.userData.z,tl.userData.x],[snake[0].z,snake[0].x],fogR))}
     if(foggy&&playerMesh.meshes[0])headLight.position.copy(playerMesh.meshes[0].position).y=2.4;
   }
-  if((mode==='intern-snake'||mode==='ai-bullshit'||mode==='autopilot'||mode==='evolve'||mode==='combo'||mode==='falling-bone')&&state==='playing')hud();
+  if((mode==='intern-snake'||mode==='mutation-engine'||mode==='autopilot'||mode==='evolve'||mode==='combo'||mode==='falling-bone')&&state==='playing')hud();
   trailMarkers.forEach((m,i)=>{m.rotation.y=t*(2+i);m.position.y=.5+Math.sin(t*4+i)*.08});
   powerMesh.rotation.y=t*3;powerMesh.position.y=.6+Math.sin(t*4)*.14;
   shieldRing.visible=shield&&state==='playing';

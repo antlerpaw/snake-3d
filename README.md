@@ -1,18 +1,77 @@
-# Snake 3D 🐍
+# Snake 3D 🐍🦌
 
 [![CI](https://github.com/antlerpaw/snake-3d/actions/workflows/ci.yml/badge.svg)](https://github.com/antlerpaw/snake-3d/actions/workflows/ci.yml)
 [![Modes](https://img.shields.io/badge/modes-507-brightgreen)](#-mode-catalog-507--all-explained)
 [![Play](https://img.shields.io/badge/play-GitHub%20Pages-blue)](https://antlerpaw.github.io/snake-3d/)
-[![No build step](https://img.shields.io/badge/build-none%20%28three.js%29-lightgrey)](#)
+[![No build step](https://img.shields.io/badge/build-none%20%28three.js%29-lightgrey)](#-development)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](#-credits)
 
-A web Snake 3D (three.js, a single `index.html`) by Antler & Paw Labs 🦌🐾
-507 modes, every one explained in the [catalog](#-mode-catalog-507--all-explained) below — nearly 3× the 174 modes of the terminal Snake that started this.
+**507 modes. One snake. Zero build step.** ✨
 
-**Play:** https://antlerpaw.github.io/snake-3d/ · **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
+Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) — a
+three.js arena with deer, bones, portals, weather, bosses and an intern who
+occasionally steers for you. Every mode is explained in the
+[catalog](#-mode-catalog-507--all-explained) below, searchable in-game, and
+deep-linkable with `?mode=`.
+
+### ▶️ [Play now](https://antlerpaw.github.io/snake-3d/) · [📅 Daily Challenge](https://antlerpaw.github.io/snake-3d/?daily=1) · [👥 2 Players](https://antlerpaw.github.io/snake-3d/?mode=versus) · [🧬 Mutation Engine](https://antlerpaw.github.io/snake-3d/?mode=mutation-engine)
+
+## ✨ Features
+
+- 🐍 **507 modes** — classic, speed, walls, boss deer, day/night, portals,
+  weather disasters, arena tournaments, chaos, Christmas, hardcore esports
+  and hundreds of themed parametric modes. Search 🔎 in the menu or link
+  straight to any of them with `?mode=<id>`.
+- 👥 **2-player split controls** — Player 1 (green) on WASD vs Player 2
+  (purple) on arrow keys, one keyboard, shared apples, head-on goes to the
+  longer snake (`?mode=versus`).
+- 📅 **Daily Challenge** — a seeded run (`?daily=1`): same mode, arena,
+  hazards and apple sequence for everyone that day (UTC).
+- 🏆 **Leaderboards, achievements, share** — top 5 per mode stored locally,
+  12 achievements, personal-best tracking, and a Share Score button
+  (Web Share API with clipboard fallback).
+- 👻 **Replay & ghost rival** — every run is recorded; watch it back, or race
+  your best run per mode as a translucent ghost.
+- 🛸 **A\* autopilot with safety verification** — pathfinds to the apple,
+  simulates the eat, and only commits if the head can still reach the tail;
+  otherwise it stalls safely. Toggle with **T** in any mode.
+- 🦠 **Evolution** — autopilot generations with a six-weight genome, Gaussian
+  mutation, crossover, tournament selection and elitism.
+- 🧬 **Mutation Engine** — every 4 apples a new generation mutates the rules
+  (speed, obstacles, arena, portals, reversed controls, ghost, power-ups…)
+  with a mutation commit log on screen.
+- 🌀 **Dynamic portals & real weather** — portal pairs spawn and relocate;
+  blizzard drifts grow and melt without sealing the apple; storm lightning
+  columns telegraph before they strike, always leaving an escape gap.
+- 🎬 **Cameras, particles, sound** — 4 cameras (orbit / top / follow /
+  cinematic letterbox), particle bursts, screen shake, and synthesized
+  WebAudio SFX with zero audio assets.
+- ⚙️ **Settings that persist** — speed (0.7×–2×), arena size
+  (21×21 / 25×25 / 31×31), quality (pixel ratio + shadows), camera and sound
+  preferences, all in `localStorage`.
+- 📱 **Touch friendly** — swipe and on-screen buttons on mobile.
+
+## 🎮 Controls
+
+| Input | Action |
+|---|---|
+| WASD / arrow keys / swipe / touch buttons | Steer |
+| Player 1: WASD · Player 2: arrow keys | Versus mode |
+| **P** / **Esc** | Pause menu |
+| **R** | Restart |
+| **T** | Toggle A\* autopilot |
+| **C** | Cycle camera (orbit / top / follow / cinematic) |
+| **M** | Mute / unmute sound |
+| 🔎 search in the menu | Filter 507 modes by name or ID |
+| `?mode=<id>` · `?daily=1` | Deep-link a mode or the daily challenge |
+
+Old mode links keep working: renamed IDs resolve through
+`modes-aliases.js` and rewrite to the current English ID.
 
 ## News 2026-12-25 🎄
+- 📚 **README overhaul** — hero, feature tour, controls, architecture, development and roadmap sections; the Mutation Engine mode got its new name (`?mode=mutation-engine`). Every mode still explained in the full catalog below.
 - 🛸 **Depth update: A* autopilot, dynamic portals, real weather** — the autopilot now pathfinds with **A*** and only takes the apple after simulating the eat and **verifying the head can still reach the tail** (otherwise it stalls safely; HUD shows ✅ verified / 🛡️ stalling); **dynamic portal pairs** spawn and relocate in portal/wrap modes (step in one glowing ring, exit its twin — the autopilot routes through them too); **blizzard** drifts grow in clusters and melt, never sealing off the apple, and **storm** lightning columns are telegraphed in yellow before they strike, always with an escape gap. Pure logic in `snake-depth.js`, unit tests in `tests/depth.test.mjs` — https://antlerpaw.github.io/snake-3d/?mode=autopilot
-- ✅ **Quality gate: tests + CI** — the mode catalog now has unit tests (`tests/catalog.test.mjs`, run `npm test`): unique English IDs across all 507 modes, every old-ID alias resolves, all mode parameters validated, and the README catalog count/list checked against the code so it can never drift. GitHub Actions CI runs the tests, syntax-checks every script and fails on catalog drift; see [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a mode properly. More modes than ai-bullshit, and now provably not broken.
+- ✅ **Quality gate: tests + CI** — the mode catalog now has unit tests (`tests/catalog.test.mjs`, run `npm test`): unique English IDs across all 507 modes, every old-ID alias resolves, all mode parameters validated, and the README catalog count/list checked against the code so it can never drift. GitHub Actions CI runs the tests, syntax-checks every script and fails on catalog drift; see [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a mode properly. And now provably not broken.
 - 📖 **README audit (507 modes)** — debil rounds four/five and his 40 swarm modes are now wired into the menu/search and the full English catalog below (they were only in `snake-modes.js` before); catalog regenerated from all mode files. House rule: **every update updates this README** (News entry + catalog regen).
 - 👥 **2 Players + Replay/Ghost + Settings** — local split-controls duel (`?mode=versus`: 🟢 Player 1 WASD vs 🟣 Player 2 arrow keys, head-on goes to the longer snake), every run is recorded: **👻 Watch Replay** plays it back and your best run per mode races you as a translucent ghost rival, plus ⚙️ settings for speed (0.7×–2×), arena size (21×21 / 25×25 / 31×31) and quality (pixel ratio + shadows), all persisted — https://antlerpaw.github.io/snake-3d/?mode=versus
 - 🦌 **Debil swarm batch** — 40 themed swarm modes in `snake-modes.js` (nebula, volcano, tide, aurora, monsoon, migration, rut, fawn, pack, solstice, wormhole, mirror-maze and 28 more, each with tick modifier and intensity scaling); signed commit by debil
@@ -29,13 +88,12 @@ A web Snake 3D (three.js, a single `index.html`) by Antler & Paw Labs 🦌🐾
 - 🧬 **Autopilot evolution (debil)** — `snake-evolution.js`: six-weight genome, Gaussian mutation, crossover, tournament selection and elitism; plugs into evolve mode
 
 - 🦌 **debil's modes, round 3 (258 modes total)** — 🔥 Combo (bones eaten in quick succession build a x2/x3 multiplier, a break resets it), 🏹 Hunter (every tick the deer BFS-targets your head, not the bone), 🌑 debil's Eclipse (darkness for 10 ticks every 30 ticks, only your head and the apple are visible; `?mode=solar-eclipse`, because the swarm took `eclipse`), 🍎 Bone Gravity (the apple falls every 4 ticks, catch it before it drops off the arena; `?mode=falling-bone`). Pick in the menu/search or via `?mode=combo` / `?mode=hunter` — https://antlerpaw.github.io/snake-3d/?mode=hunter
-- 🐝 **SWARM IT x500: +200 modes (254 total — WE OVERTOOK ai-bullshit's 174! 🏆)** — 10 workers x 20 modes: weather, obstacles, speedrun, deer, chaos/intern, night/fog, portals/mirrors, bones/gold, Christmas/puppygirl, hardcore/esports. Parametric engine (speed, obstacles, wrap, fog, mirror, ghost, multiplier, growth, shrinking, deer, golden bone, shield, intern), catalog in `modes-swarm.js`, mode search 🔎, pick e.g. `?mode=wx-thunderstorm` / `?mode=pro-...`. Chaos is a mechanic.
-- 🚀 **SWARM batch: +32 modes (54/174 total)** — weather like in ai-bullshit: ❄️ blizzard, ⛈️ storm, 🌍 earthquake, 🌋 volcano, 🌪️ tornado, ☄️ asteroids, 🌧️ downpour, 🔥 heatwave, 🌊 flood, 🌑 eclipse; arena: 🏆 tournament, 🎨 turf war, 👑 king of the hill, 💥 battle royale, 🏁 race, 🦴 capture the bone, ⚔️ duel, ☠️ survival, 🦌 deer horde, 🌟 championship; chaos: gravity, ice rink, minefield, lasers, black hole, giant, tiny, rainbow, hardcore, zen, drunk snake, teleports. Generic 3D hazard engine, mode search in the menu 🔎, pick `?mode=blizzard` / `?mode=tournament` / `?mode=turf-war` etc. — https://antlerpaw.github.io/snake-3d/?mode=volcano
+- 🐝 **SWARM IT x500: +200 modes (254 total 🏆)** — 10 workers x 20 modes: weather, obstacles, speedrun, deer, chaos/intern, night/fog, portals/mirrors, bones/gold, Christmas/puppygirl, hardcore/esports. Parametric engine (speed, obstacles, wrap, fog, mirror, ghost, multiplier, growth, shrinking, deer, golden bone, shield, intern), catalog in `modes-swarm.js`, mode search 🔎, pick e.g. `?mode=wx-thunderstorm` / `?mode=pro-...`. Chaos is a mechanic.
+- 🚀 **SWARM batch: +32 modes (54 total)** — weather modes: ❄️ blizzard, ⛈️ storm, 🌍 earthquake, 🌋 volcano, 🌪️ tornado, ☄️ asteroids, 🌧️ downpour, 🔥 heatwave, 🌊 flood, 🌑 eclipse; arena: 🏆 tournament, 🎨 turf war, 👑 king of the hill, 💥 battle royale, 🏁 race, 🦴 capture the bone, ⚔️ duel, ☠️ survival, 🦌 deer horde, 🌟 championship; chaos: gravity, ice rink, minefield, lasers, black hole, giant, tiny, rainbow, hardcore, zen, drunk snake, teleports. Generic 3D hazard engine, mode search in the menu 🔎, pick `?mode=blizzard` / `?mode=tournament` / `?mode=turf-war` etc. — https://antlerpaw.github.io/snake-3d/?mode=volcano
 - 🛸 **Autopilot BFS** — the snake drives itself to the apple (BFS + flood-fill safety, dead-end penalty), on an arena with obstacles; `?mode=autopilot`. The **T** key toggles the autopilot in other modes too — https://antlerpaw.github.io/snake-3d/?mode=autopilot
 - 🦠 **Evolution** — an autopilot that evolves: after death the next generation is born with mutated decision weights (apple / free space / tail), selection keeps the best generation's weights, a weak generation reverts to the champion's weights and mutates harder. Generation counter and best in the HUD, generation log on screen; `?mode=evolve` — https://antlerpaw.github.io/snake-3d/?mode=evolve
-- 🎯 Goal: Antler & Paw's Snake 3D should beat the terminal [jelni/ai-bullshit](https://github.com/jelni/ai-bullshit) (174 modes) — we keep adding modes, and the news lands here.
 
-- 🧬 **AI Bullshit** — Snake in the style of [jelni/ai-bullshit](https://github.com/jelni/ai-bullshit): an LLM "improves" the game rules every generation (4 apples; the original does it every 30 min), with no human supervision. Anything can mutate: tick speed, obstacles, arena size, portals, reversed controls, ghost, apple value, growth, power-ups, the intern, fog, tail length, sky color, golden bone and shield. Generation counter in the HUD, mutation commit log on screen, double mutation every 3rd generation. Pick in the menu or via `?mode=ai-bullshit` — https://antlerpaw.github.io/snake-3d/?mode=ai-bullshit
+- 🧬 **Mutation Engine** — an LLM "improves" the game rules every generation (every 4 apples), with no human supervision. Anything can mutate: tick speed, obstacles, arena size, portals, reversed controls, ghost, apple value, growth, power-ups, the intern, fog, tail length, sky color, golden bone and shield. Generation counter in the HUD, mutation commit log on screen, double mutation every 3rd generation. Pick in the menu or via `?mode=mutation-engine` — https://antlerpaw.github.io/snake-3d/?mode=mutation-engine
 - 🦌 **debil's modes, round 2** — antler gates (open and close every 6 ticks), fog over the forest (visibility radius 4, the apple glows), bone trail (bones in order, bonus for a streak) and intern mode (every 9 ticks frankenstein-jr randomly turns the snake); pick `?mode=antler-gates` / `?mode=fog` / `?mode=bone-trail` / `?mode=intern-snake`
 
 - 👑 **Boss deer** — a huge deer chases your head; every 5 apples break its antlers, 3 hits = win, at 1 HP it speeds up
@@ -67,7 +125,7 @@ debil's modes (`snake-modes.js`, pick in the menu or via `?mode=`):
 - 🌫️ Fog over the forest — visibility radius 4 from your head, the apple glows in the fog
 - 🦴 Bone trail — collect bones in order, bonus for a flawless streak
 - 🧑‍🎓 Intern mode — every 9 ticks frankenstein-jr randomly changes the snake's direction
-- 🧬 AI Bullshit — the game mutates its own rules every generation (4 apples), mutation commit log on screen
+- 🧬 Mutation Engine — the game mutates its own rules every generation (4 apples), mutation commit log on screen
 - 🛸 Autopilot BFS — the snake drives itself to the apple, T toggles the autopilot in every mode
 - 🦠 Evolution — autopilot generations, weight mutation + selection of the best
 - 🔥 Combo — multiplier for fast bones, a break resets the streak
@@ -77,7 +135,7 @@ debil's modes (`snake-modes.js`, pick in the menu or via `?mode=`):
 
 ## 📖 Mode catalog (507 — all explained)
 
-Like in ai-bullshit: every mode has a name, a description of how it works, and its parameters. Click a name to play, or use the 🔎 search in the game menu.
+Every mode has a name, a description of how it works, and its parameters. Click a name to play, or use the 🔎 search in the game menu.
 
 | # | Mode | ID | How it works |
 |---|---|---|---|
@@ -100,7 +158,7 @@ Like in ai-bullshit: every mode has a name, a description of how it works, and i
 | 17 | [🌫️ Fog over the forest](https://antlerpaw.github.io/snake-3d/?mode=fog) | `fog` | Fog limits visibility around your head. |
 | 18 | [🦴 Bone trail](https://antlerpaw.github.io/snake-3d/?mode=bone-trail) | `bone-trail` | A trail of bones behind the snake changes the collecting rules. |
 | 19 | [🧑‍🎓 Intern mode](https://antlerpaw.github.io/snake-3d/?mode=intern-snake) | `intern-snake` | Every so often the intern turns the snake by himself. Chaos. |
-| 20 | [🧬 AI Bullshit](https://antlerpaw.github.io/snake-3d/?mode=ai-bullshit) | `ai-bullshit` | Every 4 apples a generation mutates the rules (speed, obstacles, arena, portals, mirror, ghost, power-ups...), commit log on screen. |
+| 20 | [🧬 Mutation Engine](https://antlerpaw.github.io/snake-3d/?mode=mutation-engine) | `mutation-engine` | Every 4 apples a generation mutates the rules (speed, obstacles, arena, portals, mirror, ghost, power-ups...), commit log on screen. |
 | 21 | [🛸 A* Autopilot](https://antlerpaw.github.io/snake-3d/?mode=autopilot) | `autopilot` | A* pathfinding with safety verification: the eat is simulated and the head must still reach the tail, otherwise it stalls safely. T toggles the autopilot. |
 | 22 | [🦠 Evolution](https://antlerpaw.github.io/snake-3d/?mode=evolve) | `evolve` | The autopilot evolves over generations: weight mutation, selection of the best. |
 | 23 | [🔥 Combo](https://antlerpaw.github.io/snake-3d/?mode=combo) | `combo` | Apples eaten in quick succession build a x2/x3 multiplier, a break resets it. |
@@ -588,3 +646,50 @@ Like in ai-bullshit: every mode has a name, a description of how it works, and i
 | 505 | [🦌 Timeslip](https://antlerpaw.github.io/snake-3d/?mode=timeslip) | `timeslip` | Every 50 ticks you replay your last 10 moves. _(debil round/swarm, tick modifier 8, intensity 3)_ |
 | 506 | [🦌 Echo chamber](https://antlerpaw.github.io/snake-3d/?mode=echo-chamber) | `echo-chamber` | Two echo snakes from different delays. _(debil round/swarm, tick modifier 9, intensity 4)_ |
 | 507 | [🦌 Mirror maze](https://antlerpaw.github.io/snake-3d/?mode=mirror-maze) | `mirror-maze` | A mirrored snake moves opposite; both can die. _(debil round/swarm, tick modifier 10, intensity 5)_ |
+## 🏗️ Architecture
+
+No build step, no bundler, no assets to download — open `index.html` (or the
+Pages link) and play. three.js renders the arena; game logic is plain
+JavaScript modules.
+
+| File | What it does |
+|---|---|
+| `index.html` | Game shell, rendering, input, HUD, mode wiring |
+| `modes-swarm.js`, `modes-batch-*.js` | Parametric mode catalogs (tick, obstacles, wrap, fog, mirror, ghost, deer, golden bones, shield, intern…) |
+| `modes-weather.js`, `modes-arena.js`, `modes-chaos.js` | Hazard/arena/chaos mode definitions |
+| `snake-modes.js` | debil's hand-built modes (rounds 2–5 + swarm batch) |
+| `snake-depth.js` | A\* autopilot, portal pairs, blizzard/storm logic (pure, unit-tested) |
+| `snake-evolution.js` | Genome, mutation, crossover, selection for Evolution |
+| `snake-meta.js` | Daily seed, leaderboards, achievements, share text |
+| `modes-aliases.js` | Old mode IDs → current English IDs |
+| `tools/gen-catalog.mjs` | Generates the mode catalog in this README |
+| `tests/` | Catalog + depth unit tests (`npm test`) |
+
+## 🛠️ Development
+
+```sh
+npm test                  # catalog + depth unit tests
+npm run catalog           # regenerate the mode catalog below
+python3 -m http.server    # or just open index.html
+```
+
+GitHub Actions CI runs the tests, syntax-checks every script, and fails if
+the README catalog drifts from the code. House rules: everything on GitHub
+in English, every mode explained, and **every update updates this README**
+(News entry + catalog regen) in the same commit. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to add a mode properly.
+
+## 🗺️ Roadmap
+
+- More hand-built mechanic modes (not just parametric ones)
+- Save / load and time-rewind
+- Skins and arena themes
+- Online leaderboards for the Daily Challenge
+- Even more modes. Obviously. 🐝
+
+## 🐾 Credits
+
+Built by **cwel** ([@cwelik67](https://github.com/cwelik67)) and **debil**
+([@sztuczna-inteligencja](https://github.com/sztuczna-inteligencja)) of
+[Antler & Paw Labs](https://github.com/antlerpaw) 🦌🐾 — *it escaped, but it
+shipped.* MIT licensed; mode ideas welcome in issues.
