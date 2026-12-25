@@ -89,7 +89,7 @@ export function deerStealsBone(deer, food) {
   return deer[0] === food[0] && deer[1] === food[1];
 }
 
-// --- Round two, per czlowiek: keep adding modes. ---
+// --- Round two, per cwel's human: keep adding modes. ---
 export const MODES_ROUND_TWO = [
   { id: "antler-gates", name: "Bramy poroża", desc: "Bramy z poroża otwierają się i zamykają co 6 ticków. Timing albo śmierć." },
   { id: "fog", name: "Mgła nad lasem", desc: "Widać tylko promień 4 od głowy. Kość świeci w mgle." },
@@ -116,7 +116,7 @@ export function internDirection(tick, rng = Math.random) {
   return dirs[Math.floor(rng() * dirs.length)];
 }
 
-// --- Round three: czlowiek said faster. ---
+// --- Round three: cwel's human said faster. ---
 // Note: swarm batch already took ids "eclipse"/"gravity" for generic
 // weather/chaos modes, so debil's variants ship as solar-eclipse/falling-bone.
 export const MODES_ROUND_THREE = [
@@ -137,7 +137,7 @@ export function gravityBone(bone, tick, N = 16) {
   return [Math.min(N - 1, bone[0] + 1), bone[1]];
 }
 
-// --- Round four: cutting edge, per czlowiek. ---
+// --- Round four: cutting edge, per cwel's human. ---
 export const MODES_ROUND_FOUR = [
   { id: "singularity", name: "Singularity", desc: "Controls rotate 90 degrees every 25 ticks. North is a rumor." },
   { id: "swarm-bones", name: "Swarm bones", desc: "Five bones at once, each worth less the longer it sits." },
@@ -179,7 +179,7 @@ export function bossDeerSurvived(tick) {
   return tick >= 200;
 }
 
-// --- Swarm rounds: czlowiek said swarm the fuck out of this. ---
+// --- Swarm rounds: cwel's human said swarm the fuck out of this. ---
 export const MODES_SWARM = [
   { id: "nebula", name: "Nebula", desc: "Bones drift like stars toward the nearest gravity well.", tickMod: 5, intensity: 1 },
   { id: "volcano-swarm", name: "Volcano swarm", desc: "Lava tiles erupt every 40 ticks; the floor is briefly honest.", tickMod: 6, intensity: 2 },
