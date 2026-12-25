@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -27,13 +27,47 @@
     background:rgba(8,12,20,.78);border:1px solid #39d353;border-radius:12px;padding:10px 12px;
     font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;color:#b7ffc4;pointer-events:none}
   #mutlog div:first-child{color:#fff;font-weight:700}
+  .card{max-height:92vh;overflow:auto}
+  .metarow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+  .metarow button{background:#0b2a16;border:2px solid #39d353;font-size:14px;padding:10px 4px}
+  #metapanel{margin-top:12px;text-align:left;background:rgba(0,0,0,.28);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;display:none}
+  #metapanel h2{font-size:17px;margin-bottom:6px}
+  #metapanel ol{margin-left:20px}
+  #metapanel .locked{opacity:.45}
+  #dailyinfo{font-weight:800;color:#ffd23f}
+  #controls{position:fixed;top:54px;right:10px;display:flex;gap:6px;z-index:7}
+  #controls button{background:rgba(0,0,0,.5);padding:8px 12px;border-radius:999px;font-size:14px;backdrop-filter:blur(4px)}
+  #controls button:hover{background:rgba(57,211,83,.55)}
+  #pause{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,12,6,.62);backdrop-filter:blur(5px);z-index:11;padding:16px}
+  #pause .card{max-width:380px}
+  #pause button{width:100%;margin:6px 0}
+  #pause .primary{background:#ffd23f;color:#3a2a00;font-size:19px}
+  .bar{position:fixed;left:0;right:0;height:7vh;background:#000;z-index:4;transition:transform .6s;pointer-events:none}
+  #barTop{top:0;transform:translateY(-100%)}#barBot{bottom:0;transform:translateY(100%)}
+  body.cinematic #barTop,body.cinematic #barBot{transform:none}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 <div id="game"></div>
-<div id="hud"><span class="pill" id="score">🍎 0</span><span class="pill" id="len">🐍 3</span><span class="pill" id="modepill">Klasyczny</span><span class="pill" id="ai" style="display:none">🤖 0</span><span class="pill" id="extra"></span></div>
+<div id="hud"><span class="pill" id="score">🍎 0</span><span class="pill" id="len">🐍 3</span><span class="pill" id="modepill">Classic</span><span class="pill" id="bestpill">🏆 best 0</span><span class="pill" id="ai" style="display:none">🤖 0</span><span class="pill" id="extra"></span></div>
 <div id="toast"></div>
+<div class="bar" id="barTop"></div><div class="bar" id="barBot"></div>
+<div id="controls">
+  <button id="camBtn" title="Camera (C)">🎥 Orbit</button>
+  <button id="sndBtn" title="Sound (M)">🔊 Sound</button>
+  <button id="pauseBtn" title="Pause (P / Esc)">⏸ Pause</button>
+</div>
+<div id="pause"><div class="card">
+  <h1>⏸ Paused</h1>
+  <p id="pauseStats"></p>
+  <button id="resumeBtn" class="primary">▶ Resume</button>
+  <button id="restartBtn">↻ Restart</button>
+  <button id="pauseCamBtn">🎥 Camera: Orbit</button>
+  <button id="pauseSndBtn">🔊 Sound: on</button>
+  <button id="menuBtn">🏠 Main menu</button>
+  <p style="font-size:13px;opacity:.8">Keys: C camera · M sound · P/Esc pause · R restart · T autopilot</p>
+</div></div>
 <div id="mutlog"></div>
 <div id="touch">
   <span></span><button data-dir="0,-1">▲</button><span></span>
@@ -41,39 +75,46 @@
 </div>
 <div id="overlay"><div class="card">
   <h1>🐍 Snake 3D</h1>
-  <p>Antler &amp; Paw Labs 🦌🐾 Jedz jabłka, rośnij, nie gryź ogona.<br>Sterowanie: WASD / strzałki / swipe / przyciski. P pauza, R restart.</p>
-  <input id="modesearch" placeholder="🔎 Szukaj trybu… (318 trybów — przegoniliśmy 174 ai-bullshit!)">
+  <p>Antler &amp; Paw Labs 🦌🐾 Eat apples, grow long, don't bite your tail.<br>Controls: WASD / arrows / swipe / buttons. P pause, R restart, T autopilot.</p>
+  <input id="modesearch" placeholder="🔎 Search modes… (318 modes — we overtook ai-bullshit's 174!)">
   <div class="modes" id="modes">
-    <button data-mode="classic" class="sel">🌿 Klasyczny</button>
+    <button data-mode="classic" class="sel">🌿 Classic</button>
     <button data-mode="speed">⚡ Speed</button>
-    <button data-mode="walls">🧱 Ściany</button>
-    <button data-mode="ai">🤖 vs AI wąż</button>
-    <button data-mode="forest">🌲 Las jeleni</button>
-    <button data-mode="deer-chase">🦌 Jeleń przeciwnik</button>
-    <button data-mode="portal">🌀 Portale</button>
-    <button data-mode="shrinking">🌳 Kurczący się las</button>
-    <button data-mode="golden-bone">🦴 Złota kość</button>
+    <button data-mode="walls">🧱 Walls</button>
+    <button data-mode="ai">🤖 vs AI Snake</button>
+    <button data-mode="forest">🌲 Deer Forest</button>
+    <button data-mode="deer-chase">🦌 Deer Opponent</button>
+    <button data-mode="portal">🌀 Portals</button>
+    <button data-mode="shrinking">🌳 Shrinking Forest</button>
+    <button data-mode="golden-bone">🦴 Golden Bone</button>
     <button data-mode="speedrun">⏱️ Speedrun</button>
-    <button data-mode="maze">🦌 Labirynt poroża</button>
-    <button data-mode="boss">👑 Boss jeleń</button>
-    <button data-mode="day-night">🌗 Dzień / noc</button>
+    <button data-mode="maze">🦌 Antler Maze</button>
+    <button data-mode="boss">👑 Boss Deer</button>
+    <button data-mode="day-night">🌗 Day / Night</button>
     <button data-mode="powerups">⭐ Power-upy</button>
-    <button data-mode="mirror">🪞 Odwrócone sterowanie</button>
-    <button data-mode="antler-gates">🦌 Bramy poroża</button>
-    <button data-mode="fog">🌫️ Mgła nad lasem</button>
-    <button data-mode="bone-trail">🦴 Szlak kości</button>
-    <button data-mode="intern-snake">🧑‍🎓 Tryb stażysty</button>
+    <button data-mode="mirror">🪞 Reversed Controls</button>
+    <button data-mode="antler-gates">🦌 Antler Gates</button>
+    <button data-mode="fog">🌫️ Foggy Forest</button>
+    <button data-mode="bone-trail">🦴 Bone Trail</button>
+    <button data-mode="intern-snake">🧑‍🎓 Intern Mode</button>
     <button data-mode="ai-bullshit">🧬 AI Bullshit</button>
-    <button data-mode="autopilot">🛸 Autopilot BFS</button>
-    <button data-mode="evolve">🦠 Ewolucja</button>
+    <button data-mode="autopilot">🛸 BFS Autopilot</button>
+    <button data-mode="evolve">🦠 Evolution</button>
     <button data-mode="combo">🔥 Combo</button>
-    <button data-mode="hunter">🏹 Łowca</button>
-    <button data-mode="solar-eclipse">🌑 Zaćmienie debila</button>
-    <button data-mode="falling-bone">🍎 Grawitacja kości</button>
+    <button data-mode="hunter">🏹 Hunter</button>
+    <button data-mode="solar-eclipse">🌑 debil's Eclipse</button>
+    <button data-mode="falling-bone">🍎 Bone Gravity</button>
   </div>
   <p id="modedesc"></p>
   <p id="result"></p>
-  <button id="start">▶ GRAJ</button>
+  <p id="dailyinfo"></p>
+  <button id="start">▶ PLAY</button>
+  <div class="metarow">
+    <button id="dailybtn">📅 Daily Challenge</button>
+    <button id="sharebtn">📤 Share Score</button>
+    <button id="achbtn">🏅 Achievements</button>
+  </div>
+  <div id="metapanel"></div>
 </div></div>
 
 <script type="module">
@@ -85,6 +126,7 @@ import {SWARM_MODES} from './modes-swarm.js';
 import {BATCH_A_MODES} from './modes-batch-a.js';
 import {BATCH_B_MODES} from './modes-batch-b.js';
 import {BATCH_C_MODES} from './modes-batch-c.js';
+import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
 const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES,...BATCH_C_MODES};
 const cfg=()=>EXTRA[mode]||{};
 import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
@@ -264,11 +306,30 @@ let evoW={apple:3,space:.35,tail:.6},evoBestW={...evoW};
 function freshBull(){return{speed:1,wrap:false,mirror:false,ghost:false,margin:0,appleValue:1,
   growth:0,powerups:false,intern:false,fog:false,obstacleCount:0}}
 let bull=freshBull();
-const MODES={classic:'🌿 Klasyczny',speed:'⚡ Speed',walls:'🧱 Ściany',ai:'🤖 vs AI wąż',
- forest:'🌲 Las jeleni','deer-chase':'🦌 Jeleń przeciwnik',portal:'🌀 Portale',shrinking:'🌳 Kurczący się las',
- 'golden-bone':'🦴 Złota kość',speedrun:'⏱️ Speedrun',maze:'🦌 Labirynt poroża',
- boss:'👑 Boss jeleń','day-night':'🌗 Dzień / noc',powerups:'⭐ Power-upy',mirror:'🪞 Odwrócone sterowanie',
- 'antler-gates':'🦌 Bramy poroża',fog:'🌫️ Mgła nad lasem','bone-trail':'🦴 Szlak kości','intern-snake':'🧑‍🎓 Tryb stażysty','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 Autopilot BFS',evolve:'🦠 Ewolucja',combo:'🔥 Combo',hunter:'🏹 Łowca','solar-eclipse':'🌑 Zaćmienie debila','falling-bone':'🍎 Grawitacja kości'};
+let daily=null,rng=Math.random,runRecorded=false,lastResult=null,goldenEaten=false,comboMax=1;
+const boardKey=()=>daily?('daily:'+daily.date):mode;
+function tryUnlock(id){if(unlock(localStorage,id)){const a=ACHIEVEMENTS.find(x=>x.id===id);
+  if(a)setTimeout(()=>toast(`🏅 Achievement unlocked: ${a.icon} ${a.name}!`),600)}}
+function renderMeta(tab){
+  const panel=$('metapanel');panel.style.display='block';
+  if(tab==='ach'){
+    const un=getUnlocked(localStorage);
+    panel.innerHTML=`<h2>🏅 Achievements (${Object.keys(un).length}/${ACHIEVEMENTS.length})</h2>`+
+      ACHIEVEMENTS.map(a=>`<div class="${un[a.id]?'':'locked'}">${a.icon} <b>${a.name}</b> — ${a.desc}${un[a.id]?' ✅':''}</div>`).join('');
+  }else{
+    const scores=getScores(localStorage,boardKey());
+    const title=daily?`📅 Daily ${daily.date} leaderboard`:`🏆 ${MODES[mode]} — local leaderboard`;
+    panel.innerHTML=`<h2>${title}</h2>`+(scores.length
+      ?'<ol>'+scores.map(s=>`<li>🍎 <b>${s.score}</b> · length ${s.length} · ${s.date.slice(0,10)}</li>`).join('')+'</ol>'
+      :'<p>No scores yet on this board. Be the first! 🐍</p>');
+  }
+}
+function updateBest(){$('bestpill').textContent='🏆 best '+bestScore(localStorage,boardKey())}
+const MODES={classic:'🌿 Classic',speed:'⚡ Speed',walls:'🧱 Walls',ai:'🤖 vs AI Snake',
+ forest:'🌲 Deer Forest','deer-chase':'🦌 Deer Opponent',portal:'🌀 Portals',shrinking:'🌳 Shrinking Forest',
+ 'golden-bone':'🦴 Golden Bone',speedrun:'⏱️ Speedrun',maze:'🦌 Antler Maze',
+ boss:'👑 Boss Deer','day-night':'🌗 Day / Night',powerups:'⭐ Power-upy',mirror:'🪞 Reversed Controls',
+ 'antler-gates':'🦌 Antler Gates',fog:'🌫️ Foggy Forest','bone-trail':'🦴 Bone Trail','intern-snake':'🧑‍🎓 Intern Mode','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 BFS Autopilot',evolve:'🦠 Evolution',combo:'🔥 Combo',hunter:'🏹 Hunter','solar-eclipse':'🌑 debil's Eclipse','falling-bone':'🍎 Bone Gravity'};
 for(const[k,v]of Object.entries(EXTRA))MODES[k]=v.label;
 const LOCAL_DESC={boss:'Wielki jeleń goni twoją głowę. Każde 5 jabłek łamie mu poroże: 3 trafienia i wygrywasz!',
  'day-night':'Cykl dnia i nocy co 40 sekund. Nocą jabłka świecą i dają +2, ale widać mniej.',
@@ -292,7 +353,7 @@ function placeApple(){
 function placeGolden(){
   for(let i=0;i<500;i++){const lo=bull.margin,span=N-2*lo;const c={x:lo+Math.floor(Math.random()*span),z:lo+Math.floor(Math.random()*span)};
     if(!occupied(c)&&!(c.x===appleCell.x&&c.z===appleCell.z)){goldenCell=c;goldenSpawnTick=tickCount;
-      goldenMesh.position.set(c.x-HALF,.5,c.z-HALF);goldenMesh.visible=true;toast('🦴 Złota kość! +5, szybko!');return}}
+      goldenMesh.position.set(c.x-HALF,.5,c.z-HALF);goldenMesh.visible=true;toast('🦴 Golden Bone! +5, szybko!');return}}
 }
 function randomFreeCell(extra=[]){
   for(let i=0;i<500;i++){const c={x:Math.floor(Math.random()*N),z:Math.floor(Math.random()*N)};
@@ -316,7 +377,7 @@ function placePower(){
       powerCell=c;powerType=POWER_TYPES[Math.floor(Math.random()*POWER_TYPES.length)][0];
       powerSpawnTick=tickCount;powerMesh.position.set(c.x-HALF,.6,c.z-HALF);
       powerMesh.visible=true;toast('⭐ Power-up na arenie!');return}}}
-function applyPower(){
+function applyPower(){burst(snake[0].x-HALF,.8,snake[0].z-HALF,0x38bdf8,44,4);sfx('power');
   toast(POWER_TYPES.find(t=>t[0]===powerType)[1]);
   if(powerType==='shield')shield=true;
   else if(powerType==='slow')slowUntil=performance.now()+8000;
@@ -375,7 +436,7 @@ function mutate(){
   while(picks.size<nMut)picks.add(Math.floor(Math.random()*pool.length));
   const texts=[...picks].map(i=>pool[i]());mutCount+=texts.length;
   bullLog(`🧬 gen ${gen} · commit ${Math.random().toString(16).slice(2,8)}: ${texts.join(' + ')}`);
-  toast(`🧬 Generacja ${gen}: zasady zmutowały!`);hud()}
+  sfx('mutate');shake(.3);if(snake.length)burst(snake[0].x-HALF,1,snake[0].z-HALF,0xa855f7,50,4);toast(`🧬 Generacja ${gen}: zasady zmutowały!`);hud()}
 function bfsDist(from,to,blocked){
   if(from.x===to.x&&from.z===to.z)return 0;
   const seen=new Set([from.x+','+from.z]);let q=[from],d=0;
@@ -489,7 +550,8 @@ function reset(keepEvo){
   placeApple();if(mode==='bone-trail')initTrail();hud();
   playerMesh.sync(snake,1,prevSnake);if(mode==='ai'||cfg().ai)aiMesh.sync(aiSnake,1,prevAi);
 }
-function gameOver(msg){
+function gameOver(msg){sfx(/🏆/.test(msg)?'win':'die');shake(.7);
+  if(snake.length)burst(snake[0].x-HALF,.8,snake[0].z-HALF,/🏆/.test(msg)?0xffd23f:0xe63950,90,5.5);
   state='over';$('result').innerHTML=msg+`<br>Wynik: <b>🍎 ${score}</b> · długość <b>${snake.length}</b>`+(mode==='ai'?` · AI <b>🍎 ${aiScore}</b>`:'')+(mode==='ai-bullshit'?`<br>🧬 Generacja <b>${gen}</b> · mutacji <b>${mutCount}</b>`:'');
   $('start').textContent='↻ GRAJ JESZCZE RAZ';$('overlay').style.display='flex';
 }
@@ -550,8 +612,8 @@ function step(){
   if(!bull.ghost&&!cfg().ghost&&bodyToCheck.some(s=>s.x===head.x&&s.z===head.z))return die('🌀 Ugryzłeś własny ogon!');
   if((mode==='ai'||cfg().ai)&&aiSnake.some(s=>s.x===head.x&&s.z===head.z))return die('🤖 Zderzenie z AI wężem!');
   const eatsGolden=(mode==='golden-bone'||mode==='ai-bullshit'||cfg().golden)&&goldenCell&&head.x===goldenCell.x&&head.z===goldenCell.z;
-  if((mode==='boss'||cfg().boss)&&head.x===deer.x&&head.z===deer.z)return die('👑 Boss jeleń cię stratował!');
-  if(mode==='hunter'&&head.x===deer.x&&head.z===deer.z)return die('🏹 Łowca cię dopadł!');
+  if((mode==='boss'||cfg().boss)&&head.x===deer.x&&head.z===deer.z)return die('👑 Boss Deer cię stratował!');
+  if(mode==='hunter'&&head.x===deer.x&&head.z===deer.z)return die('🏹 Hunter cię dopadł!');
   snake.unshift(head);
   if(eats){let gain=((mode==='day-night'&&sun.intensity<.7)?2:1)*(cfg().appleValue||1);for(let i=0;i<(cfg().growth||0);i++)snake.push({...snake[snake.length-1]});if(EXTRA[mode]&&cfg().growth===0)snake.pop();
     if(mode==='ai-bullshit'){gain*=bull.appleValue;applesEaten++;
@@ -560,7 +622,7 @@ function step(){
       lastEatTick=tickCount;gain=boneTrailBonus(trailStreak)}
     if(mode==='combo'){gain=comboMultiplier(tickCount-lastEatTick);
       comboCount=gain>1?comboCount+1:1;lastEatTick=tickCount}
-    score+=gain;toast('🍎 +'+gain+(mode==='bone-trail'&&gain>1?` (seria ${trailStreak}!)`:'')+(mode==='combo'&&gain>1?` 🔥 COMBO x${gain} (seria ${comboCount})`:''));
+    score+=gain;burst(head.x-HALF,.7,head.z-HALF,0xffd23f,24,3);shake(.12);sfx('eat');toast('🍎 +'+gain+(mode==='bone-trail'&&gain>1?` (seria ${trailStreak}!)`:'')+(mode==='combo'&&gain>1?` 🔥 COMBO x${gain} (seria ${comboCount})`:''));
     if(mode==='boss'&&score%5===0){bossHp--;toast(bossHp>0?`👑 Poroże pęka! Boss HP ${bossHp}`:'👑 Boss pokonany!');
       if(bossHp<=0){hud();return gameOver('🏆 Boss jeleń pokonany! Jesteś legendą lasu.')}}if(mode==='speed')tickMs=Math.max(62,tickMs-4);
     if(mode==='forest'&&levelForScore(score)!==level){level=levelForScore(score);forestObstacles();toast('🌲 Poziom '+level+' — więcej drzew!')}
@@ -570,10 +632,10 @@ function step(){
     if(mode==='bone-trail')advanceTrail();else placeApple();
     if(mode==='ai-bullshit'&&applesEaten%4===0)mutate()}
   else if(eatsGolden){score+=5;for(let i=0;i<4;i++)snake.push({...snake[snake.length-1]});
-    goldenCell=null;goldenMesh.visible=false;toast('🦴 +5!')}
+    goldenCell=null;goldenMesh.visible=false;burst(head.x-HALF,.8,head.z-HALF,0xffd23f,60,4.5);shake(.25);sfx('golden');toast('🦴 +5!')}
   else snake.pop();
   if((mode==='golden-bone'||mode==='ai-bullshit')&&goldenCell&&!goldenBone(score,tickCount,goldenSpawnTick).active){
-    goldenCell=null;goldenMesh.visible=false;toast('🦴 Złota kość zniknęła')}
+    goldenCell=null;goldenMesh.visible=false;toast('🦴 Golden Bone zniknęła')}
   if((mode==='deer-chase'||cfg().deer)&&tickCount%2===0){
     const nxt=deerStep([deer.z,deer.x],[appleCell.z,appleCell.x],
       snake.map(c=>[c.z,c.x]),obstacles.map(c=>[c.z,c.x]),N);
@@ -590,13 +652,13 @@ function step(){
     const nxt=deerStep([deer.z,deer.x],[snake[0].z,snake[0].x],
       snake.slice(1).map(c=>[c.z,c.x]),[],N);
     deer={x:nxt[1],z:nxt[0]};deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
-    if(deer.x===snake[0].x&&deer.z===snake[0].z)return die('👑 Boss jeleń cię dopadł!');
+    if(deer.x===snake[0].x&&deer.z===snake[0].z)return die('👑 Boss Deer cię dopadł!');
   }
   if(mode==='hunter'){
     const nxt=deerStep([deer.z,deer.x],[snake[0].z,snake[0].x],
       snake.slice(1).map(c=>[c.z,c.x]),obstacles.map(c=>[c.z,c.x]),N);
     deer={x:nxt[1],z:nxt[0]};deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
-    if(deer.x===snake[0].x&&deer.z===snake[0].z)return die('🏹 Łowca cię dopadł!');
+    if(deer.x===snake[0].x&&deer.z===snake[0].z)return die('🏹 Hunter cię dopadł!');
   }
   if(mode==='falling-bone'&&tickCount%4===0&&!eats){
     const fallen=gravityBone([appleCell.z,appleCell.x],tickCount,N);
@@ -625,9 +687,10 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(KEYMAP[k]){setDir(...KEYMAP[k]);e.preventDefault()}
   else if(k==='t'&&state==='playing'&&mode!=='autopilot'&&mode!=='evolve'){
-    autoToggle=!autoToggle;toast(autoToggle?'🛸 Autopilot BFS przejmuje ster (T = oddaj)':'🎮 Sterujesz ty')}
-  else if(k==='p'&&state==='playing'){state='paused';toast('⏸ Pauza')}
-  else if(k==='p'&&state==='paused'){state='playing';toast('▶ Dalej')}
+    autoToggle=!autoToggle;toast(autoToggle?'🛸 BFS Autopilot przejmuje ster (T = oddaj)':'🎮 Sterujesz ty')}
+  else if(k==='c')cycleCam()
+  else if(k==='m')toggleSound()
+  else if(k==='p'||k==='escape'){if(state==='playing')setPaused(true);else if(state==='paused')setPaused(false)}
   else if(k==='r'){reset();state='playing';$('overlay').style.display='none'}
   else if(k===' '&&state!=='playing')startGame();
 });
@@ -651,9 +714,88 @@ for(const[k,v]of Object.entries(EXTRA)){const b=document.createElement('button')
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
 $('modesearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
   document.querySelectorAll('[data-mode]').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none')});
-function startGame(){reset();state='playing';$('overlay').style.display='none';toast(MODES[mode]+((mode==='autopilot'||mode==='evolve')?' — patrz, jak jedzie sam 🛸':' — jedz jabłka! 🍎'))}
+function startGame(){ensureAudio();sfx('click');reset();state='playing';$('overlay').style.display='none';toast(MODES[mode]+((mode==='autopilot'||mode==='evolve')?' — patrz, jak jedzie sam 🛸':' — jedz jabłka! 🍎'))}
 $('start').addEventListener('click',startGame);
 
+// ===== Cutting-edge FX: particles, screen shake, synth sound, cameras =====
+const PMAX=700,pGeo=new THREE.BufferGeometry();
+const pPos=new Float32Array(PMAX*3),pCol=new Float32Array(PMAX*3),pVel=new Float32Array(PMAX*3),pLife=new Float32Array(PMAX);
+pPos.fill(-999);let pHead=0;
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
+const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({size:.22,vertexColors:true,transparent:true,opacity:.95,depthWrite:false}));
+particles.frustumCulled=false;scene.add(particles);
+const _c=new THREE.Color();
+function burst(x,y,z,color,n=26,speed=3.2){_c.set(color);
+  for(let i=0;i<n;i++){const j=pHead;pHead=(pHead+1)%PMAX;
+    pPos.set([x,y,z],j*3);pCol.set([_c.r,_c.g,_c.b],j*3);
+    const a=Math.random()*Math.PI*2,up=Math.random()*speed*.9+.8,r=Math.random()*speed;
+    pVel.set([Math.cos(a)*r,up,Math.sin(a)*r],j*3);pLife[j]=.55+Math.random()*.6}}
+function updateParticles(dt){for(let j=0;j<PMAX;j++){if(pLife[j]<=0)continue;
+    pLife[j]-=dt;if(pLife[j]<=0){pPos[j*3+1]=-999;continue}
+    pVel[j*3+1]-=7.5*dt;
+    pPos[j*3]+=pVel[j*3]*dt;pPos[j*3+1]+=pVel[j*3+1]*dt;pPos[j*3+2]+=pVel[j*3+2]*dt;
+    if(pPos[j*3+1]<.08){pPos[j*3+1]=.08;pVel[j*3+1]*=-.45}}
+  pGeo.attributes.position.needsUpdate=true;pGeo.attributes.color.needsUpdate=true}
+let shakeAmp=0;const shake=a=>{shakeAmp=Math.max(shakeAmp,a)};
+// WebAudio synth SFX (no assets)
+let audioCtx=null,soundOn=localStorage.getItem('snake3d-sound')!=='off';
+function ensureAudio(){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+  if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume()}
+function tone(f0,f1,dur,type='sine',gain=.16,delay=0){if(!soundOn||!audioCtx)return;
+  const t0=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+dur);
+  g.gain.setValueAtTime(gain,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+dur+.02)}
+function sfx(name){ensureAudio();if(!soundOn)return;
+  if(name==='eat'){tone(620,980,.12,'triangle',.2);tone(1240,1560,.1,'sine',.1,.05)}
+  else if(name==='golden'){[880,1174,1568,2093].forEach((f,i)=>tone(f,f,.16,'triangle',.16,i*.07))}
+  else if(name==='power'){tone(440,1320,.28,'sawtooth',.07)}
+  else if(name==='die'){tone(320,45,.7,'sawtooth',.18);tone(160,40,.8,'square',.1,.05)}
+  else if(name==='click')tone(700,900,.06,'triangle',.1);
+  else if(name==='mutate'){tone(200,1400,.35,'sine',.14);tone(1400,240,.35,'sine',.1,.12)}
+  else if(name==='win'){[523,659,784,1046].forEach((f,i)=>tone(f,f,.22,'triangle',.18,i*.11))}}
+function syncSoundBtns(){$('sndBtn').textContent=soundOn?'🔊 Sound':'🔇 Muted';
+  $('pauseSndBtn').textContent='🔊 Sound: '+(soundOn?'on':'off')}
+function toggleSound(){soundOn=!soundOn;localStorage.setItem('snake3d-sound',soundOn?'on':'off');
+  syncSoundBtns();toast(soundOn?'🔊 Sound on':'🔇 Sound off');if(soundOn)sfx('click')}
+// Cameras: orbit / top / follow / cinematic
+const CAMS=[['orbit','🎥 Orbit'],['top','🗺️ Top'],['follow','🐍 Follow'],['cinematic','🎬 Cinematic']];
+let camIdx=Math.max(0,CAMS.findIndex(c=>c[0]===localStorage.getItem('snake3d-cam')));
+const camMode=()=>CAMS[camIdx][0];
+function syncCamBtns(){$('camBtn').textContent=CAMS[camIdx][1];
+  $('pauseCamBtn').textContent='🎥 Camera: '+CAMS[camIdx][1].split(' ')[1];
+  document.body.classList.toggle('cinematic',camMode()==='cinematic')}
+function cycleCam(){camIdx=(camIdx+1)%CAMS.length;localStorage.setItem('snake3d-cam',camMode());
+  syncCamBtns();toast(CAMS[camIdx][1]+' camera');sfx('click')}
+const camTarget=new THREE.Vector3(0,27,24),camLook=new THREE.Vector3(0,0,1);
+function updateCamera(now,dt){const t=now/1000,h=playerMesh.meshes[0];
+  const hx=h?h.position.x:0,hz=h?h.position.z:0;
+  if(camMode()==='top'){camTarget.set(hx*.25,40,hz*.25+.01);camLook.set(hx*.25,0,hz*.25)}
+  else if(camMode()==='follow'&&snake.length){
+    camTarget.set(hx-dir.x*10.5,9.5,hz-dir.z*10.5);camLook.set(hx+dir.x*3.5,.4,hz+dir.z*3.5)}
+  else if(camMode()==='cinematic'){const a=t*.16;
+    camTarget.set(Math.cos(a)*25,13+Math.sin(t*.23)*3.5,Math.sin(a)*25);camLook.set(hx*.55,0,hz*.55)}
+  else{camTarget.set(hx*.22,27,24);camLook.set(hx*.35,0,1+hz*.18)}
+  const k=1-Math.pow(.0018,dt); // frame-rate independent smoothing
+  camera.position.lerp(camTarget,Math.min(1,k*(camMode()==='follow'?.55:1)));
+  if(shakeAmp>.002){camera.position.x+=(Math.random()-.5)*shakeAmp;
+    camera.position.y+=(Math.random()-.5)*shakeAmp;shakeAmp*=Math.pow(.001,dt)}
+  camera.lookAt(camLook)}
+// Pause menu
+function setPaused(on){if(on&&state==='playing'){state='paused';
+    $('pauseStats').textContent=`${MODES[mode]} · 🍎 ${score} · 🐍 ${snake.length}`;
+    $('pause').style.display='flex';sfx('click')}
+  else if(!on&&state==='paused'){state='playing';$('pause').style.display='none';sfx('click')}}
+$('pauseBtn').addEventListener('click',()=>setPaused(state==='playing'));
+$('resumeBtn').addEventListener('click',()=>setPaused(false));
+$('restartBtn').addEventListener('click',()=>{$('pause').style.display='none';reset();state='playing';$('overlay').style.display='none'});
+$('menuBtn').addEventListener('click',()=>{$('pause').style.display='none';state='menu';reset();$('overlay').style.display='flex'});
+$('camBtn').addEventListener('click',cycleCam);
+$('pauseCamBtn').addEventListener('click',cycleCam);
+$('sndBtn').addEventListener('click',toggleSound);
+$('pauseSndBtn').addEventListener('click',toggleSound);
+syncCamBtns();syncSoundBtns();
 selectMode(new URLSearchParams(location.search).get('mode')||'classic');
 function loop(now){
   requestAnimationFrame(loop);
@@ -705,8 +847,9 @@ function loop(now){
   apple.position.y=.46+Math.sin(t*3.2)*.09;apple.rotation.y=t*1.6;
   goldenMesh.rotation.y=t*2.4;goldenMesh.position.y=.5+Math.sin(t*4)*.1;
   if(deerMesh.visible)deerMesh.position.y=Math.abs(Math.sin(t*7))*.12;
-  if(snake.length){const h=playerMesh.meshes[0];if(h){camera.position.x+=(h.position.x*.22-camera.position.x)*.03;
-    camera.lookAt(h.position.x*.35,0,1+h.position.z*.18)}}
+  updateParticles(dt/1000);
+  if(state==='playing'&&Math.random()<dt/90)burst(apple.position.x,.8,apple.position.z,0xff8fa3,3,1.1);
+  updateCamera(now,dt/1000);
   renderer.render(scene,camera);
 }
 requestAnimationFrame(loop);
