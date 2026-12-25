@@ -5,6 +5,7 @@ Webowy Snake 3D (three.js, jeden `index.html`) od Antler & Paw Labs 🦌🐾
 **Graj:** https://antlerpaw.github.io/snake-3d/
 
 ## Nowości 2026-12-25 🎄
+- 2026-12-25: SWARM batch B +30 trybów tematycznych (neon, pustynia, dżungla, arktyka, kosmos, zamek, cyrk, laboratorium, Mars, piekło, zen, piraci, jednorożec i inne) — razem 288 trybów, `modes-batch-b.js`.
 
 - 🦌 **Tryby debila, runda 3 (razem 258 trybów)** — 🔥 Combo (kości w krótkich odstępach budują mnożnik x2/x3, przerwa zeruje), 🏹 Łowca (jeleń co tick celuje BFS-em w głowę, nie w kość), 🌑 Zaćmienie debila (co 30 ticków ciemność na 10 ticków, widać tylko głowę i jabłko; `?mode=solar-eclipse`, bo swarm zajął `eclipse`), 🍎 Grawitacja kości (jabłko spada co 4 ticki, łap zanim spadnie z areny; `?mode=falling-bone`). Wybór w menu/wyszukiwarce albo `?mode=combo` / `?mode=hunter` — https://antlerpaw.github.io/snake-3d/?mode=hunter
 - 🐝 **SWARM IT x500: +200 trybów (razem 254 — PRZEGONILIŚMY 174 ai-bullshit! 🏆)** — 10 workerów x 20 trybów: pogoda, przeszkody, speedrun, jelenie, chaos/stażysta, noc/mgła, portale/lustra, kości/złoto, święta/puppygirl, hardcore/esport. Parametryczny silnik (prędkość, przeszkody, wrap, mgła, lustro, duch, mnożnik, wzrost, kurczenie, jeleń, złota kość, tarcza, stażysta), katalog `modes-swarm.js`, wyszukiwarka trybów 🔎, wybór np. `?mode=wx-burza` / `?mode=pro-...`. Chaos is a mechanic.
