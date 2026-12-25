@@ -13,7 +13,8 @@ import {HANDCRAFTED_009} from './packs/handcrafted-009.js';
 import {HANDCRAFTED_010} from './packs/handcrafted-010.js';
 import {HANDCRAFTED_011} from './packs/handcrafted-011.js';
 import {HANDCRAFTED_012} from './packs/handcrafted-012.js';
-export const HANDCRAFTED_PACKS=[HANDCRAFTED_001,HANDCRAFTED_002,HANDCRAFTED_003,HANDCRAFTED_004,HANDCRAFTED_005,HANDCRAFTED_006,HANDCRAFTED_007,HANDCRAFTED_008,HANDCRAFTED_009,HANDCRAFTED_010,HANDCRAFTED_011,HANDCRAFTED_012];
+import {HANDCRAFTED_013} from './packs/handcrafted-013.js';
+export const HANDCRAFTED_PACKS=[HANDCRAFTED_001,HANDCRAFTED_002,HANDCRAFTED_003,HANDCRAFTED_004,HANDCRAFTED_005,HANDCRAFTED_006,HANDCRAFTED_007,HANDCRAFTED_008,HANDCRAFTED_009,HANDCRAFTED_010,HANDCRAFTED_011,HANDCRAFTED_012,HANDCRAFTED_013];
 export const HANDCRAFTED_TARGET=100000;
 const HAZARDS=[null,'blizzard','storm','lava','wildfire','rain','vortex','meteor','minefield','laser'];
 export function expandHandcrafted([id,label,desc,tick,obstacles,flags,appleValue,growth,hazard,timer,target,ai]){
