@@ -28,7 +28,9 @@
     font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;color:#b7ffc4;pointer-events:none}
   #mutlog div:first-child{color:#fff;font-weight:700}
   .card{max-height:92vh;overflow:auto}
-  .metarow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+  .metarow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .settings{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:10px;text-align:left;font-size:13px;font-weight:700}
+  .settings select,.settings button{width:100%;margin-top:4px;padding:9px 6px;border-radius:10px;border:2px solid #39d353;background:#0b2a16;color:#eaffea;font:inherit;font-size:14px}
   .metarow button{background:#0b2a16;border:2px solid #39d353;font-size:14px;padding:10px 4px}
   #metapanel{margin-top:12px;text-align:left;background:rgba(0,0,0,.28);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;display:none}
   #metapanel h2{font-size:17px;margin-bottom:6px}
@@ -104,6 +106,7 @@
     <button data-mode="hunter">🏹 Hunter</button>
     <button data-mode="solar-eclipse">🌑 debil's Eclipse</button>
     <button data-mode="falling-bone">🍎 Bone Gravity</button>
+    <button data-mode="versus">👥 2 Players (Split Controls)</button>
   </div>
   <p id="modedesc"></p>
   <p id="result"></p>
@@ -113,6 +116,13 @@
     <button id="dailybtn">📅 Daily Challenge</button>
     <button id="sharebtn">📤 Share Score</button>
     <button id="achbtn">🏅 Achievements</button>
+    <button id="replaybtn">👻 Watch Replay / Ghost</button>
+  </div>
+  <div class="settings">
+    <label>⚙️ Speed<select id="setSpeed"><option value="0.7">Chill 0.7×</option><option value="1">Normal 1×</option><option value="1.4">Fast 1.4×</option><option value="2">Turbo 2×</option></select></label>
+    <label>Arena size<select id="setArena"><option value="21">Classic 21×21</option><option value="25">Large 25×25</option><option value="31">Huge 31×31</option></select></label>
+    <label>Quality<select id="setQuality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+    <label>Ghost rival<button id="ghostbtn" type="button">👻 Ghost: on</button></label>
   </div>
   <div id="metapanel"></div>
 </div></div>
@@ -134,19 +144,24 @@ const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BA
 const cfg=()=>EXTRA[mode]||{};
 import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
 const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO,...MODES_ROUND_THREE];
-const N=21, HALF=(N-1)/2;
+const SETTINGS=(()=>{try{const s={speed:1,arena:21,quality:'high',ghost:true,...JSON.parse(localStorage.getItem('snake3d-settings')||'{}')};
+  if(![21,25,31].includes(s.arena))s.arena=21;if(!['low','medium','high'].includes(s.quality))s.quality='high';
+  s.speed=Math.min(2,Math.max(.5,+s.speed||1));return s}catch(e){return{speed:1,arena:21,quality:'high',ghost:true}}})();
+const saveSettings=()=>localStorage.setItem('snake3d-settings',JSON.stringify(SETTINGS));
+const N=SETTINGS.arena, HALF=(N-1)/2, ASCALE=N/21;
 const $=id=>document.getElementById(id);
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(SETTINGS.quality==='low'?1:Math.min(devicePixelRatio,SETTINGS.quality==='medium'?1.5:2));
+renderer.shadowMap.enabled=SETTINGS.quality!=='low';renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 $('game').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x87ceeb);scene.fog=new THREE.Fog(0x87ceeb,45,90);
 const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,200);
-camera.position.set(0,27,24);camera.lookAt(0,0,1);
+camera.position.set(0,27*ASCALE,24*ASCALE);camera.lookAt(0,0,1);
 const hemi=new THREE.HemisphereLight(0xffffff,0x2e7d32,.95);scene.add(hemi);
 const headLight=new THREE.PointLight(0xffd9a0,0,14);scene.add(headLight);
 const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(14,26,10);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-18;sun.shadow.camera.right=18;sun.shadow.camera.top=18;sun.shadow.camera.bottom=-18;
+sun.shadow.mapSize.set(SETTINGS.quality==='high'?2048:1024,SETTINGS.quality==='high'?2048:1024);sun.shadow.camera.left=-(HALF+8);sun.shadow.camera.right=HALF+8;sun.shadow.camera.top=HALF+8;sun.shadow.camera.bottom=-(HALF+8);
 scene.add(sun);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 
@@ -159,20 +174,20 @@ const fenceMat=new THREE.MeshStandardMaterial({color:0x8b5a2b});
 for(let i=-HALF-1;i<=HALF+1;i++)for(const [x,z] of [[i,-HALF-1],[i,HALF+1],[-HALF-1,i],[HALF+1,i]]){
   const p=new THREE.Mesh(new THREE.BoxGeometry(.32,1,.32),fenceMat);p.position.set(x,.5,z);p.castShadow=true;scene.add(p)}
 // trees outside
-for(let i=0;i<26;i++){const a=i/26*Math.PI*2,r=17+((i*37)%5);
+for(let i=0;i<26;i++){const a=i/26*Math.PI*2,r=HALF+7+((i*37)%5);
   const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,1.4),fenceMat);
   trunk.position.set(Math.cos(a)*r,.7,Math.sin(a)*r);trunk.castShadow=true;scene.add(trunk);
   const top=new THREE.Mesh(new THREE.ConeGeometry(1.25,3,8),new THREE.MeshStandardMaterial({color:0x1e6b2e}));
   top.position.set(trunk.position.x,2.9,trunk.position.z);top.castShadow=true;scene.add(top)}
 
 const segGeo=new THREE.SphereGeometry(.46,20,16);
-function makeSnakeMeshes(color,headColor){
+function makeSnakeMeshes(color,headColor,opacity=1){
   const group=new THREE.Group();scene.add(group);
   return {group,meshes:[],color,headColor,
     sync(cells,frac,prev){
       while(this.meshes.length<cells.length){
         const i=this.meshes.length;
-        const m=new THREE.Mesh(segGeo,new THREE.MeshStandardMaterial({color:i===0?headColor:color,roughness:.45}));
+        const m=new THREE.Mesh(segGeo,new THREE.MeshStandardMaterial({color:i===0?headColor:color,roughness:.45,transparent:opacity<1,opacity}));
         m.castShadow=true;this.group.add(m);this.meshes.push(m);
         if(i===0){ // eyes + tongue on head
           for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),new THREE.MeshStandardMaterial({color:0x111111}));
@@ -195,6 +210,7 @@ function makeSnakeMeshes(color,headColor){
 }
 const playerMesh=makeSnakeMeshes(0x22c55e,0x16a34a);
 const aiMesh=makeSnakeMeshes(0xa855f7,0x7e22ce);
+const ghostMesh=makeSnakeMeshes(0x38bdf8,0x7dd3fc,.42);ghostMesh.group.visible=false;
 
 // apple
 const apple=new THREE.Group();
@@ -310,6 +326,16 @@ function freshBull(){return{speed:1,wrap:false,mirror:false,ghost:false,margin:0
   growth:0,powerups:false,intern:false,fog:false,obstacleCount:0}}
 let bull=freshBull();
 let daily=null,rng=Math.random,runRecorded=false,lastResult=null,goldenEaten=false,comboMax=1;
+let p2Dir={x:-1,z:0},p2NextDir={x:-1,z:0};
+let recording=[],replayData=null,replayIdx=0,ghostData=null,ghostIdx=0;
+function loadJSON(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function recordFrame(){if(recording.length>=3600)return;
+  recording.push({s:snake.map(c=>[c.x,c.z]),a:aiSnake.map(c=>[c.x,c.z]),ap:[appleCell.x,appleCell.z],sc:score,asc:aiScore})}
+function saveReplay(){if(recording.length<10)return;
+  const data={mode,score,aiScore,tickMs,arena:N,date:new Date().toISOString(),frames:recording};
+  try{localStorage.setItem('snake3d-replay',JSON.stringify(data));
+    const g=loadJSON('snake3d-ghost-'+mode);
+    if(!g||score>g.score)localStorage.setItem('snake3d-ghost-'+mode,JSON.stringify(data))}catch(e){}}
 const boardKey=()=>daily?('daily:'+daily.date):mode;
 function tryUnlock(id){if(unlock(localStorage,id)){const a=ACHIEVEMENTS.find(x=>x.id===id);
   if(a)setTimeout(()=>toast(`🏅 Achievement unlocked: ${a.icon} ${a.name}!`),600)}}
@@ -332,7 +358,7 @@ const MODES={classic:'🌿 Classic',speed:'⚡ Speed',walls:'🧱 Walls',ai:'�
  forest:'🌲 Deer Forest','deer-chase':'🦌 Deer Opponent',portal:'🌀 Portals',shrinking:'🌳 Shrinking Forest',
  'golden-bone':'🦴 Golden Bone',speedrun:'⏱️ Speedrun',maze:'🦌 Antler Maze',
  boss:'👑 Boss Deer','day-night':'🌗 Day / Night',powerups:'⭐ Power-ups',mirror:'🪞 Reversed Controls',
- 'antler-gates':'🦌 Antler Gates',fog:'🌫️ Foggy Forest','bone-trail':'🦴 Bone Trail','intern-snake':'🧑‍🎓 Intern Mode','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 BFS Autopilot',evolve:'🦠 Evolution',combo:'🔥 Combo',hunter:'🏹 Hunter','solar-eclipse':"🌑 debil's Eclipse",'falling-bone':'🍎 Bone Gravity'};
+ 'antler-gates':'🦌 Antler Gates',fog:'🌫️ Foggy Forest','bone-trail':'🦴 Bone Trail','intern-snake':'🧑‍🎓 Intern Mode','ai-bullshit':'🧬 AI Bullshit',autopilot:'🛸 BFS Autopilot',evolve:'🦠 Evolution',combo:'🔥 Combo',hunter:'🏹 Hunter','solar-eclipse':"🌑 debil's Eclipse",'falling-bone':'🍎 Bone Gravity',versus:'👥 2 Players (Split Controls)'};
 for(const[k,v]of Object.entries(EXTRA))MODES[k]=v.label;
 const LOCAL_DESC={classic:'Classic Snake 3D: eat apples, grow, avoid walls and your own tail.',
  speed:'Faster every apple. Reflexes decide.',walls:'Arena full of obstacle walls.',
@@ -354,12 +380,13 @@ const LOCAL_DESC={classic:'Classic Snake 3D: eat apples, grow, avoid walls and y
  combo:'Apples in quick succession build a x2/x3 multiplier; a break resets it.',
  hunter:'Every tick the deer BFS-targets your head, not the bone. Run!',
  'solar-eclipse':'Darkness for 10 ticks every 40; only your head and the apple are visible.',
- 'falling-bone':'The apple falls one row every 4 ticks; catch it before it drops off the arena.'};
+ 'falling-bone':'The apple falls one row every 4 ticks; catch it before it drops off the arena.',
+ versus:'Local 2-player duel on one keyboard: Player 1 (green) uses WASD, Player 2 (purple) uses the arrow keys. Eat apples, grow, and make the other snake crash — walls, tails and head-on collisions all count.'};
 for(const[k,v]of Object.entries(EXTRA))LOCAL_DESC[k]=v.desc;
 function toast(s){const t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast._h);toast._h=setTimeout(()=>t.style.opacity=0,1300)}
 function occupied(c,ignoreAi){
   if(snake.some(s=>s.x===c.x&&s.z===c.z))return true;
-  if(!ignoreAi&&mode==='ai'&&aiSnake.some(s=>s.x===c.x&&s.z===c.z))return true;
+  if(!ignoreAi&&(mode==='ai'||mode==='versus')&&aiSnake.some(s=>s.x===c.x&&s.z===c.z))return true;
   return obstacles.some(s=>s.x===c.x&&s.z===c.z);
 }
 function placeApple(){
@@ -511,8 +538,9 @@ function die(msg){
     dir={x:1,z:0};nextDir={x:1,z:0};placeApple();hud();return}
   gameOver(msg)}
 function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '+snake.length;
-  $('modepill').textContent=MODES[mode];$('ai').style.display=mode==='ai'?'':'none';$('ai').textContent='🤖 🍎 '+aiScore;
-  $('extra').textContent=mode==='speedrun'?`⏱️ ${Math.ceil(timeLeft)}s · ${score}/10`
+  $('modepill').textContent=MODES[mode];$('ai').style.display=(mode==='ai'||mode==='versus')?'':'none';$('ai').textContent=(mode==='versus'?'🟣 P2 🍎 ':'🤖 🍎 ')+aiScore;
+  $('extra').textContent=mode==='versus'?`🟢 P1 WASD 🍎 ${score} · 🟣 P2 arrows 🍎 ${aiScore}`
+    :mode==='speedrun'?`⏱️ ${Math.ceil(timeLeft)}s · ${score}/10`
     :mode==='forest'?`🌲 poziom ${levelForScore(score)}`
     :mode==='shrinking'?`🌳 pierścień ${boardBounds(score,N).min}`
     :mode==='golden-bone'&&goldenCell?`🦴 ${goldenBone(score,tickCount,goldenSpawnTick).ticksLeft} ticków`
@@ -535,11 +563,16 @@ function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '
     :EXTRA[mode]?`${cfg().hud||''} ${cfg().timer?`⏱️ ${Math.ceil(timeLeft)}s`:''} ${cfg().target?`🎯 ${score}/${cfg().target}`:''} ${mode==='turf-war'?`🟩 terytorium ${turf.size}`:''} ${hazards.length?`⚠️ ${hazards.length}`:''}`:''}
 function reset(keepEvo){
   rng=daily?mulberry32(daily.seed):Math.random;runRecorded=false;goldenEaten=false;comboMax=1;
-  snake=[{x:5,z:10},{x:4,z:10},{x:3,z:10}];prevSnake=snake.map(c=>({...c}));
+  snake=[{x:5,z:HALF},{x:4,z:HALF},{x:3,z:HALF}];prevSnake=snake.map(c=>({...c}));recording=[];ghostIdx=0;
   dir={x:1,z:0};nextDir={x:1,z:0};score=0;aiScore=0;acc=0;
-  tickMs=cfg().tick||(mode==='speed'?115:mode==='autopilot'?105:mode==='evolve'?85:170);
-  aiSnake=(mode==='ai'||cfg().ai)?[{x:15,z:4},{x:16,z:4},{x:17,z:4}]:[];prevAi=aiSnake.map(c=>({...c}));aiDir={x:-1,z:0};
-  aiMesh.group.visible=mode==='ai'||!!cfg().ai;
+  tickMs=Math.round((cfg().tick||(mode==='speed'?115:mode==='autopilot'?105:mode==='evolve'?85:170))/SETTINGS.speed);
+  aiSnake=mode==='versus'?[{x:N-6,z:HALF},{x:N-5,z:HALF},{x:N-4,z:HALF}]
+    :(mode==='ai'||cfg().ai)?[{x:N-6,z:4},{x:N-5,z:4},{x:N-4,z:4}]:[];
+  prevAi=aiSnake.map(c=>({...c}));aiDir={x:-1,z:0};p2Dir={x:-1,z:0};p2NextDir={x:-1,z:0};
+  aiMesh.group.visible=mode==='ai'||mode==='versus'||!!cfg().ai;
+  ghostData=SETTINGS.ghost?loadJSON('snake3d-ghost-'+mode):null;
+  if(ghostData&&ghostData.arena!==N)ghostData=null;
+  ghostMesh.group.visible=false;
   tickCount=0;timeLeft=cfg().timer||60;hazards=[];turf=new Set();syncHazards();level=1;goldenCell=null;goldenMesh.visible=false;
   bossHp=3;shield=false;slowUntil=0;powerCell=null;powerType=null;powerMesh.visible=false;shieldRing.visible=false;
   scene.background.set(0x87ceeb);scene.fog.color.set(0x87ceeb);sun.intensity=1.6;hemi.intensity=.95;headLight.intensity=0;
@@ -566,10 +599,10 @@ function reset(keepEvo){
   else{scene.fog.near=45;scene.fog.far=90}
   ab.material.emissive=new THREE.Color((mode==='fog'||mode==='solar-eclipse')?0xff2244:0x000000);
   placeApple();if(mode==='bone-trail')initTrail();hud();updateBest();
-  playerMesh.sync(snake,1,prevSnake);if(mode==='ai'||cfg().ai)aiMesh.sync(aiSnake,1,prevAi);
+  playerMesh.sync(snake,1,prevSnake);if(mode==='ai'||mode==='versus'||cfg().ai)aiMesh.sync(aiSnake,1,prevAi);recordFrame();
 }
 function gameOver(msg){
-  state='over';
+  state='over';saveReplay();ghostMesh.group.visible=false;
   let rankLine='';
   if(!runRecorded){runRecorded=true;
     const entry={score,length:snake.length,date:new Date().toISOString()};
@@ -587,7 +620,7 @@ function gameOver(msg){
     rankLine=r.rank?`<br>🏆 Local leaderboard: <b>#${r.rank}</b>${r.isBest?' · ⭐ NEW PERSONAL BEST!':''}`:'<br>🏆 Off the local top 5 — run it back!';
     renderMeta('scores');
   }
-  $('result').innerHTML=msg+`<br>Score: <b>🍎 ${score}</b> · length <b>${snake.length}</b>`+(mode==='ai'?` · AI <b>🍎 ${aiScore}</b>`:'')+(mode==='ai-bullshit'?`<br>🧬 Generation <b>${gen}</b> · mutations <b>${mutCount}</b>`:'')+rankLine;
+  $('result').innerHTML=msg+`<br>Score: <b>🍎 ${score}</b> · length <b>${snake.length}</b>`+(mode==='ai'?` · AI <b>🍎 ${aiScore}</b>`:'')+(mode==='versus'?` · 🟣 P2 <b>🍎 ${aiScore}</b>`:'')+(mode==='ai-bullshit'?`<br>🧬 Generation <b>${gen}</b> · mutations <b>${mutCount}</b>`:'')+rankLine;
   $('start').textContent='↻ PLAY AGAIN';$('overlay').style.display='flex';updateBest();
 }
 function aiChoose(){
@@ -614,7 +647,33 @@ function aiChoose(){
   }
   if(best)aiDir=best;
 }
+function stepVersus(){
+  tickCount++;prevSnake=snake.map(c=>({...c}));prevAi=aiSnake.map(c=>({...c}));
+  dir=nextDir;p2Dir=p2NextDir;
+  const h1={x:snake[0].x+dir.x,z:snake[0].z+dir.z};
+  const h2={x:aiSnake[0].x+p2Dir.x,z:aiSnake[0].z+p2Dir.z};
+  const eats1=h1.x===appleCell.x&&h1.z===appleCell.z;
+  const eats2=h2.x===appleCell.x&&h2.z===appleCell.z;
+  const body1=eats1?snake:snake.slice(0,-1),body2=eats2?aiSnake:aiSnake.slice(0,-1);
+  const dead1=h1.x<0||h1.z<0||h1.x>=N||h1.z>=N||body1.some(s=>s.x===h1.x&&s.z===h1.z)||body2.some(s=>s.x===h1.x&&s.z===h1.z);
+  const dead2=h2.x<0||h2.z<0||h2.x>=N||h2.z>=N||body2.some(s=>s.x===h2.x&&s.z===h2.z)||body1.some(s=>s.x===h2.x&&s.z===h2.z);
+  const headOn=h1.x===h2.x&&h1.z===h2.z;
+  if(headOn||(dead1&&dead2)){
+    snake.unshift(h1);aiSnake.unshift(h2);recordFrame();hud();
+    if(snake.length===aiSnake.length)return gameOver('🤝 Head-on draw! Both snakes are legends.');
+    return gameOver(snake.length>aiSnake.length?'🟢 Player 1 wins the head-on clash (longer snake)!':'🟣 Player 2 wins the head-on clash (longer snake)!')}
+  if(dead1){snake.unshift(h1);recordFrame();hud();return gameOver('🟣 Player 2 wins! Player 1 crashed.')}
+  if(dead2){aiSnake.unshift(h2);recordFrame();hud();return gameOver('🟢 Player 1 wins! Player 2 crashed.')}
+  snake.unshift(h1);aiSnake.unshift(h2);
+  if(eats1){score++;burst(h1.x-HALF,.7,h1.z-HALF,0x22c55e,24,3);sfx('eat');toast('🟢 P1 🍎 '+score)}
+  else snake.pop();
+  if(eats2){aiScore++;burst(h2.x-HALF,.7,h2.z-HALF,0xa855f7,24,3);sfx('eat');toast('🟣 P2 🍎 '+aiScore)}
+  else aiSnake.pop();
+  if(eats1||eats2)placeApple();
+  ghostIdx++;recordFrame();hud();
+}
 function step(){
+  if(mode==='versus')return stepVersus();
   tickCount++;
   prevSnake=snake.map(c=>({...c}));prevAi=aiSnake.map(c=>({...c}));
   if(mode==='autopilot'||mode==='evolve'||autoToggle){
@@ -713,14 +772,22 @@ function step(){
     aiSnake.unshift(ah);
     if(aiEats){aiScore++;toast('🤖 AI zjadł jabłko!');placeApple()}else aiSnake.pop();
   }
+  ghostIdx++;recordFrame();
   spawnHazard();if(mode==='turf-war'){turf.add(snake[0].x+','+snake[0].z);const t=tiles.find(t=>t.userData.x===snake[0].x&&t.userData.z===snake[0].z);if(t)t.material=matB}
   hud();
 }
 function setDir(x,z){if(state!=='playing'||mode==='autopilot'||mode==='evolve')return;if(mode==='mirror'||bull.mirror||cfg().mirror){x=-x;z=-z}if(x===-dir.x&&z===-dir.z)return;nextDir={x,z}}
 const KEYMAP={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
+const P1KEYS={w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+const P2KEYS={arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0]};
+function setDir2(x,z){if(state!=='playing'||mode!=='versus')return;
+  if(x===-p2Dir.x&&z===-p2Dir.z)return;p2NextDir={x,z}}
 addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
-  if(KEYMAP[k]){setDir(...KEYMAP[k]);e.preventDefault()}
+  if(mode==='versus'&&state==='playing'&&(P1KEYS[k]||P2KEYS[k])){
+    if(P1KEYS[k])setDir(...P1KEYS[k]);else setDir2(...P2KEYS[k]);e.preventDefault()}
+  else if(k==='escape'&&state==='replay'){stopReplay()}
+  else if(KEYMAP[k]){setDir(...KEYMAP[k]);e.preventDefault()}
   else if(k==='t'&&state==='playing'&&mode!=='autopilot'&&mode!=='evolve'){
     autoToggle=!autoToggle;toast(autoToggle?'🛸 BFS Autopilot przejmuje ster (T = oddaj)':'🎮 You have the controls')}
   else if(k==='c')cycleCam()
@@ -772,6 +839,8 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
 $('modesearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
   document.querySelectorAll('[data-mode]').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none')});
 function startGame(){reset();state='playing';$('overlay').style.display='none';
+  ghostMesh.group.visible=!!(SETTINGS.ghost&&ghostData&&ghostData.frames&&ghostData.frames.length>2);
+  if(ghostMesh.group.visible)toast('👻 Ghost rival active: beat your best run (🍎 '+ghostData.score+')!');
   const played=markModePlayed(localStorage,mode);
   if(played>=5)tryUnlock('explorer-5');
   if(played>=25)tryUnlock('explorer-25');
@@ -782,6 +851,44 @@ $('dailybtn').addEventListener('click',()=>{selectDaily();toast('📅 Daily chal
 $('sharebtn').addEventListener('click',shareScore);
 $('achbtn').addEventListener('click',()=>renderMeta('ach'));
 
+// ===== Replay / ghost playback + settings =====
+function applyFrame(f){
+  snake=f.s.map(([x,z])=>({x,z}));aiSnake=(f.a||[]).map(([x,z])=>({x,z}));
+  prevSnake=snake.map(c=>({...c}));prevAi=aiSnake.map(c=>({...c}));
+  appleCell={x:f.ap[0],z:f.ap[1]};apple.position.set(appleCell.x-HALF,.46,appleCell.z-HALF);
+  score=f.sc||0;aiScore=f.asc||0;
+  playerMesh.sync(snake,1,prevSnake);
+  aiMesh.group.visible=aiSnake.length>0;if(aiSnake.length)aiMesh.sync(aiSnake,1,prevAi);
+  hud()}
+function startReplay(){
+  replayData=loadJSON('snake3d-replay');
+  if(!replayData||!replayData.frames||replayData.frames.length<2){
+    toast('👻 No replay yet — play a run first, it records automatically!');return}
+  if(replayData.arena!==N){toast(`👻 Replay was recorded on a ${replayData.arena}×${replayData.arena} arena — switch arena size in settings to watch it.`);return}
+  mode=replayData.mode in MODES?replayData.mode:'classic';
+  state='replay';replayIdx=0;acc=0;$('overlay').style.display='none';ghostMesh.group.visible=false;
+  applyFrame(replayData.frames[0]);
+  toast(`👻 Replay: ${MODES[mode]} · 🍎 ${replayData.score} · Esc to stop`)}
+function stopReplay(){state='menu';$('overlay').style.display='flex';reset();
+  $('result').innerHTML='👻 Replay finished. Your best run per mode also races you as a translucent ghost (toggle in settings).'}
+$('replaybtn').addEventListener('click',startReplay);
+function syncSettingsUI(){
+  $('setSpeed').value=String(SETTINGS.speed);$('setArena').value=String(SETTINGS.arena);
+  $('setQuality').value=SETTINGS.quality;
+  $('ghostbtn').textContent='👻 Ghost: '+(SETTINGS.ghost?'on':'off');
+  $('modesearch').placeholder=`🔎 Search modes… (${Object.keys(MODES).length} modes — we overtook ai-bullshit's 174!)`}
+$('setSpeed').addEventListener('change',e=>{SETTINGS.speed=+e.target.value;saveSettings();
+  toast('⚙️ Speed '+SETTINGS.speed+'× — applies from the next run');reset()});
+$('setArena').addEventListener('change',e=>{SETTINGS.arena=+e.target.value;saveSettings();
+  toast('⚙️ Arena '+SETTINGS.arena+'×'+SETTINGS.arena+' — reloading…');setTimeout(()=>location.reload(),350)});
+$('setQuality').addEventListener('change',e=>{SETTINGS.quality=e.target.value;saveSettings();
+  renderer.setPixelRatio(SETTINGS.quality==='low'?1:Math.min(devicePixelRatio,SETTINGS.quality==='medium'?1.5:2));
+  renderer.shadowMap.enabled=SETTINGS.quality!=='low';
+  scene.traverse(o=>{if(o.material)o.material.needsUpdate=true});
+  toast('⚙️ Quality: '+SETTINGS.quality)});
+$('ghostbtn').addEventListener('click',()=>{SETTINGS.ghost=!SETTINGS.ghost;saveSettings();syncSettingsUI();
+  toast(SETTINGS.ghost?'👻 Ghost rival on — your best run races you':'👻 Ghost rival off');reset()});
+syncSettingsUI();
 // ===== Cutting-edge FX: particles, screen shake, synth sound, cameras =====
 const PMAX=700,pGeo=new THREE.BufferGeometry();
 const pPos=new Float32Array(PMAX*3),pCol=new Float32Array(PMAX*3),pVel=new Float32Array(PMAX*3),pLife=new Float32Array(PMAX);
@@ -836,12 +943,12 @@ function cycleCam(){camIdx=(camIdx+1)%CAMS.length;localStorage.setItem('snake3d-
 const camTarget=new THREE.Vector3(0,27,24),camLook=new THREE.Vector3(0,0,1);
 function updateCamera(now,dt){const t=now/1000,h=playerMesh.meshes[0];
   const hx=h?h.position.x:0,hz=h?h.position.z:0;
-  if(camMode()==='top'){camTarget.set(hx*.25,40,hz*.25+.01);camLook.set(hx*.25,0,hz*.25)}
+  if(camMode()==='top'){camTarget.set(hx*.25,40*ASCALE,hz*.25+.01);camLook.set(hx*.25,0,hz*.25)}
   else if(camMode()==='follow'&&snake.length){
     camTarget.set(hx-dir.x*10.5,9.5,hz-dir.z*10.5);camLook.set(hx+dir.x*3.5,.4,hz+dir.z*3.5)}
   else if(camMode()==='cinematic'){const a=t*.16;
-    camTarget.set(Math.cos(a)*25,13+Math.sin(t*.23)*3.5,Math.sin(a)*25);camLook.set(hx*.55,0,hz*.55)}
-  else{camTarget.set(hx*.22,27,24);camLook.set(hx*.35,0,1+hz*.18)}
+    camTarget.set(Math.cos(a)*25*ASCALE,(13+Math.sin(t*.23)*3.5)*ASCALE,Math.sin(a)*25*ASCALE);camLook.set(hx*.55,0,hz*.55)}
+  else{camTarget.set(hx*.22,27*ASCALE,24*ASCALE);camLook.set(hx*.35,0,1+hz*.18)}
   const k=1-Math.pow(.0018,dt); // frame-rate independent smoothing
   camera.position.lerp(camTarget,Math.min(1,k*(camMode()==='follow'?.55:1)));
   if(shakeAmp>.002){camera.position.x+=(Math.random()-.5)*shakeAmp;
@@ -866,6 +973,12 @@ else selectMode(new URLSearchParams(location.search).get('mode')||'classic');
 function loop(now){
   requestAnimationFrame(loop);
   const dt=Math.min(100,now-last);last=now;
+  if(state==='replay'&&replayData){
+    acc+=dt;const rt=Math.max(40,(replayData.tickMs||170));
+    while(acc>=rt&&state==='replay'){acc-=rt;replayIdx++;
+      if(replayIdx>=replayData.frames.length){stopReplay();break}
+      applyFrame(replayData.frames[replayIdx])}
+  }
   if(state==='playing'){
     if(mode==='speedrun'||cfg().timer){timeLeft-=dt/1000;hud();
       if(timeLeft<=0){timeLeft=0;gameOver(mode==='turf-war'?`🏆 Turf War koniec! Terytorium: ${turf.size} kafelków`:'⏱️ Time is up!')}}
@@ -874,7 +987,11 @@ function loop(now){
     while(acc>=effTick&&state==='playing'){acc-=effTick;step()}
     const frac=Math.min(1,acc/effTick);
     playerMesh.sync(snake,frac,prevSnake);
-    if(mode==='ai')aiMesh.sync(aiSnake,frac,prevAi);
+    if(mode==='ai'||mode==='versus'||cfg().ai)aiMesh.sync(aiSnake,frac,prevAi);
+    if(ghostMesh.group.visible&&ghostData){
+      const gi=Math.min(ghostIdx,ghostData.frames.length-1);
+      const gf=ghostData.frames[gi],gp=ghostData.frames[Math.max(0,gi-1)];
+      ghostMesh.sync(gf.s.map(([x,z])=>({x,z})),frac,gp.s.map(([x,z])=>({x,z})))}
   }
   const t=now/1000;
   if(mode==='day-night'){
