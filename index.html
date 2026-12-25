@@ -153,6 +153,7 @@ import {BATCH_E_MODES} from './modes-batch-e.js';
 import {resolveMode} from './modes-aliases.js';
 import {INFINITE_COUNT,isInfiniteId,infiniteModeById,randomInfiniteId,searchInfinite} from './modes-infinite.js';
 import {HANDCRAFTED_MODES,HANDCRAFTED_TARGET} from './modes-handcrafted.js';
+import {buildSearchIndex,searchModes} from './snake-search.js';
 import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
 import {SKINS,THEMES,SAVE_KEY,PENDING_LOAD_KEY,validateSave} from './snake-save.js';
 import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
@@ -455,6 +456,7 @@ const LOCAL_DESC={classic:'Classic Snake 3D: eat apples, grow, avoid walls and y
  versus:'Local 2-player duel on one keyboard: Player 1 (green) uses WASD, Player 2 (purple) uses the arrow keys. Eat apples, grow, and make the other snake crash — walls, tails and head-on collisions all count.'};
 for(const[k,v]of Object.entries(EXTRA))LOCAL_DESC[k]=v.desc;
 for(const d of [...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM])if(!LOCAL_DESC[d.id])LOCAL_DESC[d.id]=d.desc;
+const SEARCH_INDEX=buildSearchIndex(MODES,LOCAL_DESC);
 const HAND_MODE_COUNT=Object.keys(MODES).length;
 const TOTAL_MODE_COUNT=HAND_MODE_COUNT; // legacy generated modes do NOT count toward the handcrafted target
 function registerMode(m){if(isInfiniteId(m)&&!MODES[m]){const c=infiniteModeById(m);MODES[m]=c.label;LOCAL_DESC[m]=c.desc}return m}
@@ -1041,9 +1043,9 @@ $('modesearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase(
   document.querySelectorAll('#modes [data-mode]').forEach(b=>b.style.display=!q||b.textContent.toLowerCase().includes(q)||b.dataset.mode.includes(q)?'':'none');
   clearTimeout(searchTimer);
   searchTimer=setTimeout(()=>{const box=$('infresults');box.innerHTML='';
-    const hits=q.length>=2?Object.entries(MODES).filter(([id,label])=>label.toLowerCase().includes(q)||id.includes(q)||(LOCAL_DESC[id]||'').toLowerCase().includes(q)).slice(0,96):[];
+    const hits=searchModes(SEARCH_INDEX,q);
     box.style.display=hits.length?'grid':'none';
-    for(const [id,label] of hits){const b=document.createElement('button');b.dataset.mode=id;
+    for(const {id,label} of hits){const b=document.createElement('button');b.dataset.mode=id;
       b.textContent=label;b.title=(LOCAL_DESC[id]||'')+' ('+id+')';
       if(id===mode)b.classList.add('sel');
       b.addEventListener('click',()=>selectMode(id));box.appendChild(b)}},160)});

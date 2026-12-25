@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {HANDCRAFTED_PACKS,HANDCRAFTED_MODES,HANDCRAFTED_PACK_COUNT,HANDCRAFTED_TARGET} from '../modes-handcrafted.js';
 test('handcrafted packs are explicit, unique and progress toward 100k',()=>{
   assert.equal(HANDCRAFTED_TARGET,100000);
-  assert.ok(HANDCRAFTED_PACK_COUNT>=5000);
+  assert.ok(HANDCRAFTED_PACK_COUNT>=5120);
   const rows=HANDCRAFTED_PACKS.flat();
   assert.equal(rows.length,HANDCRAFTED_PACK_COUNT);
   assert.equal(new Set(rows.map(r=>r[0])).size,rows.length,'unique ids');
