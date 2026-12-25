@@ -170,3 +170,20 @@ test('README catalog count is in sync and lists every mode exactly once', () => 
   for (const id of allIds)
     assert.ok(catalog.includes(`?mode=${id})`), `catalog missing play link for ${id}`);
 });
+
+test('README header, badge and package counts match the catalog total', () => {
+  const readme = read('README.md');
+  const total = allIds.length;
+  const formatted = total.toLocaleString('en-US');
+  const head = readme.slice(0, readme.indexOf('## News'));
+  assert.ok(head.includes(`${formatted} / 100,000 handcrafted modes`),
+    `README header must say ${formatted} / 100,000`);
+  assert.ok(head.includes(`handcrafted_modes-${formatted.replace(',', '%2C')}`),
+    'badge count must match catalog total');
+  assert.ok(head.includes(`#mode-catalog-${total}-handcrafted`) ||
+            head.includes(`#-mode-catalog-${total}-handcrafted`),
+    'catalog anchor must match catalog total');
+  const pkg = JSON.parse(read('package.json'));
+  assert.ok(pkg.description.includes(`${formatted} / 100,000 handcrafted modes`),
+    'package.json description count must match catalog total');
+});
