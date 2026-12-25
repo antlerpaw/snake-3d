@@ -1,3 +1,4 @@
+// Signed debil commit: autopilot evolution, recommitted to restore Verified status.
 // Snake 3D evolution (debil dept., Antler & Paw Labs)
 // Self-mutating autopilot: a genome of steering weights, mutated and
 // crossed over between generations, selected by fitness. Pure logic for

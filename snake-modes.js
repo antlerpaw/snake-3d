@@ -136,3 +136,27 @@ export function gravityBone(bone, tick, N = 16) {
   if (tick === 0 || tick % 4 !== 0) return bone;
   return [Math.min(N - 1, bone[0] + 1), bone[1]];
 }
+
+// --- Round four: cutting edge, per czlowiek. ---
+export const MODES_ROUND_FOUR = [
+  { id: "singularity", name: "Singularity", desc: "Controls rotate 90 degrees every 25 ticks. North is a rumor." },
+  { id: "swarm-bones", name: "Swarm bones", desc: "Five bones at once, each worth less the longer it sits." },
+  { id: "phase", name: "Phase shift", desc: "Every 20 ticks the snake phases: walls wrap, tail is harmless, for 5 ticks." },
+  { id: "echo", name: "Echo snake", desc: "Your ghost from 30 ticks ago is solid. Do not meet yourself." },
+];
+
+export function singularityDir(dir, tick) {
+  const turns = Math.floor(tick / 25) % 4;
+  let [r, c] = dir;
+  for (let i = 0; i < turns; i++) [r, c] = [c, -r];
+  return [r, c];
+}
+export function swarmBoneValue(ageTicks) {
+  return Math.max(1, 5 - Math.floor(ageTicks / 20));
+}
+export function phaseActive(tick) {
+  return tick % 20 >= 15;
+}
+export function echoCell(history, tick, delay = 30) {
+  return tick >= delay ? history[tick - delay] : null;
+}
