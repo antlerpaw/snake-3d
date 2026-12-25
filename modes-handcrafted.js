@@ -39,8 +39,9 @@ export function expandHandcrafted([id,label,desc,tick,obstacles,flags,appleValue
     wrap:!!(flags&1),fog:!!(flags&2),mirror:!!(flags&4),ghost:!!(flags&8),
     golden:!!(flags&16),shield:!!(flags&32),deer:!!(flags&64),
     intern:!!(flags&128),shrink:!!(flags&256)};
-  if(HAZARDS[hazard]){c.hazard=HAZARDS[hazard];c.spawnEvery=6;c.hazardLife=30;c.maxHazards=9}
-  if(timer){c.timer=timer;c.target=target}
+  if(HAZARDS[hazard])c.hazard=HAZARDS[hazard]; // cadence/life/cap come from mode-dna.js per hazard kind
+  if(timer)c.timer=timer;
+  if(target)c.target=target; // target counts even without a timer (372 modes were silently ignoring it)
   if(ai)c.ai=ai;
   return [id,c];
 }

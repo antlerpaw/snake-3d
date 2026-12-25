@@ -216,6 +216,7 @@ import {BATCH_E_MODES} from './modes-batch-e.js';
 import {resolveMode} from './modes-aliases.js';
 import {INFINITE_COUNT,isInfiniteId,infiniteModeById,randomInfiniteId,searchInfinite} from './modes-infinite.js';
 import {HANDCRAFTED_MODES,HANDCRAFTED_TARGET} from './modes-handcrafted.js';
+import {deriveDNA,rulesSummary,obstacleCells,mulberry} from './mode-dna.js';
 import {buildSearchIndex,searchModes} from './snake-search.js';
 import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
 import {SKINS,THEMES,SAVE_KEY,PENDING_LOAD_KEY,validateSave} from './snake-save.js';
@@ -223,6 +224,11 @@ import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,reco
 const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES,...BATCH_C_MODES,...BATCH_E_MODES,...BATCH_D_MODES,...HANDCRAFTED_MODES};
 let infCache={id:null,cfg:null};
 const cfg=()=>EXTRA[mode]||(isInfiniteId(mode)?(infCache.id===mode?infCache.cfg:(infCache={id:mode,cfg:infiniteModeById(mode)}).cfg):{});
+let dnaCache={id:null,dna:null};
+const dna=()=>{if(!EXTRA[mode])return null;if(dnaCache.id!==mode)dnaCache={id:mode,dna:deriveDNA(mode,EXTRA[mode])};return dnaCache.dna};
+const shrinkBounds=()=>{const d=dna();if(mode==='shrinking')return boardBounds(score,N);
+  if(cfg().shrink&&d&&d.shrinkEvery){const ring=Math.min(Math.floor(score/d.shrinkEvery),Math.floor((N-8)/2));return{min:ring,max:N-1-ring}}
+  return{min:0,max:N-1}};
 import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,MODES_ROUND_FOUR,MODES_ROUND_FIVE,MODES_SWARM,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
 const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO,...MODES_ROUND_THREE,...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM];
 const SETTINGS=(()=>{try{const s={speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest',...JSON.parse(localStorage.getItem('snake3d-settings')||'{}')};
@@ -373,7 +379,11 @@ function syncPortals(){portalGroup.clear();
     const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.09,10,24),
       new THREE.MeshStandardMaterial({color:PORTAL_COLORS[i%3],emissive:PORTAL_COLORS[i%3],emissiveIntensity:.9}));
     ring.position.set(c.x-HALF,.55,c.z-HALF);ring.castShadow=true;portalGroup.add(ring)}})}
-function lethalHazards(){const out=hazards.filter(h=>tickCount<h.until&&h.type!=='teleport');
+function hazardLethal(h){if(tickCount>=h.until||h.type==='teleport')return false;
+  if(h.warnUntil&&tickCount<h.warnUntil)return false; // meteor shadow warns first
+  if(h.type==='mine'&&Math.floor(tickCount/8)%2===1)return false; // mines blink safe
+  return true}
+function lethalHazards(){const out=hazards.filter(hazardLethal);
   for(const col of lightningCols)if(lightningPhase(col,tickCount)==='strike')out.push(...col.cells);
   return out}
 function syncHazards(){hazardGroup.clear();
@@ -384,7 +394,7 @@ function syncHazards(){hazardGroup.clear();
         new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x8899aa,transparent:true,opacity:.96}));
       m.scale.y=.55;m.position.set(h.x-HALF,.18,h.z-HALF);m.castShadow=true;hazardGroup.add(m);continue}
     const m=new THREE.Mesh(new THREE.BoxGeometry(.9,h.type==='laser'?1.6:.55,.9),
-    new THREE.MeshStandardMaterial({color:HAZARD_COLORS[h.type]||0xff5722,emissive:HAZARD_COLORS[h.type]||0x331100,transparent:true,opacity:.92}));
+    new THREE.MeshStandardMaterial({color:HAZARD_COLORS[h.type]||0xff5722,emissive:HAZARD_COLORS[h.type]||0x331100,transparent:true,opacity:hazardLethal(h)?.92:.35}));
     m.position.set(h.x-HALF,.35,h.z-HALF);m.castShadow=true;hazardGroup.add(m)}
   for(const col of lightningCols){const phase=lightningPhase(col,tickCount);
     if(phase==='done')continue;
@@ -393,34 +403,59 @@ function syncHazards(){hazardGroup.clear();
         new THREE.MeshStandardMaterial({color:0xffe600,emissive:0xffe600,
           emissiveIntensity:phase==='strike'?1.6:.35,transparent:true,opacity:phase==='strike'?.95:.4}));
       m.position.set(c.x-HALF,phase==='strike'?1.6:.08,c.z-HALF);hazardGroup.add(m)}}}
-function spawnHazard(){const c=cfg();
+function spawnHazard(){const c=cfg(),d=dna();
+  const hzType=d?d.hazard:c.hazard;
+  const spawnEvery=c.spawnEvery||(d?d.hazardSpawnEvery:6);
+  const hazardLife=c.hazardLife||(d?d.hazardLife:60);
+  const maxHazards=c.maxHazards||(d?d.hazardMax:12);
   // dynamic portal pairs relocate on a timer (portal mode + wrap modes)
   if(mode==='portal'||cfg().wrap){
     portalPairs=portalPairs.filter(pr=>tickCount<pr.untilTick);
-    if(tickCount%140===0&&portalPairs.length<2){
+    if(tickCount%((d&&d.portalEvery)||140)===0&&portalPairs.length<2){
       const pr=spawnPortalPair({rng,N,snake,apple:appleCell,obstacles,hazards:lethalHazards(),tick:tickCount});
       if(pr){portalPairs.push(pr);toast('🌀 A portal pair opened!')}}
     syncPortals()}
   lightningCols=lightningCols.filter(col=>lightningPhase(col,tickCount)!=='done');
-  if(!c.hazard){if(lightningCols.length)syncHazards();return}
-  hazards=hazards.filter(h=>tickCount<h.until);if(!c.spawnEvery){syncHazards();return}
-  if(c.hazard==='snow'){ // blizzard: clustered drifts, fair placement, they melt
-    if(tickCount%(c.spawnEvery||6)===0){
+  if(!hzType){if(lightningCols.length)syncHazards();return}
+  hazards=hazards.filter(h=>tickCount<h.until);if(!spawnEvery){syncHazards();return}
+  if(hzType==='snow'){ // blizzard: clustered drifts, fair placement, they melt
+    if(tickCount%spawnEvery===0){
       const d=planBlizzardDrift({rng,N,snake,apple:appleCell,obstacles,hazards,tick:tickCount,
-        life:c.hazardLife?c.hazardLife*2:90,maxDrifts:c.maxHazards||26});
+        life:hazardLife*2,maxDrifts:maxHazards});
       if(d)hazards.push(d)}
     syncHazards();return}
-  if(c.hazard==='lightning'){ // storm: telegraphed lightning columns with a gap
-    if(!lightningCols.length&&tickCount%28===0){
+  if(hzType==='lightning'){ // storm: telegraphed lightning columns with a gap
+    if(!lightningCols.length&&tickCount%spawnEvery===0){
       const col=planLightningColumn({rng,N,snake,apple:appleCell,tick:tickCount});
       if(col){lightningCols.push(col);toast('⛈️ Lightning column incoming — clear the yellow line!')}}
     syncHazards();return}
-  if(tickCount%(c.spawnEvery||6)!==0||hazards.length>=(c.maxHazards||12))return;
+  if(tickCount%spawnEvery!==0)return;
+  if(hzType==='laser'){ // sweeping row with one gap, short lived
+    const z=Math.floor(rng()*N),gap=Math.floor(rng()*N);
+    hazards=hazards.filter(h=>h.type!=='laser');
+    for(let x=0;x<N;x++)if(x!==gap)hazards.push({x,z,type:'laser',until:tickCount+hazardLife});
+    toast('🔴 Laser row — use the gap!');syncHazards();return}
+  if(hazards.length>=maxHazards)return;
+  if(hzType==='fire'){ // flames trail the tail
+    const tail=snake[snake.length-1];
+    if(tail&&!hazards.some(h=>h.x===tail.x&&h.z===tail.z))
+      hazards.push({x:tail.x,z:tail.z,type:'fire',until:tickCount+hazardLife});
+    syncHazards();return}
+  if(hzType==='lava'&&hazards.length){ // pools spread to a neighbour
+    const src=hazards[Math.floor(rng()*hazards.length)];
+    const cell={x:src.x+Math.floor(rng()*3)-1,z:src.z+Math.floor(rng()*3)-1};
+    if(cell.x>=0&&cell.z>=0&&cell.x<N&&cell.z<N&&!occupied(cell)
+      &&!(cell.x===appleCell.x&&cell.z===appleCell.z)
+      &&Math.abs(cell.x-snake[0].x)+Math.abs(cell.z-snake[0].z)>=3
+      &&!hazards.some(h=>h.x===cell.x&&h.z===cell.z)){
+      hazards.push({...cell,type:'lava',until:tickCount+hazardLife});syncHazards();return}}
   for(let i=0;i<200;i++){const cell={x:Math.floor(rng()*N),z:Math.floor(rng()*N)};
     if(Math.abs(cell.x-snake[0].x)+Math.abs(cell.z-snake[0].z)<3)continue;
     if(occupied(cell)||(cell.x===appleCell.x&&cell.z===appleCell.z))continue;
     if(hazards.some(h=>h.x===cell.x&&h.z===cell.z))continue;
-    hazards.push({...cell,type:c.hazard,until:tickCount+(c.hazardLife||60)});break}
+    const h={...cell,type:hzType,until:tickCount+hazardLife};
+    if(hzType==='meteor')h.warnUntil=tickCount+7; // shadow first, then it lands
+    hazards.push(h);break}
   syncHazards()}
 // obstacles (walls mode)
 const obstacleGroup=new THREE.Group();scene.add(obstacleGroup);
@@ -540,9 +575,12 @@ function occupied(c,ignoreAi){
   return obstacles.some(s=>s.x===c.x&&s.z===c.z);
 }
 function placeApple(){
-  const b=(mode==='shrinking'||cfg().shrink)?boardBounds(score,N):(bull&&bull.margin?{min:bull.margin,max:N-1-bull.margin}:{min:0,max:N-1});
-  for(let i=0;i<500;i++){const c={x:b.min+Math.floor(rng()*(b.max-b.min+1)),z:b.min+Math.floor(rng()*(b.max-b.min+1))};
-    if(!occupied(c)&&!(goldenCell&&c.x===goldenCell.x&&c.z===goldenCell.z)){appleCell=c;apple.position.set(c.x-HALF,.46,c.z-HALF);return}}
+  const b=(mode==='shrinking'||cfg().shrink)?shrinkBounds():(bull&&bull.margin?{min:bull.margin,max:N-1-bull.margin}:{min:0,max:N-1});
+  const d=dna(),minDist=d?d.appleMinDist:0;
+  for(let i=0;i<900;i++){const c={x:b.min+Math.floor(rng()*(b.max-b.min+1)),z:b.min+Math.floor(rng()*(b.max-b.min+1))};
+    if(occupied(c)||(goldenCell&&c.x===goldenCell.x&&c.z===goldenCell.z))continue;
+    if(snake.length&&i<700&&Math.abs(c.x-snake[0].x)+Math.abs(c.z-snake[0].z)<minDist)continue;
+    appleCell=c;apple.position.set(c.x-HALF,.46,c.z-HALF);return}
 }
 function placeGolden(){
   for(let i=0;i<500;i++){const lo=bull.margin,span=N-2*lo;const c={x:lo+Math.floor(Math.random()*span),z:lo+Math.floor(Math.random()*span)};
@@ -701,11 +739,11 @@ function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '
     :mode==='hunter'?'🏹 the hunter deer targets your head every tick!'
     :mode==='solar-eclipse'?(eclipseDark(tickCount)?'🌑 ECLIPSE — only head & apple visible':`☀️ jasno · zaćmienie za ${30-tickCount%40} ticków`)
     :mode==='falling-bone'?`🍎 jabłko spada co 4 ticki · rząd ${appleCell.z+1}/${N}`
-    :(EXTRA[mode]||isInfiniteId(mode))?`${cfg().hud||''} ${cfg().timer?`⏱️ ${Math.ceil(timeLeft)}s`:''} ${cfg().target?`🎯 ${score}/${cfg().target}`:''} ${mode==='turf-war'?`🟩 terytorium ${turf.size}`:''} ${hazards.length?`⚠️ ${hazards.length}`:''}`:''}
+    :(EXTRA[mode]||isInfiniteId(mode))?`${cfg().hud||''} ${cfg().timer?`⏱️ ${Math.ceil(timeLeft)}s`:''} ${cfg().target?`🎯 ${score}/${cfg().target}`:''} ${dna()&&comboCount>1?`🔥 combo x${Math.min(dna().comboCap,comboCount)}`:''} ${shield?'🛡️':''} ${mode==='turf-war'?`🟩 terytorium ${turf.size}`:''} ${hazards.length?`⚠️ ${hazards.length}`:''}`:''}
 function reset(keepEvo){
   rewindHistory=[];rewinding=false;
-  rng=daily?mulberry32(daily.seed):Math.random;runRecorded=false;goldenEaten=false;comboMax=1;
-  snake=[{x:5,z:HALF},{x:4,z:HALF},{x:3,z:HALF}];prevSnake=snake.map(c=>({...c}));recording=[];ghostIdx=0;
+  rng=daily?mulberry32(daily.seed):(dna()?mulberry(dna().seed):Math.random);runRecorded=false;goldenEaten=false;comboMax=1;
+  snake=Array.from({length:dna()?dna().startLength:3},(_,i)=>({x:5-i,z:HALF}));prevSnake=snake.map(c=>({...c}));recording=[];ghostIdx=0;
   dir={x:1,z:0};nextDir={x:1,z:0};dirQueue=[];score=0;aiScore=0;acc=0;
   tickMs=Math.round((cfg().tick||(mode==='speed'?115:mode==='autopilot'?105:mode==='evolve'?85:170))/SETTINGS.speed);
   aiSnake=mode==='versus'?[{x:N-6,z:HALF},{x:N-5,z:HALF},{x:N-4,z:HALF}]
@@ -722,10 +760,7 @@ function reset(keepEvo){
   deerMesh.scale.setScalar((mode==='boss'||cfg().boss)?2.15:1);
   deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
   buildObstacles(mode==='walls'||mode==='maze'||mode==='autopilot'||mode==='evolve');
-  if(cfg().obstacles){const cells=[];for(let i=0;i<900&&cells.length<cfg().obstacles;i++){
-    const c={x:Math.floor(rng()*N),z:Math.floor(rng()*N)};
-    if(snake.some(s=>Math.abs(s.x-c.x)+Math.abs(s.z-c.z)<4))continue;
-    if(cells.some(s=>s.x===c.x&&s.z===c.z))continue;cells.push(c)}buildObstacleCells(cells,Math.random()<.5)}
+  if(cfg().obstacles)buildObstacleCells(obstacleCells(mode,cfg(),N,snake),dna()&&dna().seed%2===0);
   if(cfg().shield)shield=true;
   if(mode==='forest')forestObstacles();
   gateGroup.visible=mode==='antler-gates';
@@ -816,7 +851,7 @@ function applyState(s){
   else{scene.fog.near=45;scene.fog.far=90;sun.intensity=1.6;hemi.intensity=.95;headLight.intensity=0}
   ab.material.emissive=new THREE.Color((mode==='fog'||mode==='solar-eclipse')?0xff2244:0x000000);
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===mode));
-  $('modedesc').textContent=LOCAL_DESC[mode]||'';
+  $('modedesc').textContent=(LOCAL_DESC[mode]||'')+(EXTRA[mode]?' '+rulesSummary(mode,EXTRA[mode]):'');
   acc=0;playerMesh.sync(snake,1,prevSnake);
   if(aiMesh.group.visible)aiMesh.sync(aiSnake,1,prevAi);
   hud();updateBest();
@@ -940,7 +975,15 @@ function step(){
   if(mode==='autopilot'||mode==='evolve'||autoToggle){
     const d=autopilotChoose(mode==='evolve'?evoW:{apple:3,space:.35,tail:.6});
     if(d){nextDir=d;dirQueue=[]}}
-  if(mode==='intern-snake'||bull.intern||cfg().intern){const f=internDirection(tickCount);
+  const d=dna();
+  if(d&&d.gustEvery&&tickCount%d.gustEvery===0){ // rain gust rotates steering
+    const base=dirQueue[dirQueue.length-1]||nextDir;
+    const turned=rng()<.5?{x:base.z,z:-base.x}:{x:-base.z,z:base.x};
+    if(!(turned.x===-dir.x&&turned.z===-dir.z)){nextDir=turned;dirQueue=[];toast('🌧️ Rain gust turns you!')}}
+  if(d&&d.vortexEvery&&tickCount%d.vortexEvery===0){ // apple spirals to centre
+    const nc={x:appleCell.x+Math.sign(HALF-appleCell.x),z:appleCell.z+Math.sign(HALF-appleCell.z)};
+    if(!occupied(nc)){appleCell=nc;apple.position.set(nc.x-HALF,.46,nc.z-HALF)}}
+  if(mode==='intern-snake'||bull.intern||cfg().intern){const f=(d&&d.internPeriod)?(tickCount%d.internPeriod===0?internDirection(9,rng):null):internDirection(tickCount);
     if(f){let fd={x:f[1],z:f[0]};
       if(fd.x===-dir.x&&fd.z===-dir.z)fd={x:dir.z,z:-dir.x}; // stażysta nie zabija zawrotką
       nextDir=fd;dirQueue=[];toast('🧑‍🎓 The intern turns!')}}
@@ -954,14 +997,14 @@ function step(){
   else if(head.x<0||head.z<0||head.x>=N||head.z>=N)return die('💥 Arena wall!');
   if(bull.margin&&(head.x<bull.margin||head.x>N-1-bull.margin||head.z<bull.margin||head.z>N-1-bull.margin))
     return die('🧬 The mutated arena crushed you!');
-  if(mode==='shrinking'||cfg().shrink){const b=boardBounds(score,N);
+  if(mode==='shrinking'||cfg().shrink){const b=shrinkBounds();
     if(head.x<b.min||head.x>b.max||head.z<b.min||head.z>b.max)return die('🌳 The forest shrank!')}
   if(obstacles.some(s=>s.x===head.x&&s.z===head.z))return die('🧱 You hit an obstacle!');
   const pExit=portalMap(portalPairs).get(head.x+','+head.z);
   if(pExit){head={...pExit};prevSnake[0]={...head};burst(head.x-HALF,.8,head.z-HALF,0x22d3ee,36,3.5);sfx('golden');toast('🌀 Portal!')}
   if(lightningCols.some(col=>lightningPhase(col,tickCount)==='strike'
     &&col.cells.some(s=>s.x===head.x&&s.z===head.z)))return die('⛈️ Struck by lightning in '+MODES[mode]+'!');
-  const hz=hazards.find(s=>s.x===head.x&&s.z===head.z);
+  const hz=hazards.find(s=>s.x===head.x&&s.z===head.z&&(s.type==='teleport'||hazardLethal(s)));
   if(hz&&hz.type==='teleport'){head=randomFreeCell();prevSnake[0]={...head};toast('🌀 Teleport!')}
   else if(hz)return die('⚠️ A hazard got you in '+MODES[mode]+'!');
   if(mode==='antler-gates'&&!antlerGateOpen(tickCount)
@@ -981,31 +1024,47 @@ function step(){
       lastEatTick=tickCount;gain=boneTrailBonus(trailStreak)}
     if(mode==='combo'){gain=comboMultiplier(tickCount-lastEatTick);
       comboCount=gain>1?comboCount+1:1;comboMax=Math.max(comboMax,gain);lastEatTick=tickCount}
+    if(d){ // Mode DNA: combo, speed ramp, clock bonus, shield recharge
+      comboCount=(tickCount-lastEatTick<=d.comboWindow)?comboCount+1:1;
+      lastEatTick=tickCount;
+      const mult=Math.min(d.comboCap,comboCount);
+      if(mult>1){gain*=mult;comboMax=Math.max(comboMax,mult)}
+      tickMs=Math.max(d.minTick/SETTINGS.speed,tickMs-d.speedRamp/SETTINGS.speed);
+      if(cfg().timer)timeLeft+=d.timerBonus;
+      applesEaten++;
+      if(cfg().shield&&!shield&&d.shieldRecharge&&applesEaten%d.shieldRecharge===0){shield=true;toast('🛡️ Shield recharged!')}
+      if(d.obstacleShiftEvery&&applesEaten%d.obstacleShiftEvery===0&&obstacles.length){
+        const moved=obstacles.map(o=>({x:(o.x+1)%N,z:o.z}))
+          .filter(o=>!snake.some(s=>Math.abs(s.x-o.x)+Math.abs(s.z-o.z)<3)
+            &&!(o.x===appleCell.x&&o.z===appleCell.z));
+        if(moved.length===obstacles.length){buildObstacleCells(moved,false);toast('🧱 Obstacles shift!')}}
+    }
     score+=gain;burst(head.x-HALF,.7,head.z-HALF,0xffd23f,24,3);shake(.12);sfx('eat');toast('🍎 +'+gain+(mode==='bone-trail'&&gain>1?` (seria ${trailStreak}!)`:'')+(mode==='combo'&&gain>1?` 🔥 COMBO x${gain} (seria ${comboCount})`:''));
     if(mode==='boss'&&score%5===0){bossHp--;toast(bossHp>0?`👑 Antlers crack! Boss HP ${bossHp}`:'👑 Boss defeated!');
       if(bossHp<=0){hud();return gameOver('🏆 Boss deer defeated! You are a legend of the forest.')}}if(mode==='speed')tickMs=Math.max(62,tickMs-4);
     if(mode==='forest'&&levelForScore(score)!==level){level=levelForScore(score);forestObstacles();toast('🌲 Level '+level+' — more trees!')}
-    if((mode==='golden-bone'||cfg().golden)&&score%7===0&&!goldenCell)placeGolden();
+    if((mode==='golden-bone'||cfg().golden)&&score%(d&&d.goldenEvery?d.goldenEvery:7)===0&&!goldenCell)placeGolden();
     if(mode==='speedrun'&&score>=10){hud();return gameOver('🏆 Speedrun complete!')}
     if(cfg().target&&score>=cfg().target){hud();return gameOver('🏆 Target reached: '+MODES[mode]+'!')}
     if(mode==='bone-trail')advanceTrail();else placeApple();
     if(mode==='mutation-engine'&&applesEaten%4===0)mutate()}
-  else if(eatsGolden){goldenEaten=true;score+=5;for(let i=0;i<4;i++)snake.push({...snake[snake.length-1]});
-    goldenCell=null;goldenMesh.visible=false;burst(head.x-HALF,.8,head.z-HALF,0xffd23f,60,4.5);shake(.25);sfx('golden');toast('🦴 +5!')}
+  else if(eatsGolden){goldenEaten=true;score+=(d?d.goldenValue:5);for(let i=0;i<4;i++)snake.push({...snake[snake.length-1]});
+    goldenCell=null;goldenMesh.visible=false;burst(head.x-HALF,.8,head.z-HALF,0xffd23f,60,4.5);shake(.25);sfx('golden');toast('🦴 +'+(d?d.goldenValue:5)+'!')}
   else snake.pop();
-  if((mode==='golden-bone'||mode==='mutation-engine')&&goldenCell&&!goldenBone(score,tickCount,goldenSpawnTick).active){
+  if(goldenCell&&(mode==='golden-bone'||mode==='mutation-engine'||cfg().golden)
+    &&tickCount-goldenSpawnTick>(d?d.goldenLife:40)){
     goldenCell=null;goldenMesh.visible=false;toast('🦴 Golden Bone zniknęła')}
-  if((mode==='deer-chase'||cfg().deer)&&tickCount%2===0){
+  if((mode==='deer-chase'||cfg().deer)&&tickCount%(d&&d.deerPeriod?d.deerPeriod:2)===0){
     const nxt=deerStep([deer.z,deer.x],[appleCell.z,appleCell.x],
       snake.map(c=>[c.z,c.x]),obstacles.map(c=>[c.z,c.x]),N);
     deer={x:nxt[1],z:nxt[0]};deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
     if(deerStealsBone([deer.z,deer.x],[appleCell.z,appleCell.x])){toast('🦌 The deer stole the bone!');placeApple()}
   }
 
-  if(mode==='powerups'||bull.powerups){
+  if(mode==='powerups'||bull.powerups||d){
     if(powerCell&&head.x===powerCell.x&&head.z===powerCell.z)applyPower();
     else if(powerCell&&tickCount-powerSpawnTick>80){powerCell=null;powerMesh.visible=false}
-    else if(!powerCell&&tickCount>15&&tickCount%40===0)placePower();
+    else if(!powerCell&&tickCount>15&&tickCount%(d?d.powerEvery:40)===0)placePower();
   }
   if((mode==='boss'||cfg().boss)&&tickCount%(bossHp===1?1:2)===0){
     const nxt=deerStep([deer.z,deer.x],[snake[0].z,snake[0].x],
@@ -1026,7 +1085,7 @@ function step(){
     else if(occupied(nc)){toast('🍎 The apple smashed on an obstacle!');placeApple()}
     else{appleCell=nc;apple.position.set(nc.x-HALF,.46,nc.z-HALF)}
   }
-  if((mode==='ai'||cfg().ai)&&aiSnake.length){
+  if((mode==='ai'||cfg().ai)&&aiSnake.length&&tickCount%(d&&d.aiPeriod?d.aiPeriod:1)===0){
     aiChoose();
     const ah={x:aiSnake[0].x+aiDir.x,z:aiSnake[0].z+aiDir.z};
     const aiEats=ah.x===appleCell.x&&ah.z===appleCell.z;
@@ -1090,7 +1149,7 @@ addEventListener('touchend',e=>{
 function selectMode(m){m=resolveMode(m); // old Polish ?mode= IDs keep working
   if(!MODES[m]&&!isInfiniteId(m))m='classic';mode=registerMode(m);daily=null;$('dailyinfo').textContent='';
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===m));
-  const d=ALL_DEBIL_MODES.find(x=>x.id===m);$('modedesc').textContent=d?d.desc:(LOCAL_DESC[m]||'');
+  const d=ALL_DEBIL_MODES.find(x=>x.id===m);$('modedesc').textContent=(d?d.desc:(LOCAL_DESC[m]||''))+(EXTRA[m]?' '+rulesSummary(m,EXTRA[m]):'');
   const u=new URL(location.href);u.searchParams.set('mode',m);u.searchParams.delete('daily');window.history.replaceState(null,'',u);
   reset();renderMeta('scores');
 }
@@ -1100,7 +1159,7 @@ function selectDaily(){
   mode=daily.modeId;
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===mode));
   $('dailyinfo').textContent=`📅 Daily challenge ${date}: ${MODES[mode]} — same seeded arena & apples for everyone today!`;
-  $('modedesc').textContent=LOCAL_DESC[mode]||'';
+  $('modedesc').textContent=(LOCAL_DESC[mode]||'')+(EXTRA[mode]?' '+rulesSummary(mode,EXTRA[mode]):'');
   const u=new URL(location.href);u.searchParams.set('daily','1');u.searchParams.delete('mode');window.history.replaceState(null,'',u);
   reset();renderMeta('scores');
 }
@@ -1379,8 +1438,8 @@ function loop(now){
     gateGroup.scale.y=open?.55:1.15;
     if(state==='playing')hud()}
   if(snake.length){
-    const foggy=mode==='fog'||bull.fog||(mode==='solar-eclipse'&&eclipseDark(tickCount));
-    const fogR=mode==='solar-eclipse'?2:4;
+    const foggy=mode==='fog'||bull.fog||cfg().fog||(mode==='solar-eclipse'&&eclipseDark(tickCount));
+    const fogR=mode==='solar-eclipse'?2:(dna()&&dna().fogRadius?dna().fogRadius:4);
     for(const tl of tiles){
       const inside=!bull.margin||(tl.userData.x>=bull.margin&&tl.userData.x<=N-1-bull.margin
         &&tl.userData.z>=bull.margin&&tl.userData.z<=N-1-bull.margin);
