@@ -62,7 +62,7 @@ Jak w ai-bullshit: każdy tryb ma nazwę, opis na czym polega i parametry. Klikn
 | # | Tryb | ID | Na czym polega |
 |---|---|---|---|
 | 1 | [🌿 Klasyczny](https://antlerpaw.github.io/snake-3d/?mode=classic) | `classic` | Klasyczny Snake 3D: jedz jabłka, rośnij, nie uderz w ścianę ani własny ogon. |
-| 2 | [⚡ Speed](https://antlerpaw.github.io/snake-3d/?mode=speed) | `speed` | Szybszy tick, refleks решает. |
+| 2 | [⚡ Speed](https://antlerpaw.github.io/snake-3d/?mode=speed) | `speed` | Szybszy tick, refleks decyduje. |
 | 3 | [🧱 Ściany](https://antlerpaw.github.io/snake-3d/?mode=walls) | `walls` | Arena z przeszkodami-ścianami. |
 | 4 | [🤖 vs AI wąż](https://antlerpaw.github.io/snake-3d/?mode=ai) | `ai` | Drugi wąż AI (flood-fill) rywalizuje o jabłka. |
 | 5 | [🌲 Las jeleni](https://antlerpaw.github.io/snake-3d/?mode=forest) | `forest` | Jelenie w lesie, przeszkody i kości. |
