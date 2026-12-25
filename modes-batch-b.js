@@ -1,8 +1,8 @@
 // Snake 3D SWARM batch B: 30 parameterized modes, Antler & Paw Labs
 export const BATCH_B_MODES={
  "bb-neon": {
-  "label": "🌆 Neonowa noc",
-  "desc": "Miasto świeci, wąż przyspiesza między neonami.",
+  "label": "🌆 Neon night",
+  "desc": "The city glows, the snake speeds up among the neon lights.",
   "tick": 110,
   "obstacles": 6,
   "wrap": false,
@@ -16,11 +16,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Miasto świeci, wąż przyspiesza między neonami."
+  "hud": "The city glows, the snake speeds up among the neon lights."
  },
  "bb-pustynia": {
-  "label": "🏜️ Pustynny żar",
-  "desc": "Gorąco, mało przeszkód, złote jabłka.",
+  "label": "🏜️ Desert heat",
+  "desc": "Hot, few obstacles, golden apples.",
   "tick": 150,
   "obstacles": 4,
   "wrap": false,
@@ -34,11 +34,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Gorąco, mało przeszkód, złote jabłka."
+  "hud": "Hot, few obstacles, golden apples."
  },
  "bb-dzungla": {
-  "label": "🌴 Dżungla",
-  "desc": "Gęste drzewa i jeleń w krzakach.",
+  "label": "🌴 Jungle",
+  "desc": "Dense trees and a deer in the bushes.",
   "tick": 140,
   "obstacles": 14,
   "wrap": false,
@@ -52,11 +52,11 @@ export const BATCH_B_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Gęste drzewa i jeleń w krzakach."
+  "hud": "Dense trees and a deer in the bushes."
  },
  "bb-arktyka": {
-  "label": "🧊 Arktyka",
-  "desc": "Ślisko, portale na lodzie, mgła.",
+  "label": "🧊 Arctic",
+  "desc": "Slippery, portals on the ice, fog.",
   "tick": 170,
   "obstacles": 8,
   "wrap": true,
@@ -70,11 +70,11 @@ export const BATCH_B_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Ślisko, portale na lodzie, mgła."
+  "hud": "Slippery, portals on the ice, fog."
  },
  "bb-wulkan2": {
-  "label": "🌋 Zbocze wulkanu",
-  "desc": "Szybko, ciasno, tarcza na start.",
+  "label": "🌋 Volcano slope",
+  "desc": "Fast, tight, a shield to start.",
   "tick": 105,
   "obstacles": 12,
   "wrap": false,
@@ -88,11 +88,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Szybko, ciasno, tarcza na start."
+  "hud": "Fast, tight, a shield to start."
  },
  "bb-ocean": {
-  "label": "🌊 Głębia oceanu",
-  "desc": "Duch węża pływa przez ogon.",
+  "label": "🌊 Ocean depths",
+  "desc": "The ghost snake swims through its tail.",
   "tick": 160,
   "obstacles": 6,
   "wrap": true,
@@ -106,11 +106,11 @@ export const BATCH_B_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Duch węża pływa przez ogon."
+  "hud": "The ghost snake swims through its tail."
  },
  "bb-kosmos": {
-  "label": "🚀 Kosmos",
-  "desc": "Brak ścian, złote kości w próżni.",
+  "label": "🚀 Space",
+  "desc": "No walls, golden bones in the void.",
   "tick": 130,
   "obstacles": 0,
   "wrap": true,
@@ -124,11 +124,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Brak ścian, złote kości w próżni."
+  "hud": "No walls, golden bones in the void."
  },
  "bb-zamek": {
-  "label": "🏰 Zamek",
-  "desc": "Kamienne przeszkody i stażysta.",
+  "label": "🏰 Castle",
+  "desc": "Stone obstacles and the intern.",
   "tick": 145,
   "obstacles": 16,
   "wrap": false,
@@ -142,11 +142,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Kamienne przeszkody i stażysta."
+  "hud": "Stone obstacles and the intern."
  },
  "bb-cyrk": {
-  "label": "🎪 Cyrk",
-  "desc": "Odwrócone sterowanie na arenie cyrkowej.",
+  "label": "🎪 Circus",
+  "desc": "Reversed controls in the circus arena.",
   "tick": 125,
   "obstacles": 8,
   "wrap": false,
@@ -160,11 +160,11 @@ export const BATCH_B_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Odwrócone sterowanie na arenie cyrkowej."
+  "hud": "Reversed controls in the circus arena."
  },
  "bb-farma": {
-  "label": "🚜 Farma",
-  "desc": "Spokojna farma, podwójne jabłka.",
+  "label": "🚜 Farm",
+  "desc": "A calm farm, double apples.",
   "tick": 165,
   "obstacles": 5,
   "wrap": false,
@@ -178,11 +178,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Spokojna farma, podwójne jabłka."
+  "hud": "A calm farm, double apples."
  },
  "bb-szkola": {
-  "label": "🏫 Szkoła",
-  "desc": "Stażysta zmienia kierunek na lekcji.",
+  "label": "🏫 School",
+  "desc": "The intern changes your direction in class.",
   "tick": 150,
   "obstacles": 9,
   "wrap": false,
@@ -196,11 +196,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Stażysta zmienia kierunek na lekcji."
+  "hud": "The intern changes your direction in class."
  },
  "bb-laboratorium": {
-  "label": "🧪 Laboratorium",
-  "desc": "Mutacje: wzrost +2, tarcza.",
+  "label": "🧪 Laboratory",
+  "desc": "Mutations: growth +2, a shield.",
   "tick": 135,
   "obstacles": 7,
   "wrap": false,
@@ -214,11 +214,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Mutacje: wzrost +2, tarcza."
+  "hud": "Mutations: growth +2, a shield."
  },
  "bb-pociag": {
-  "label": "🚂 Pociąg",
-  "desc": "Szybki pociąg, portale między wagonami.",
+  "label": "🚂 Train",
+  "desc": "A fast train, portals between the carriages.",
   "tick": 95,
   "obstacles": 10,
   "wrap": true,
@@ -232,11 +232,11 @@ export const BATCH_B_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Szybki pociąg, portale między wagonami."
+  "hud": "A fast train, portals between the carriages."
  },
  "bb-samolot": {
-  "label": "✈️ Samolot",
-  "desc": "Wysoko, szybko, bez przeszkód.",
+  "label": "✈️ Airplane",
+  "desc": "High up, fast, no obstacles.",
   "tick": 100,
   "obstacles": 0,
   "wrap": true,
@@ -250,11 +250,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Wysoko, szybko, bez przeszkód."
+  "hud": "High up, fast, no obstacles."
  },
  "bb-podziemia": {
-  "label": "🕳️ Podziemia",
-  "desc": "Ciemno, mgła, złote jabłka.",
+  "label": "🕳️ Underground",
+  "desc": "Dark, fog, golden apples.",
   "tick": 175,
   "obstacles": 11,
   "wrap": false,
@@ -268,11 +268,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Ciemno, mgła, złote jabłka."
+  "hud": "Dark, fog, golden apples."
  },
  "bb-ogrod": {
-  "label": "🌸 Ogród kwiatów",
-  "desc": "Kwiaty, jeleń i spokojne tempo.",
+  "label": "🌸 Flower garden",
+  "desc": "Flowers, a deer and a calm pace.",
   "tick": 170,
   "obstacles": 6,
   "wrap": false,
@@ -286,11 +286,11 @@ export const BATCH_B_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Kwiaty, jeleń i spokojne tempo."
+  "hud": "Flowers, a deer and a calm pace."
  },
  "bb-jesien": {
-  "label": "🍂 Jesienny las",
-  "desc": "Liście, mgła i podwójne punkty.",
+  "label": "🍂 Autumn forest",
+  "desc": "Leaves, fog and double points.",
   "tick": 155,
   "obstacles": 9,
   "wrap": false,
@@ -304,11 +304,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Liście, mgła i podwójne punkty."
+  "hud": "Leaves, fog and double points."
  },
  "bb-zima": {
-  "label": "⛄ Zimowa łąka",
-  "desc": "Śnieg, tarcza i złote kości.",
+  "label": "⛄ Winter meadow",
+  "desc": "Snow, a shield and golden bones.",
   "tick": 160,
   "obstacles": 8,
   "wrap": true,
@@ -322,11 +322,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Śnieg, tarcza i złote kości."
+  "hud": "Snow, a shield and golden bones."
  },
  "bb-lato": {
-  "label": "🏖️ Plaża",
-  "desc": "Plaża, portale i szybkie jabłka.",
+  "label": "🏖️ Beach",
+  "desc": "Beach, portals and fast apples.",
   "tick": 120,
   "obstacles": 3,
   "wrap": true,
@@ -340,11 +340,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Plaża, portale i szybkie jabłka."
+  "hud": "Beach, portals and fast apples."
  },
  "bb-ksiezyc": {
-  "label": "🌙 Księżyc",
-  "desc": "Niska grawitacja, duch i mgła.",
+  "label": "🌙 Moon",
+  "desc": "Low gravity, ghost and fog.",
   "tick": 180,
   "obstacles": 5,
   "wrap": true,
@@ -358,11 +358,11 @@ export const BATCH_B_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Niska grawitacja, duch i mgła."
+  "hud": "Low gravity, ghost and fog."
  },
  "bb-mars": {
   "label": "🔴 Mars",
-  "desc": "Czerwona planeta, przeszkody i jeleń.",
+  "desc": "The red planet, obstacles and a deer.",
   "tick": 140,
   "obstacles": 13,
   "wrap": false,
@@ -376,11 +376,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Czerwona planeta, przeszkody i jeleń."
+  "hud": "The red planet, obstacles and a deer."
  },
  "bb-pieklo": {
-  "label": "🔥 Piekło hardcore",
-  "desc": "Najszybciej, najciaśniej, bez tarczy.",
+  "label": "🔥 Hardcore hell",
+  "desc": "Fastest, tightest, no shield.",
   "tick": 80,
   "obstacles": 18,
   "wrap": false,
@@ -394,11 +394,11 @@ export const BATCH_B_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Najszybciej, najciaśniej, bez tarczy."
+  "hud": "Fastest, tightest, no shield."
  },
  "bb-niebo": {
-  "label": "☁️ Niebo zen",
-  "desc": "Wolno, bez przeszkód, czysty zen.",
+  "label": "☁️ Zen sky",
+  "desc": "Slow, no obstacles, pure zen.",
   "tick": 220,
   "obstacles": 0,
   "wrap": true,
@@ -412,11 +412,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Wolno, bez przeszkód, czysty zen."
+  "hud": "Slow, no obstacles, pure zen."
  },
  "bb-impreza": {
-  "label": "🎉 Impreza",
-  "desc": "Imprezowy chaos stażysty.",
+  "label": "🎉 Party",
+  "desc": "The intern's party chaos.",
   "tick": 115,
   "obstacles": 7,
   "wrap": true,
@@ -430,11 +430,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Imprezowy chaos stażysty."
+  "hud": "The intern's party chaos."
  },
  "bb-wyscig2": {
   "label": "🏎️ Grand Prix",
-  "desc": "Wyścig z czasem i przeszkodami.",
+  "desc": "A race against time and obstacles.",
   "tick": 90,
   "obstacles": 9,
   "wrap": false,
@@ -448,11 +448,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Wyścig z czasem i przeszkodami."
+  "hud": "A race against time and obstacles."
  },
  "bb-rycerz": {
-  "label": "⚔️ Rycerz",
-  "desc": "Tarcza, jeleń i zamkowe mury.",
+  "label": "⚔️ Knight",
+  "desc": "A shield, a deer and castle walls.",
   "tick": 130,
   "obstacles": 15,
   "wrap": false,
@@ -466,11 +466,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Tarcza, jeleń i zamkowe mury."
+  "hud": "A shield, a deer and castle walls."
  },
  "bb-pirat": {
-  "label": "🏴‍☠️ Piraci",
-  "desc": "Portale, złoto i mgła morska.",
+  "label": "🏴‍☠️ Pirates",
+  "desc": "Portals, gold and sea fog.",
   "tick": 135,
   "obstacles": 8,
   "wrap": true,
@@ -484,11 +484,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Portale, złoto i mgła morska."
+  "hud": "Portals, gold and sea fog."
  },
  "bb-robot": {
-  "label": "🤖 Roboty",
-  "desc": "Precyzyjne przeszkody, szybki tick.",
+  "label": "🤖 Robots",
+  "desc": "Precise obstacles, fast tick.",
   "tick": 110,
   "obstacles": 12,
   "wrap": false,
@@ -502,11 +502,11 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Precyzyjne przeszkody, szybki tick."
+  "hud": "Precise obstacles, fast tick."
  },
  "bb-dinozaur": {
-  "label": "🦕 Dinozaury",
-  "desc": "Gigantyczne przeszkody, jeleń dinozaur.",
+  "label": "🦕 Dinosaurs",
+  "desc": "Giant obstacles, a dinosaur deer.",
   "tick": 150,
   "obstacles": 14,
   "wrap": false,
@@ -520,11 +520,11 @@ export const BATCH_B_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Gigantyczne przeszkody, jeleń dinozaur."
+  "hud": "Giant obstacles, a dinosaur deer."
  },
  "bb-jednorozec": {
-  "label": "🦄 Jednorożec",
-  "desc": "Tęcza, złote jabłka i tarcza.",
+  "label": "🦄 Unicorn",
+  "desc": "A rainbow, golden apples and a shield.",
   "tick": 145,
   "obstacles": 4,
   "wrap": true,
@@ -538,6 +538,6 @@ export const BATCH_B_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Tęcza, złote jabłka i tarcza."
+  "hud": "A rainbow, golden apples and a shield."
  }
 };

@@ -1,8 +1,8 @@
 // Snake 3D SWARM catalog: 200 parameterized modes (10 workers x 20), Antler & Paw Labs
 export const SWARM_MODES={
  "wx-slonce": {
-  "label": "☀️ Słoneczna łąka",
-  "desc": "Idealna pogoda na polowanie, bez przeszkód i mgły.",
+  "label": "☀️ Sunny Meadow",
+  "desc": "Perfect hunting weather, with no obstacles and no fog.",
   "tick": 160,
   "obstacles": 0,
   "wrap": false,
@@ -16,11 +16,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Idealna pogoda na polowanie, bez przeszkód i mgły."
+  "hud": "Perfect hunting weather, with no obstacles and no fog."
  },
  "wx-deszcz": {
-  "label": "🌧️ Ulewny deszcz",
-  "desc": "Ślisko i mokro, wąż przyspiesza między kałużami.",
+  "label": "🌧️ Torrential Rain",
+  "desc": "Slippery and wet, the snake speeds up between puddles.",
   "tick": 120,
   "obstacles": 8,
   "wrap": false,
@@ -34,11 +34,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Ślisko i mokro, wąż przyspiesza między kałużami."
+  "hud": "Slippery and wet, the snake speeds up between puddles."
  },
  "wx-burza": {
-  "label": "⛈️ Burza z piorunami",
-  "desc": "Pioruny odwracają sterowanie i straszą jelenie.",
+  "label": "⛈️ Thunderstorm",
+  "desc": "Lightning reverses your controls and scares the deer.",
   "tick": 100,
   "obstacles": 12,
   "wrap": false,
@@ -52,11 +52,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Pioruny odwracają sterowanie i straszą jelenie."
+  "hud": "Lightning reverses your controls and scares the deer."
  },
  "wx-snieg": {
-  "label": "🌨️ Śnieżyca",
-  "desc": "Gęsty śnieg zasłania planszę, ale złote jabłka błyszczą.",
+  "label": "🌨️ Blizzard",
+  "desc": "Thick snow covers the board, but golden apples still shine.",
   "tick": 180,
   "obstacles": 10,
   "wrap": true,
@@ -70,11 +70,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Gęsty śnieg zasłania planszę, ale złote jabłka błyszczą."
+  "hud": "Thick snow covers the board, but golden apples still shine."
  },
  "wx-mgla": {
-  "label": "🌫️ Gęsta mgła",
-  "desc": "Widzisz tylko czubek nosa, duchy prowadzą przez mgłę.",
+  "label": "🌫️ Thick Fog",
+  "desc": "You can only see the tip of your nose; ghosts guide you through the fog.",
   "tick": 200,
   "obstacles": 6,
   "wrap": false,
@@ -88,11 +88,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Widzisz tylko czubek nosa, duchy prowadzą przez mgłę."
+  "hud": "You can only see the tip of your nose; ghosts guide you thro"
  },
  "wx-grad": {
-  "label": "🧊 Gradobicie",
-  "desc": "Lodowe kule spadają wszędzie, tarcza jest niezbędna.",
+  "label": "🧊 Hailstorm",
+  "desc": "Ice balls fall everywhere, so a shield is essential.",
   "tick": 110,
   "obstacles": 20,
   "wrap": false,
@@ -106,11 +106,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Lodowe kule spadają wszędzie, tarcza jest niezbędna."
+  "hud": "Ice balls fall everywhere, so a shield is essential."
  },
  "wx-tecza": {
-  "label": "🌈 Tęcza po deszczu",
-  "desc": "Magiczna tęcza otwiera portale i mnoży punkty.",
+  "label": "🌈 Rainbow After the Rain",
+  "desc": "A magic rainbow opens portals and multiplies your points.",
   "tick": 150,
   "obstacles": 4,
   "wrap": true,
@@ -124,11 +124,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Magiczna tęcza otwiera portale i mnoży punkty."
+  "hud": "A magic rainbow opens portals and multiplies your points."
  },
  "wx-wiatr": {
-  "label": "🌪️ Huragan",
-  "desc": "Wiatr porywa węża przez ściany w zawrotnym tempie.",
+  "label": "🌪️ Hurricane",
+  "desc": "The wind whips the snake through walls at a dizzying pace.",
   "tick": 90,
   "obstacles": 5,
   "wrap": true,
@@ -142,11 +142,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Wiatr porywa węża przez ściany w zawrotnym tempie."
+  "hud": "The wind whips the snake through walls at a dizzying pace."
  },
  "wx-upal": {
-  "label": "🥵 Fala upałów",
-  "desc": "Gorąco topi węża, kurczy się przy każdym kęsie.",
+  "label": "🥵 Heat Wave",
+  "desc": "The heat melts the snake, shrinking it with every bite.",
   "tick": 130,
   "obstacles": 3,
   "wrap": false,
@@ -160,11 +160,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Gorąco topi węża, kurczy się przy każdym kęsie."
+  "hud": "The heat melts the snake, shrinking it with every bite."
  },
  "wx-mroz": {
-  "label": "🥶 Trzaskający mróz",
-  "desc": "Wszystko zamarza, ruch jest powolny i przewidywalny.",
+  "label": "🥶 Bitter Frost",
+  "desc": "Everything freezes; movement is slow and predictable.",
   "tick": 240,
   "obstacles": 15,
   "wrap": false,
@@ -178,11 +178,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Wszystko zamarza, ruch jest powolny i przewidywalny."
+  "hud": "Everything freezes; movement is slow and predictable."
  },
  "wx-zorza": {
-  "label": "🌌 Zorza polarna",
-  "desc": "Kolorowe światła otwierają portale między wymiarami.",
+  "label": "🌌 Northern Lights",
+  "desc": "Colorful lights open portals between dimensions.",
   "tick": 170,
   "obstacles": 7,
   "wrap": true,
@@ -196,11 +196,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Kolorowe światła otwierają portale między wymiarami."
+  "hud": "Colorful lights open portals between dimensions."
  },
  "wx-pyl": {
-  "label": "🏜️ Burza piaskowa",
-  "desc": "Piasek w oczach, jelenie uciekają przez wydmy.",
+  "label": "🏜️ Sandstorm",
+  "desc": "Sand in your eyes, deer fleeing across the dunes.",
   "tick": 140,
   "obstacles": 18,
   "wrap": true,
@@ -214,11 +214,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Piasek w oczach, jelenie uciekają przez wydmy."
+  "hud": "Sand in your eyes, deer fleeing across the dunes."
  },
  "wx-rosa": {
-  "label": "💧 Poranna rosa",
-  "desc": "Spokojny poranek, stażysta pomaga zbierać rosę.",
+  "label": "💧 Morning Dew",
+  "desc": "A calm morning; the intern helps collect the dew.",
   "tick": 190,
   "obstacles": 2,
   "wrap": false,
@@ -232,11 +232,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Spokojny poranek, stażysta pomaga zbierać rosę."
+  "hud": "A calm morning; the intern helps collect the dew."
  },
  "wx-zmierzch": {
-  "label": "🌆 Zmierzch",
-  "desc": "Zapada zmrok, duchy wychodzą na spacer.",
+  "label": "🌆 Dusk",
+  "desc": "Night is falling and the ghosts are out for a walk.",
   "tick": 165,
   "obstacles": 9,
   "wrap": false,
@@ -250,11 +250,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Zapada zmrok, duchy wychodzą na spacer."
+  "hud": "Night is falling and the ghosts are out for a walk."
  },
  "wx-piorun-kulisty": {
-  "label": "⚡ Piorun kulisty",
-  "desc": "Kula energii goni węża i odwraca kierunki.",
+  "label": "⚡ Ball Lightning",
+  "desc": "A ball of energy chases the snake and flips your directions.",
   "tick": 95,
   "obstacles": 14,
   "wrap": true,
@@ -268,11 +268,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Kula energii goni węża i odwraca kierunki."
+  "hud": "A ball of energy chases the snake and flips your directions."
  },
  "wx-oblok": {
-  "label": "☁️ Morze chmur",
-  "desc": "Płyniesz nad chmurami, ściany nie istnieją.",
+  "label": "☁️ Sea of Clouds",
+  "desc": "You glide above the clouds; walls do not exist.",
   "tick": 175,
   "obstacles": 0,
   "wrap": true,
@@ -286,11 +286,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Płyniesz nad chmurami, ściany nie istnieją."
+  "hud": "You glide above the clouds; walls do not exist."
  },
  "wx-suszi": {
-  "label": "🌵 Susza",
-  "desc": "Brak wody, złote jabłka to jedyny ratunek.",
+  "label": "🌵 Drought",
+  "desc": "No water anywhere; golden apples are your only salvation.",
   "tick": 155,
   "obstacles": 25,
   "wrap": false,
@@ -304,11 +304,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Brak wody, złote jabłka to jedyny ratunek."
+  "hud": "No water anywhere; golden apples are your only salvation."
  },
  "wx-powod": {
-  "label": "🌊 Powódź",
-  "desc": "Woda zalewa planszę, portale to wiry wodne.",
+  "label": "🌊 Flood",
+  "desc": "Water floods the board and the portals are whirlpools.",
   "tick": 125,
   "obstacles": 16,
   "wrap": true,
@@ -322,11 +322,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Woda zalewa planszę, portale to wiry wodne."
+  "hud": "Water floods the board and the portals are whirlpools."
  },
  "wx-zacmienie": {
-  "label": "🌑 Zaćmienie słońca",
-  "desc": "Całkowita ciemność, tylko stażysta zna drogę.",
+  "label": "🌑 Solar Eclipse",
+  "desc": "Total darkness; only the intern knows the way.",
   "tick": 210,
   "obstacles": 11,
   "wrap": false,
@@ -340,11 +340,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Całkowita ciemność, tylko stażysta zna drogę."
+  "hud": "Total darkness; only the intern knows the way."
  },
  "wx-wiosna": {
-  "label": "🌦️ Wiosenny deszczyk",
-  "desc": "Lekki deszcz i słońce, jelenie skaczą po łące.",
+  "label": "🌦️ Spring Shower",
+  "desc": "Light rain and sunshine, deer bouncing across the meadow.",
   "tick": 145,
   "obstacles": 6,
   "wrap": true,
@@ -358,11 +358,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Lekki deszcz i słońce, jelenie skaczą po łące."
+  "hud": "Light rain and sunshine, deer bouncing across the meadow."
  },
  "pro-ranked-hell": {
-  "label": "🏆 Rankedowe Piekło",
-  "desc": "Czysty esport: szybki tick, gęste przeszkody, zero litości i mnożnik x3 za każdą kość.",
+  "label": "🏆 Ranked Hell",
+  "desc": "Pure esports: fast tick, dense obstacles, zero mercy and a x3 multiplier for every bone.",
   "tick": 70,
   "obstacles": 24,
   "wrap": false,
@@ -376,11 +376,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Czysty esport: szybki tick, gęste przeszkody, zero litości i"
+  "hud": "Pure esports: fast tick, dense obstacles, zero mercy and a x"
  },
  "pro-grand-final": {
-  "label": "🥇 Wielki Finał",
-  "desc": "Arena finałowa: jeleń kradnie kości, złote kości decydują o podium, a ściany zabijają.",
+  "label": "🥇 Grand Final",
+  "desc": "Final arena: the deer steals bones, golden bones decide the podium, and walls kill.",
   "tick": 65,
   "obstacles": 18,
   "wrap": false,
@@ -394,11 +394,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Arena finałowa: jeleń kradnie kości, złote kości decydują o "
+  "hud": "Final arena: the deer steals bones, golden bones decide the "
  },
  "pro-aim-trainer": {
   "label": "🎯 Aim Trainer 240Hz",
-  "desc": "Tick 45 ms i mgła — liczy się refleks, przewidywanie i czysta linia ruchu.",
+  "desc": "45 ms tick and fog — reflexes, prediction and a clean line of movement are everything.",
   "tick": 45,
   "obstacles": 10,
   "wrap": false,
@@ -412,11 +412,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Tick 45 ms i mgła — liczy się refleks, przewidywanie i czyst"
+  "hud": "45 ms tick and fog — reflexes, prediction and a clean line o"
  },
  "pro-clutch-or-kick": {
-  "label": "💀 Clutch albo Kick",
-  "desc": "Odwrócone sterowanie, kurcząca się plansza i mnożnik x6. Jeden błąd i wylatujesz z drużyny.",
+  "label": "💀 Clutch or Kick",
+  "desc": "Reversed controls, a shrinking board and a x6 multiplier. One mistake and you are off the team.",
   "tick": 75,
   "obstacles": 16,
   "wrap": false,
@@ -430,11 +430,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Odwrócone sterowanie, kurcząca się plansza i mnożnik x6. Jed"
+  "hud": "Reversed controls, a shrinking board and a x6 multiplier. On"
  },
  "pro-lan-party": {
-  "label": "🖥️ LAN Party o 3:00",
-  "desc": "Portale, duch i stażysta na planszy. Chaos LAN-a, ale punktacja jak w lidze pro.",
+  "label": "🖥️ LAN Party at 3 AM",
+  "desc": "Portals, a ghost and the intern on the board. LAN chaos, but pro-league scoring.",
   "tick": 60,
   "obstacles": 20,
   "wrap": true,
@@ -448,11 +448,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Portale, duch i stażysta na planszy. Chaos LAN-a, ale punkta"
+  "hud": "Portals, a ghost and the intern on the board. LAN chaos, but"
  },
  "pro-speedrun-wr": {
   "label": "⏱️ World Record Speedrun",
-  "desc": "Najszybszy tick w zestawie, wzrost x1 i złote kości. Bij rekord albo giń próbując.",
+  "desc": "The fastest tick in the set, x1 growth and golden bones. Break the record or die trying.",
   "tick": 40,
   "obstacles": 8,
   "wrap": true,
@@ -466,11 +466,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Najszybszy tick w zestawie, wzrost x1 i złote kości. Bij rek"
+  "hud": "The fastest tick in the set, x1 growth and golden bones. Bre"
  },
  "pro-no-scope": {
   "label": "🔫 No Scope",
-  "desc": "Mgła, odwrócone klawisze i 30 przeszkód. Strzelasz ruchem w ciemno, mnożnik x7.",
+  "desc": "Fog, reversed keys and 30 obstacles. You shoot your movement blind, x7 multiplier.",
   "tick": 80,
   "obstacles": 30,
   "wrap": false,
@@ -484,11 +484,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Mgła, odwrócone klawisze i 30 przeszkód. Strzelasz ruchem w "
+  "hud": "Fog, reversed keys and 30 obstacles. You shoot your movement"
  },
  "pro-anti-cheat": {
-  "label": "🛡️ Anti-Cheat Wykryty",
-  "desc": "Tarcza ratuje raz, potem system cię banuje: szybki tick, jeleń i gęsty las przeszkód.",
+  "label": "🛡️ Anti-Cheat Detected",
+  "desc": "The shield saves you once, then the system bans you: fast tick, a deer and a dense forest of obstacles.",
   "tick": 68,
   "obstacles": 26,
   "wrap": false,
@@ -502,11 +502,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Tarcza ratuje raz, potem system cię banuje: szybki tick, czlowiek"
+  "hud": "The shield saves you once, then the system bans you: fast ti"
  },
  "pro-overtime": {
-  "label": "🔥 Dogrywka BO5",
-  "desc": "Kurczenie planszy, portale i wzrost x4. Dogrywka, w której każdy tick to match point.",
+  "label": "🔥 Overtime BO5",
+  "desc": "Shrinking board, portals and x4 growth. Overtime where every tick is match point.",
   "tick": 72,
   "obstacles": 14,
   "wrap": true,
@@ -520,11 +520,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Kurczenie planszy, portale i wzrost x4. Dogrywka, w której k"
+  "hud": "Shrinking board, portals and x4 growth. Overtime where every"
  },
  "pro-scouting-report": {
-  "label": "📋 Raport Skauta",
-  "desc": "Jeleń zna twoje trasy, mgła ukrywa resztę. Stażysta tylko przeszkadza, mnożnik x5.",
+  "label": "📋 Scouting Report",
+  "desc": "The deer knows your routes, fog hides the rest. The intern only gets in the way, x5 multiplier.",
   "tick": 78,
   "obstacles": 22,
   "wrap": false,
@@ -538,11 +538,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Jeleń zna twoje trasy, mgła ukrywa resztę. Stażysta tylko pr"
+  "hud": "The deer knows your routes, fog hides the rest. The intern o"
  },
  "pro-frame-perfect": {
   "label": "🖼️ Frame Perfect",
-  "desc": "Tick 50 ms, duch przez przeszkody i odwrócenie co chwilę w głowie. Tylko perfekcyjne klatki.",
+  "desc": "50 ms tick, ghosting through obstacles and constant reversals in your head. Perfect frames only.",
   "tick": 50,
   "obstacles": 28,
   "wrap": false,
@@ -556,11 +556,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Tick 50 ms, duch przez przeszkody i odwrócenie co chwilę w g"
+  "hud": "50 ms tick, ghosting through obstacles and constant reversal"
  },
  "pro-bootcamp": {
-  "label": "🇰🇷 Bootcamp w Korei",
-  "desc": "Trening pro: 35 przeszkód, wzrost x3, zero wrapa. Dyscyplina albo powrót do domu.",
+  "label": "🇰🇷 Bootcamp in Korea",
+  "desc": "Pro training: 35 obstacles, x3 growth, zero wrap. Discipline or go home.",
   "tick": 85,
   "obstacles": 35,
   "wrap": false,
@@ -574,11 +574,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Trening pro: 35 przeszkód, wzrost x3, zero wrapa. Dyscyplina"
+  "hud": "Pro training: 35 obstacles, x3 growth, zero wrap. Discipline"
  },
  "pro-smurf-queue": {
   "label": "😈 Smurf Queue",
-  "desc": "Udajesz początkującego, gra nie: szybki tick, portale i złote kości warte fortunę.",
+  "desc": "You pretend to be a beginner, the game does not: fast tick, portals and golden bones worth a fortune.",
   "tick": 55,
   "obstacles": 18,
   "wrap": true,
@@ -592,11 +592,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Udajesz początkującego, gra nie: szybki tick, portale i złot"
+  "hud": "You pretend to be a beginner, the game does not: fast tick, "
  },
  "pro-ping-999": {
   "label": "📶 Ping 999",
-  "desc": "Odwrócone sterowanie i mgła symulują lag życia. Mnożnik x8 za przetrwanie tego koszmaru.",
+  "desc": "Reversed controls and fog simulate the lag of your life. x8 multiplier for surviving this nightmare.",
   "tick": 90,
   "obstacles": 20,
   "wrap": false,
@@ -610,11 +610,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Odwrócone sterowanie i mgła symulują lag życia. Mnożnik x8 z"
+  "hud": "Reversed controls and fog simulate the lag of your life. x8 "
  },
  "pro-major-mvp": {
-  "label": "⭐ MVP Majora",
-  "desc": "Wszystko naraz: jeleń, portale, złoto i kurczenie. MVP bierze mnożnik x10 albo nic.",
+  "label": "⭐ Major MVP",
+  "desc": "Everything at once: deer, portals, gold and shrinking. The MVP takes the x10 multiplier or nothing.",
   "tick": 62,
   "obstacles": 24,
   "wrap": true,
@@ -628,11 +628,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Wszystko naraz: jeleń, portale, złoto i kurczenie. MVP bierz"
+  "hud": "Everything at once: deer, portals, gold and shrinking. The M"
  },
  "pro-iron-to-challenger": {
-  "label": "📈 Z Żelaza do Challengera",
-  "desc": "Długa wspinaczka: wzrost x5, tarcza na start i przeszkody jak w finale kwalifikacji.",
+  "label": "📈 Iron to Challenger",
+  "desc": "A long climb: x5 growth, a starting shield and obstacles like a qualifier final.",
   "tick": 80,
   "obstacles": 32,
   "wrap": false,
@@ -646,11 +646,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Długa wspinaczka: wzrost x5, tarcza na start i przeszkody ja"
+  "hud": "A long climb: x5 growth, a starting shield and obstacles lik"
  },
  "pro-draft-phase": {
-  "label": "♟️ Faza Draftu",
-  "desc": "Portale i duch zmieniają mapę jak draft. Stażysta to twój nieudany pick, mnożnik x4.",
+  "label": "♟️ Draft Phase",
+  "desc": "Portals and ghosting reshape the map like a draft. The intern is your failed pick, x4 multiplier.",
   "tick": 74,
   "obstacles": 21,
   "wrap": true,
@@ -664,11 +664,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Portale i duch zmieniają mapę jak draft. Stażysta to twój ni"
+  "hud": "Portals and ghosting reshape the map like a draft. The inter"
  },
  "pro-tilt-proof": {
-  "label": "🧊 Odporny na Tilt",
-  "desc": "Zimna krew: odwrócenie, jeleń i kurczenie jednocześnie. Tiltujesz się — przegrywasz x9.",
+  "label": "🧊 Tilt-Proof",
+  "desc": "Ice in your veins: reversal, deer and shrinking all at once. Tilt and you lose at x9.",
   "tick": 76,
   "obstacles": 19,
   "wrap": false,
@@ -682,11 +682,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Zimna krew: odwrócenie, jeleń i kurczenie jednocześnie. Tilt"
+  "hud": "Ice in your veins: reversal, deer and shrinking all at once."
  },
  "pro-sponsor-deal": {
-  "label": "💰 Kontrakt Sponsorski",
-  "desc": "Złote kości, tarcza i szybkie tempo pod kamery. Ryzykujesz reputację dla mnożnika x7.",
+  "label": "💰 Sponsor Deal",
+  "desc": "Golden bones, a shield and a fast pace for the cameras. You risk your reputation for a x7 multiplier.",
   "tick": 58,
   "obstacles": 15,
   "wrap": true,
@@ -700,11 +700,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Złote kości, tarcza i szybkie tempo pod kamery. Ryzykujesz r"
+  "hud": "Golden bones, a shield and a fast pace for the cameras. You "
  },
  "pro-last-stand": {
-  "label": "⚔️ Ostatni Bastion Pro",
-  "desc": "Finałowy hardcore: 40 przeszkód, mgła, odwrócenie i wzrost x4. Legenda albo zapomnienie.",
+  "label": "⚔️ Last Pro Bastion",
+  "desc": "Final hardcore: 40 obstacles, fog, reversal and x4 growth. Legend or oblivion.",
   "tick": 66,
   "obstacles": 40,
   "wrap": false,
@@ -718,11 +718,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Finałowy hardcore: 40 przeszkód, mgła, odwrócenie i wzrost x"
+  "hud": "Final hardcore: 40 obstacles, fog, reversal and x4 growth. L"
  },
  "obs-kamienny-ogrod": {
-  "label": "🪨 Kamienny ogród",
-  "desc": "Rozsypane głazy na całej planszy. Spokojne tempo, czyste omijanie, zero sztuczek.",
+  "label": "🪨 Stone Garden",
+  "desc": "Boulders scattered across the whole board. Calm pace, clean dodging, no tricks.",
   "tick": 170,
   "obstacles": 18,
   "wrap": false,
@@ -736,11 +736,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Rozsypane głazy na całej planszy. Spokojne tempo, czyste omi"
+  "hud": "Boulders scattered across the whole board. Calm pace, clean "
  },
  "obs-labirynt-poroza": {
-  "label": "🧩 Labirynt poroża II",
-  "desc": "Gęsty labirynt z poroża z wąskimi przejściami. Kość zawsze czai się za ścianą.",
+  "label": "🧩 Antler Labyrinth II",
+  "desc": "A dense antler maze with narrow passages. The bone always lurks behind a wall.",
   "tick": 185,
   "obstacles": 42,
   "wrap": false,
@@ -754,11 +754,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Gęsty labirynt z poroża z wąskimi przejściami. Kość zawsze c"
+  "hud": "A dense antler maze with narrow passages. The bone always lu"
  },
  "obs-mur-lesny": {
-  "label": "🧱 Mur leśny",
-  "desc": "Długi mur przecina planszę na pół, zostawiając jedną ciasną bramę.",
+  "label": "🧱 Forest Wall",
+  "desc": "A long wall cuts the board in half, leaving one tight gate.",
   "tick": 175,
   "obstacles": 30,
   "wrap": false,
@@ -772,11 +772,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Długi mur przecina planszę na pół, zostawiając jedną ciasną "
+  "hud": "A long wall cuts the board in half, leaving one tight gate."
  },
  "obs-kolce-i-mgla": {
-  "label": "🌫️ Kolce we mgle",
-  "desc": "Mgła ukrywa kolce do ostatniej chwili. Idź powoli albo giń szybko.",
+  "label": "🌫️ Spikes in the Fog",
+  "desc": "Fog hides the spikes until the last moment. Go slow or die fast.",
   "tick": 200,
   "obstacles": 26,
   "wrap": false,
@@ -790,11 +790,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Mgła ukrywa kolce do ostatniej chwili. Idź powoli albo giń s"
+  "hud": "Fog hides the spikes until the last moment. Go slow or die f"
  },
  "obs-tunel-portalowy": {
-  "label": "🌀 Tunele portalowe",
-  "desc": "Ściany labiryntu wszędzie, ale portale przerzucają cię na drugą stronę.",
+  "label": "🌀 Portal Tunnels",
+  "desc": "Maze walls everywhere, but portals fling you to the other side.",
   "tick": 160,
   "obstacles": 36,
   "wrap": false,
@@ -808,11 +808,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Ściany labiryntu wszędzie, ale portale przerzucają cię na dr"
+  "hud": "Maze walls everywhere, but portals fling you to the other si"
  },
  "obs-zywoplot": {
-  "label": "🌿 Żywopłot zagłady",
-  "desc": "Kręty żywopłot tworzy ślepe zaułki. Zawracanie w ciasnym korytarzu to wyrok.",
+  "label": "🌿 Hedge of Doom",
+  "desc": "A winding hedge creates dead ends. Turning back in a tight corridor is a death sentence.",
   "tick": 180,
   "obstacles": 38,
   "wrap": false,
@@ -826,11 +826,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Kręty żywopłot tworzy ślepe zaułki. Zawracanie w ciasnym kor"
+  "hud": "A winding hedge creates dead ends. Turning back in a tight c"
  },
  "obs-wraki": {
-  "label": "🚗 Złomowisko",
-  "desc": "Wraki i beczki blokują trasy. Jedna tarcza ratuje przed pierwszym błędem.",
+  "label": "🚗 Scrapyard",
+  "desc": "Wrecks and barrels block the routes. One shield saves you from your first mistake.",
   "tick": 165,
   "obstacles": 28,
   "wrap": false,
@@ -844,11 +844,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Wraki i beczki blokują trasy. Jedna tarcza ratuje przed pier"
+  "hud": "Wrecks and barrels block the routes. One shield saves you fr"
  },
  "obs-duch-przez-sciany": {
-  "label": "👻 Duch przez ściany",
-  "desc": "Labirynt jest gęsty, ale jako duch przenikasz przeszkody. Własny ogon nadal zabija.",
+  "label": "👻 Ghost Through Walls",
+  "desc": "The maze is dense, but as a ghost you pass through obstacles. Your own tail still kills.",
   "tick": 150,
   "obstacles": 48,
   "wrap": false,
@@ -862,11 +862,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Labirynt jest gęsty, ale jako duch przenikasz przeszkody. Wł"
+  "hud": "The maze is dense, but as a ghost you pass through obstacles"
  },
  "obs-kurczacy-labirynt": {
-  "label": "🗜️ Kurczący się labirynt",
-  "desc": "Plansza kurczy się, a przeszkody zostają. Coraz mniej miejsca, coraz więcej punktów.",
+  "label": "🗜️ Shrinking Labyrinth",
+  "desc": "The board shrinks and the obstacles stay. Less and less room, more and more points.",
   "tick": 175,
   "obstacles": 24,
   "wrap": false,
@@ -880,11 +880,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Plansza kurczy się, a przeszkody zostają. Coraz mniej miejsc"
+  "hud": "The board shrinks and the obstacles stay. Less and less room"
  },
  "obs-jelen-w-labiryncie": {
-  "label": "🦌 Jeleń w labiryncie",
-  "desc": "Jeleń goni kość przez ten sam labirynt co ty. Kto pierwszy, ten lepszy.",
+  "label": "🦌 Deer in the Labyrinth",
+  "desc": "The deer chases the bone through the same maze as you. First come, first served.",
   "tick": 160,
   "obstacles": 32,
   "wrap": false,
@@ -898,11 +898,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Jeleń goni kość przez ten sam labirynt co ty. Kto pierwszy, "
+  "hud": "The deer chases the bone through the same maze as you. First"
  },
  "obs-zlota-za-murem": {
-  "label": "✨ Złota kość za murem",
-  "desc": "Złote kości pojawiają się w najgorszych zakamarkach labiryntu. Ryzyko się opłaca.",
+  "label": "✨ Golden Bone Behind the Wall",
+  "desc": "Golden bones appear in the worst corners of the maze. The risk pays off.",
   "tick": 170,
   "obstacles": 34,
   "wrap": false,
@@ -916,11 +916,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Złote kości pojawiają się w najgorszych zakamarkach labirynt"
+  "hud": "Golden bones appear in the worst corners of the maze. The ri"
  },
  "obs-odwrocony-labirynt": {
-  "label": "🔀 Odwrócony labirynt",
-  "desc": "Sterowanie odwrócone, korytarze wąskie. Mózg płonie, wąż rośnie podwójnie.",
+  "label": "🔀 Reversed Labyrinth",
+  "desc": "Reversed controls, narrow corridors. Your brain burns, the snake grows double.",
   "tick": 190,
   "obstacles": 30,
   "wrap": false,
@@ -934,11 +934,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Sterowanie odwrócone, korytarze wąskie. Mózg płonie, wąż roś"
+  "hud": "Reversed controls, narrow corridors. Your brain burns, the s"
  },
  "obs-stazysta-architekt": {
-  "label": "🧑‍🎓 Stażysta architekt",
-  "desc": "frankenstein-jr co jakiś czas skręca za ciebie. Labirynt zaprojektował też on.",
+  "label": "🧑‍🎓 Intern Architect",
+  "desc": "frankenstein-jr turns for you every so often. He designed the maze too.",
   "tick": 185,
   "obstacles": 28,
   "wrap": false,
@@ -952,11 +952,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "frankenstein-jr co jakiś czas skręca za ciebie. Labirynt zap"
+  "hud": "frankenstein-jr turns for you every so often. He designed th"
  },
  "obs-waz-na-krawedzi": {
-  "label": "🧗 Wąż na krawędzi",
-  "desc": "Ściany zewnętrzne przepuszczają, ale wnętrze to pole minowe z głazów.",
+  "label": "🧗 Snake on the Edge",
+  "desc": "The outer walls let you through, but the inside is a minefield of boulders.",
   "tick": 155,
   "obstacles": 40,
   "wrap": true,
@@ -970,11 +970,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Ściany zewnętrzne przepuszczają, ale wnętrze to pole minowe "
+  "hud": "The outer walls let you through, but the inside is a minefie"
  },
  "obs-twierdza": {
-  "label": "🏰 Twierdza jelenia",
-  "desc": "Forteca z jedną bramą i skarbem w środku. Tarcza i portale pomagają wejść i wyjść.",
+  "label": "🏰 Deer Fortress",
+  "desc": "A fortress with one gate and treasure inside. A shield and portals help you get in and out.",
   "tick": 175,
   "obstacles": 52,
   "wrap": false,
@@ -988,11 +988,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Forteca z jedną bramą i skarbem w środku. Tarcza i portale p"
+  "hud": "A fortress with one gate and treasure inside. A shield and p"
  },
  "obs-pole-minowe": {
-  "label": "💣 Pole minowe",
-  "desc": "Szybkie tempo i gęste miny. Punkty x5, życie jedno, refleks albo zgon.",
+  "label": "💣 Minefield",
+  "desc": "Fast pace and dense mines. Points x5, one life, reflexes or death.",
   "tick": 120,
   "obstacles": 44,
   "wrap": false,
@@ -1006,11 +1006,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Szybkie tempo i gęste miny. Punkty x5, życie jedno, refleks "
+  "hud": "Fast pace and dense mines. Points x5, one life, reflexes or "
  },
  "obs-bambusowy-gaj": {
-  "label": "🎋 Bambusowy gaj",
-  "desc": "Las bambusów rośnie w równych rzędach. Slalom między tyczkami, tempo rośnie z kośćmi.",
+  "label": "🎋 Bamboo Grove",
+  "desc": "A bamboo forest growing in neat rows. Slalom between the poles; the pace grows with every bone.",
   "tick": 145,
   "obstacles": 36,
   "wrap": false,
@@ -1024,11 +1024,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Las bambusów rośnie w równych rzędach. Slalom między tyczkam"
+  "hud": "A bamboo forest growing in neat rows. Slalom between the pol"
  },
  "obs-lodowe-sciany": {
-  "label": "🧊 Lodowe ściany",
-  "desc": "Śliskie korytarze lodowego labiryntu i mgła nad taflą. Hamulców brak.",
+  "label": "🧊 Ice Walls",
+  "desc": "Slippery corridors of an ice maze and fog over the surface. No brakes.",
   "tick": 140,
   "obstacles": 34,
   "wrap": false,
@@ -1042,11 +1042,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Śliskie korytarze lodowego labiryntu i mgła nad taflą. Hamul"
+  "hud": "Slippery corridors of an ice maze and fog over the surface. "
  },
  "obs-podziemia": {
-  "label": "🕳️ Podziemia Antler & Paw",
-  "desc": "Ciemne podziemia, jelenie na patrolu i złote kości w ślepych zaułkach.",
+  "label": "🕳️ Antler & Paw Underground",
+  "desc": "Dark underground halls, deer on patrol and golden bones in dead ends.",
   "tick": 180,
   "obstacles": 46,
   "wrap": false,
@@ -1060,11 +1060,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Ciemne podziemia, jelenie na patrolu i złote kości w ślepych"
+  "hud": "Dark underground halls, deer on patrol and golden bones in d"
  },
  "obs-ostateczny-labirynt": {
-  "label": "☠️ Ostateczny labirynt",
-  "desc": "Wszystko naraz: najgęstszy labirynt, kurczenie, stażysta i odwrócone sterowanie. Powodzenia, puppygirl.",
+  "label": "☠️ The Ultimate Labyrinth",
+  "desc": "Everything at once: the densest maze, shrinking, the intern and reversed controls. Good luck, puppygirl.",
   "tick": 165,
   "obstacles": 56,
   "wrap": false,
@@ -1078,11 +1078,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Wszystko naraz: najgęstszy labirynt, kurczenie, stażysta i o"
+  "hud": "Everything at once: the densest maze, shrinking, the intern "
  },
  "spd-rozgrzewka": {
-  "label": "🏃 Rozgrzewka speedrunnera",
-  "desc": "Lekko podkręcone tempo na start. Idealne, żeby złapać rytm przed prawdziwym sprintem.",
+  "label": "🏃 Speedrunner Warm-Up",
+  "desc": "Slightly cranked-up pace to start. Perfect for finding your rhythm before the real sprint.",
   "tick": 160,
   "obstacles": 0,
   "wrap": false,
@@ -1096,11 +1096,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Lekko podkręcone tempo na start. Idealne, żeby złapać rytm p"
+  "hud": "Slightly cranked-up pace to start. Perfect for finding your "
  },
  "spd-sprint-lesny": {
-  "label": "🌲 Leśny sprint",
-  "desc": "Szybciej i między drzewami. Slalom, w którym jedno zawahanie kończy bieg.",
+  "label": "🌲 Forest Sprint",
+  "desc": "Faster, and between the trees. A slalom where one hesitation ends the run.",
   "tick": 140,
   "obstacles": 8,
   "wrap": false,
@@ -1114,11 +1114,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Szybciej i między drzewami. Slalom, w którym jedno zawahanie"
+  "hud": "Faster, and between the trees. A slalom where one hesitation"
  },
  "spd-turbo-kosc": {
-  "label": "🦴 Turbo kość",
-  "desc": "Tempo rośnie, a złote kości wynagradzają tych, którzy nie zdejmują łapy z gazu.",
+  "label": "🦴 Turbo Bone",
+  "desc": "The pace rises, and golden bones reward those who never lift their paw off the gas.",
   "tick": 130,
   "obstacles": 4,
   "wrap": false,
@@ -1132,11 +1132,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Tempo rośnie, a złote kości wynagradzają tych, którzy nie zd"
+  "hud": "The pace rises, and golden bones reward those who never lift"
  },
  "spd-blyskawica": {
-  "label": "⚡ Błyskawica",
-  "desc": "Czysta prędkość, zero przeszkód. Tylko refleks i coraz dłuższy ogon.",
+  "label": "⚡ Lightning Bolt",
+  "desc": "Pure speed, zero obstacles. Just reflexes and an ever-longer tail.",
   "tick": 110,
   "obstacles": 0,
   "wrap": false,
@@ -1150,11 +1150,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Czysta prędkość, zero przeszkód. Tylko refleks i coraz dłużs"
+  "hud": "Pure speed, zero obstacles. Just reflexes and an ever-longer"
  },
  "spd-rakieta": {
-  "label": "🚀 Rakieta bez hamulców",
-  "desc": "Ściany cię nie zatrzymają, bo plansza zawija się w kółko. Zatrzyma cię tylko własny ogon.",
+  "label": "🚀 Rocket With No Brakes",
+  "desc": "Walls will not stop you, because the board wraps around. Only your own tail will.",
   "tick": 100,
   "obstacles": 0,
   "wrap": true,
@@ -1168,11 +1168,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Ściany cię nie zatrzymają, bo plansza zawija się w kółko. Za"
+  "hud": "Walls will not stop you, because the board wraps around. Onl"
  },
  "spd-wyscig-z-jeleniem": {
-  "label": "🦌 Wyścig z jeleniem",
-  "desc": "Jeleń też sprintuje po kość. Kto pierwszy, ten lepszy — drugi zostaje z porożem w ręku.",
+  "label": "🦌 Race Against the Deer",
+  "desc": "The deer sprints for the bone too. First come, first served — the loser is left holding the antlers.",
   "tick": 120,
   "obstacles": 6,
   "wrap": false,
@@ -1186,11 +1186,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Jeleń też sprintuje po kość. Kto pierwszy, ten lepszy — drug"
+  "hud": "The deer sprints for the bone too. First come, first served "
  },
  "spd-mgla-sprint": {
-  "label": "🌫️ Sprint we mgle",
-  "desc": "Pędzisz na ślepo, widzisz tylko kawałek lasu przed nosem. Kość świeci, reszta to zgadywanie.",
+  "label": "🌫️ Sprint in the Fog",
+  "desc": "You race blind, seeing only a patch of forest in front of your nose. The bone glows; the rest is guesswork.",
   "tick": 125,
   "obstacles": 10,
   "wrap": false,
@@ -1204,11 +1204,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Pędzisz na ślepo, widzisz tylko kawałek lasu przed nosem. Ko"
+  "hud": "You race blind, seeing only a patch of forest in front of yo"
  },
  "spd-odwrotny-bieg": {
-  "label": "🔄 Bieg wsteczny",
-  "desc": "Sterowanie odwrócone, tempo wysokie. Mózg mówi lewo, łapy robią prawo, ściana mówi cześć.",
+  "label": "🔄 Backwards Run",
+  "desc": "Reversed controls, high pace. Your brain says left, your paws go right, the wall says hello.",
   "tick": 135,
   "obstacles": 4,
   "wrap": false,
@@ -1222,11 +1222,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Sterowanie odwrócone, tempo wysokie. Mózg mówi lewo, łapy ro"
+  "hud": "Reversed controls, high pace. Your brain says left, your paw"
  },
  "spd-duch-sprinter": {
-  "label": "👻 Duch sprintera",
-  "desc": "Przenikasz przez własny ogon, więc jedynym wrogiem jest ściana i twoja pewność siebie.",
+  "label": "👻 Sprinter Ghost",
+  "desc": "You pass through your own tail, so your only enemies are the wall and your confidence.",
   "tick": 95,
   "obstacles": 12,
   "wrap": false,
@@ -1240,11 +1240,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Przenikasz przez własny ogon, więc jedynym wrogiem jest ścia"
+  "hud": "You pass through your own tail, so your only enemies are the"
  },
  "spd-portal-express": {
   "label": "🌀 Portal Express",
-  "desc": "Portale skracają trasę, ale przy tym tempie łatwo wyskoczyć prosto w drzewo.",
+  "desc": "Portals shorten the route, but at this pace it is easy to pop out straight into a tree.",
   "tick": 115,
   "obstacles": 8,
   "wrap": false,
@@ -1258,11 +1258,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Portale skracają trasę, ale przy tym tempie łatwo wyskoczyć "
+  "hud": "Portals shorten the route, but at this pace it is easy to po"
  },
  "spd-kurczacy-sprint": {
-  "label": "🧱 Kurczący się sprint",
-  "desc": "Plansza maleje, tempo nie. Z każdą kością robi się ciaśniej i szybciej w głowie.",
+  "label": "🧱 Shrinking Sprint",
+  "desc": "The board shrinks, the pace does not. Every bone makes it tighter and faster in your head.",
   "tick": 120,
   "obstacles": 6,
   "wrap": false,
@@ -1276,11 +1276,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Plansza maleje, tempo nie. Z każdą kością robi się ciaśniej "
+  "hud": "The board shrinks, the pace does not. Every bone makes it ti"
  },
  "spd-stazysta-na-gazie": {
-  "label": "🧑‍💻 Stażysta na gazie",
-  "desc": "frankenstein-jr co jakiś czas szarpie kierownicą. Ty sprintujesz, on pomaga. Podobno.",
+  "label": "🧑‍💻 Intern on the Gas",
+  "desc": "frankenstein-jr yanks the steering wheel every so often. You sprint, he helps. Allegedly.",
   "tick": 130,
   "obstacles": 4,
   "wrap": true,
@@ -1294,11 +1294,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "frankenstein-jr co jakiś czas szarpie kierownicą. Ty sprintu"
+  "hud": "frankenstein-jr yanks the steering wheel every so often. You"
  },
  "spd-predkosc-swiatla": {
-  "label": "💨 Prędkość światła",
-  "desc": "70 ms na ruch. Plansza zawija się, kości są złote, a ty jesteś głównie wspomnieniem.",
+  "label": "💨 Speed of Light",
+  "desc": "70 ms per move. The board wraps, the bones are golden, and you are mostly a memory.",
   "tick": 70,
   "obstacles": 0,
   "wrap": true,
@@ -1312,11 +1312,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "70 ms na ruch. Plansza zawija się, kości są złote, a ty jest"
+  "hud": "70 ms per move. The board wraps, the bones are golden, and y"
  },
  "spd-autostrada-jeleni": {
-  "label": "🛣️ Autostrada jeleni",
-  "desc": "Szybka trasa pełna przeszkód i jeleń w przeciwnym pasie. Mandat za przekroczenie zdrowego rozsądku.",
+  "label": "🛣️ Deer Highway",
+  "desc": "A fast route full of obstacles and a deer in the oncoming lane. A ticket for exceeding common sense.",
   "tick": 105,
   "obstacles": 16,
   "wrap": true,
@@ -1330,11 +1330,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Szybka trasa pełna przeszkód i jeleń w przeciwnym pasie. Man"
+  "hud": "A fast route full of obstacles and a deer in the oncoming la"
  },
  "spd-nocny-rajd": {
-  "label": "🌙 Nocny rajd",
-  "desc": "Mgła, portale i tempo rajdowe. Nawigator zgubił mapę, jeleń zgubił cierpliwość.",
+  "label": "🌙 Night Rally",
+  "desc": "Fog, portals and rally pace. The navigator lost the map, the deer lost its patience.",
   "tick": 110,
   "obstacles": 10,
   "wrap": false,
@@ -1348,11 +1348,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Mgła, portale i tempo rajdowe. Nawigator zgubił mapę, jeleń "
+  "hud": "Fog, portals and rally pace. The navigator lost the map, the"
  },
  "spd-odwrotna-rakieta": {
-  "label": "🎢 Odwrotna rakieta",
-  "desc": "Odwrócone sterowanie przy prędkości rakiety. Tarcza ratuje raz, potem radź sobie sam.",
+  "label": "🎢 Reverse Rocket",
+  "desc": "Reversed controls at rocket speed. The shield saves you once, then you are on your own.",
   "tick": 90,
   "obstacles": 6,
   "wrap": true,
@@ -1366,11 +1366,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Odwrócone sterowanie przy prędkości rakiety. Tarcza ratuje r"
+  "hud": "Reversed controls at rocket speed. The shield saves you once"
  },
  "spd-duch-we-mgle": {
-  "label": "🕯️ Duch we mgle",
-  "desc": "Nie widzisz prawie nic, ale przenikasz przez ogon. Sprint przez las widm.",
+  "label": "🕯️ Ghost in the Fog",
+  "desc": "You see almost nothing, but you pass through your tail. A sprint through a phantom forest.",
   "tick": 100,
   "obstacles": 14,
   "wrap": false,
@@ -1384,11 +1384,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Nie widzisz prawie nic, ale przenikasz przez ogon. Sprint pr"
+  "hud": "You see almost nothing, but you pass through your tail. A sp"
  },
  "spd-final-speedruna": {
-  "label": "🏁 Finał speedruna",
-  "desc": "Wszystko naraz: kurcząca się plansza, jeleń, złote kości i tempo, przy którym mety nie widać.",
+  "label": "🏁 Speedrun Final",
+  "desc": "Everything at once: a shrinking board, a deer, golden bones and a pace where you cannot see the finish.",
   "tick": 95,
   "obstacles": 12,
   "wrap": false,
@@ -1402,11 +1402,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Wszystko naraz: kurcząca się plansza, jeleń, złote kości i t"
+  "hud": "Everything at once: a shrinking board, a deer, golden bones "
  },
  "spd-stazysta-turbo": {
-  "label": "🔥 Stażysta turbo",
-  "desc": "Maksymalny chaos: stażysta szarpie, sterowanie odwrócone, a ty i tak masz dobiec pierwszy.",
+  "label": "🔥 Turbo Intern",
+  "desc": "Maximum chaos: the intern yanks, controls are reversed, and you still have to finish first.",
   "tick": 85,
   "obstacles": 8,
   "wrap": true,
@@ -1420,11 +1420,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Maksymalny chaos: stażysta szarpie, sterowanie odwrócone, a "
+  "hud": "Maximum chaos: the intern yanks, controls are reversed, and "
  },
  "spd-absolutne-ekstremum": {
-  "label": "☠️ Absolutne ekstremum",
-  "desc": "55 ms, mgła, jeleń, portale, kurcząca się plansza i stażysta. Przeżycie to już rekord świata.",
+  "label": "☠️ Absolute Extreme",
+  "desc": "55 ms, fog, a deer, portals, a shrinking board and the intern. Surviving is already a world record.",
   "tick": 55,
   "obstacles": 18,
   "wrap": false,
@@ -1438,11 +1438,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "55 ms, mgła, jeleń, portale, kurcząca się plansza i stażysta"
+  "hud": "55 ms, fog, a deer, portals, a shrinking board and the inter"
  },
  "deer-las-swit": {
-  "label": "🌲 Las o świcie",
-  "desc": "Spokojny poranek między sosnami, pierwsze jelenie wychodzą na polanę.",
+  "label": "🌲 Forest at Dawn",
+  "desc": "A calm morning among the pines; the first deer step out into the clearing.",
   "tick": 150,
   "obstacles": 8,
   "wrap": false,
@@ -1456,11 +1456,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Spokojny poranek między sosnami, pierwsze jelenie wychodzą n"
+  "hud": "A calm morning among the pines; the first deer step out into"
  },
  "deer-rykowisko": {
-  "label": "🦌 Rykowisko",
-  "desc": "Sezon godowy: byki ryczą, las aż drży, a punkty lecą szybciej.",
+  "label": "🦌 The Rut",
+  "desc": "Mating season: stags roar, the forest trembles, and points come faster.",
   "tick": 120,
   "obstacles": 14,
   "wrap": false,
@@ -1474,11 +1474,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Sezon godowy: byki ryczą, las aż drży, a punkty lecą szybcie"
+  "hud": "Mating season: stags roar, the forest trembles, and points c"
  },
  "deer-mgla-nad-bagnem": {
-  "label": "🌫️ Mgła nad bagnem",
-  "desc": "Gęsta mgła nad mokradłami — widzisz tylko kawałek planszy.",
+  "label": "🌫️ Fog Over the Swamp",
+  "desc": "Thick fog over the wetlands — you only see a patch of the board.",
   "tick": 140,
   "obstacles": 18,
   "wrap": false,
@@ -1492,11 +1492,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Gęsta mgła nad mokradłami — widzisz tylko kawałek planszy."
+  "hud": "Thick fog over the wetlands — you only see a patch of the bo"
  },
  "deer-zloty-jelen": {
-  "label": "✨ Złoty jeleń",
-  "desc": "Legendarny złoty jeleń krąży po lesie. Złap go, zanim zniknie.",
+  "label": "✨ Golden Deer",
+  "desc": "The legendary golden deer circles the forest. Catch it before it vanishes.",
   "tick": 110,
   "obstacles": 12,
   "wrap": true,
@@ -1510,11 +1510,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Legendarny złoty jeleń krąży po lesie. Złap go, zanim znikni"
+  "hud": "The legendary golden deer circles the forest. Catch it befor"
  },
  "deer-stado-w-panice": {
-  "label": "💨 Stado w panice",
-  "desc": "Spłoszone stado przebiega przez planszę i miesza kierunki.",
+  "label": "💨 Panicked Herd",
+  "desc": "A spooked herd stampedes across the board and scrambles your directions.",
   "tick": 90,
   "obstacles": 10,
   "wrap": true,
@@ -1528,11 +1528,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Spłoszone stado przebiega przez planszę i miesza kierunki."
+  "hud": "A spooked herd stampedes across the board and scrambles your"
  },
  "deer-puszcza-gesta": {
-  "label": "🌳 Gęsta puszcza",
-  "desc": "Drzewa rosną tak gęsto, że każdy zakręt to walka o przetrwanie.",
+  "label": "🌳 Dense Primeval Forest",
+  "desc": "The trees grow so thick that every turn is a fight for survival.",
   "tick": 130,
   "obstacles": 36,
   "wrap": false,
@@ -1546,11 +1546,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Drzewa rosną tak gęsto, że każdy zakręt to walka o przetrwan"
+  "hud": "The trees grow so thick that every turn is a fight for survi"
  },
  "deer-polana-ksiezycowa": {
-  "label": "🌙 Księżycowa polana",
-  "desc": "Nocna polana w świetle księżyca, duchy jeleni przechodzą przez przeszkody.",
+  "label": "🌙 Moonlit Clearing",
+  "desc": "A night clearing in moonlight; deer ghosts pass through obstacles.",
   "tick": 125,
   "obstacles": 16,
   "wrap": true,
@@ -1564,11 +1564,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Nocna polana w świetle księżyca, duchy jeleni przechodzą prz"
+  "hud": "A night clearing in moonlight; deer ghosts pass through obst"
  },
  "deer-stazysta-lesniczy": {
-  "label": "🧑‍🌾 Stażysta leśniczy",
-  "desc": "Frankenstein-jr na stażu gubi się w lesie i co chwilę coś psuje.",
+  "label": "🧑‍🌾 Intern Forester",
+  "desc": "Frankenstein-jr on his internship gets lost in the forest and breaks something every few moments.",
   "tick": 135,
   "obstacles": 12,
   "wrap": false,
@@ -1582,11 +1582,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Frankenstein-jr na stażu gubi się w lesie i co chwilę coś ps"
+  "hud": "Frankenstein-jr on his internship gets lost in the forest an"
  },
  "deer-trop-w-sniegu": {
-  "label": "❄️ Trop w śniegu",
-  "desc": "Zimowy las, ślady kopyt na śniegu i wolniejsze, śliskie ruchy.",
+  "label": "❄️ Tracks in the Snow",
+  "desc": "A winter forest, hoofprints in the snow and slower, slippery movement.",
   "tick": 170,
   "obstacles": 20,
   "wrap": false,
@@ -1600,11 +1600,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Zimowy las, ślady kopyt na śniegu i wolniejsze, śliskie ruch"
+  "hud": "A winter forest, hoofprints in the snow and slower, slippery"
  },
  "deer-wodopoj": {
-  "label": "💧 Wodopój o zmierzchu",
-  "desc": "Jelenie schodzą do wodopoju, portale między brzegami strumienia.",
+  "label": "💧 Watering Hole at Dusk",
+  "desc": "Deer come down to the watering hole; portals between the stream banks.",
   "tick": 130,
   "obstacles": 10,
   "wrap": true,
@@ -1618,11 +1618,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Jelenie schodzą do wodopoju, portale między brzegami strumie"
+  "hud": "Deer come down to the watering hole; portals between the str"
  },
  "deer-poroze-krola": {
-  "label": "👑 Poroże króla lasu",
-  "desc": "Król lasu nie wybacza błędów: szybka gra i wielkie poroże-przeszkody.",
+  "label": "👑 Antlers of the Forest King",
+  "desc": "The Forest King does not forgive mistakes: fast play and huge antler obstacles.",
   "tick": 95,
   "obstacles": 28,
   "wrap": false,
@@ -1636,11 +1636,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Król lasu nie wybacza błędów: szybka gra i wielkie poroże-pr"
+  "hud": "The Forest King does not forgive mistakes: fast play and hug"
  },
  "deer-bagienne-ognie": {
-  "label": "🔥 Bagienne ognie",
-  "desc": "Błędne ogniki prowadzą w bagno, sterowanie odwraca się bez ostrzeżenia.",
+  "label": "🔥 Swamp Lights",
+  "desc": "Will-o'-the-wisps lead you into the swamp; controls reverse without warning.",
   "tick": 115,
   "obstacles": 22,
   "wrap": true,
@@ -1654,11 +1654,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Błędne ogniki prowadzą w bagno, sterowanie odwraca się bez o"
+  "hud": "Will-o'-the-wisps lead you into the swamp; controls reverse "
  },
  "deer-jelen-duch": {
-  "label": "👻 Jeleń duch",
-  "desc": "Widmowy jeleń przenika przez drzewa — ty też, ale tylko czasem.",
+  "label": "👻 Ghost Deer",
+  "desc": "A spectral deer passes through trees — you do too, but only sometimes.",
   "tick": 120,
   "obstacles": 30,
   "wrap": true,
@@ -1672,11 +1672,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Widmowy jeleń przenika przez drzewa — ty też, ale tylko czas"
+  "hud": "A spectral deer passes through trees — you do too, but only "
  },
  "deer-wiosenne-cieleta": {
-  "label": "🌸 Wiosenne cielęta",
-  "desc": "Małe jelonki wszędzie: dużo jeleni, mało miejsca, uroczy chaos.",
+  "label": "🌸 Spring Fawns",
+  "desc": "Little fawns everywhere: lots of deer, little room, adorable chaos.",
   "tick": 140,
   "obstacles": 6,
   "wrap": true,
@@ -1690,11 +1690,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Małe jelonki wszędzie: dużo jeleni, mało miejsca, uroczy cha"
+  "hud": "Little fawns everywhere: lots of deer, little room, adorable"
  },
  "deer-burza-nad-puszcza": {
-  "label": "⛈️ Burza nad puszczą",
-  "desc": "Pioruny, wiatr i spanikowane jelenie. Las w trybie przetrwania.",
+  "label": "⛈️ Storm Over the Forest",
+  "desc": "Lightning, wind and panicked deer. The forest in survival mode.",
   "tick": 85,
   "obstacles": 24,
   "wrap": false,
@@ -1708,11 +1708,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Pioruny, wiatr i spanikowane jelenie. Las w trybie przetrwan"
+  "hud": "Lightning, wind and panicked deer. The forest in survival mo"
  },
  "deer-stary-dab": {
-  "label": "🌰 Stary dąb",
-  "desc": "Wokół pradawnego dębu krążą portale i strażnicy lasu.",
+  "label": "🌰 The Old Oak",
+  "desc": "Portals and forest guardians circle the ancient oak.",
   "tick": 145,
   "obstacles": 26,
   "wrap": false,
@@ -1726,11 +1726,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Wokół pradawnego dębu krążą portale i strażnicy lasu."
+  "hud": "Portals and forest guardians circle the ancient oak."
  },
  "deer-jesienne-liscie": {
-  "label": "🍂 Jesienne liście",
-  "desc": "Liście zasłaniają widok, a wąż kurczy się z każdym okrążeniem polany.",
+  "label": "🍂 Autumn Leaves",
+  "desc": "Leaves block your view, and the snake shrinks with every lap around the clearing.",
   "tick": 125,
   "obstacles": 14,
   "wrap": true,
@@ -1744,11 +1744,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Liście zasłaniają widok, a wąż kurczy się z każdym okrążenie"
+  "hud": "Leaves block your view, and the snake shrinks with every lap"
  },
  "deer-nocny-lowca": {
-  "label": "🏹 Nocny łowca",
-  "desc": "Ciemność, mgła i jeden złoty cel. Pomyłka kosztuje wszystko.",
+  "label": "🏹 Night Hunter",
+  "desc": "Darkness, fog and one golden target. A mistake costs everything.",
   "tick": 100,
   "obstacles": 20,
   "wrap": false,
@@ -1762,11 +1762,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Ciemność, mgła i jeden złoty cel. Pomyłka kosztuje wszystko."
+  "hud": "Darkness, fog and one golden target. A mistake costs everyth"
  },
  "deer-labirynt-korzeni": {
-  "label": "🪵 Labirynt korzeni",
-  "desc": "Korzenie tworzą labirynt, a portale są jedyną drogą na skróty.",
+  "label": "🪵 Root Labyrinth",
+  "desc": "Roots form a maze, and portals are the only shortcut.",
   "tick": 150,
   "obstacles": 40,
   "wrap": false,
@@ -1780,11 +1780,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Korzenie tworzą labirynt, a portale są jedyną drogą na skrót"
+  "hud": "Roots form a maze, and portals are the only shortcut."
  },
  "deer-wielka-migracja": {
-  "label": "🧭 Wielka migracja",
-  "desc": "Całe stado rusza przez las: maksymalna liczba jeleni i pełny chaos.",
+  "label": "🧭 The Great Migration",
+  "desc": "The whole herd moves through the forest: maximum deer and total chaos.",
   "tick": 80,
   "obstacles": 16,
   "wrap": true,
@@ -1798,11 +1798,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Całe stado rusza przez las: maksymalna liczba jeleni i pełny"
+  "hud": "The whole herd moves through the forest: maximum deer and to"
  },
  "chaos-stazysta-pierwszy-dzien": {
-  "label": "🧑‍💻 Stażysta: Pierwszy Dzień",
-  "desc": "Frankenstein-jr dopiero przyszedł, a już wszystko miga. Spokojne tempo, lekki chaos.",
+  "label": "🧑‍💻 Intern: Day One",
+  "desc": "Frankenstein-jr just arrived and everything is already flashing. Calm pace, light chaos.",
   "tick": 140,
   "obstacles": 4,
   "wrap": false,
@@ -1816,11 +1816,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Frankenstein-jr dopiero przyszedł, a już wszystko miga. Spok"
+  "hud": "Frankenstein-jr just arrived and everything is already flash"
  },
  "chaos-stazysta-prod": {
-  "label": "🔥 Stażysta Wrzucił na Prod",
-  "desc": "Piątek 16:59, deploy poszedł. Szybko, gęsto i bez rollbacku.",
+  "label": "🔥 Intern Pushed to Prod",
+  "desc": "Friday 16:59, the deploy went out. Fast, dense and no rollback.",
   "tick": 75,
   "obstacles": 18,
   "wrap": false,
@@ -1834,11 +1834,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Piątek 16:59, deploy poszedł. Szybko, gęsto i bez rollbacku."
+  "hud": "Friday 16:59, the deploy went out. Fast, dense and no rollba"
  },
  "chaos-kawa-zamiast-snu": {
-  "label": "☕ Kawa Zamiast Snu",
-  "desc": "Trzecie espresso i ręce same skręcają. Bardzo szybki tick, złote jabłka ratują.",
+  "label": "☕ Coffee Instead of Sleep",
+  "desc": "Third espresso and your hands turn on their own. Very fast tick; golden apples save you.",
   "tick": 65,
   "obstacles": 8,
   "wrap": true,
@@ -1852,11 +1852,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Trzecie espresso i ręce same skręcają. Bardzo szybki tick, z"
+  "hud": "Third espresso and your hands turn on their own. Very fast t"
  },
  "chaos-mgla-nad-serwerownia": {
-  "label": "🌫️ Mgła nad Serwerownią",
-  "desc": "Nie widzisz planszy, tylko błędy w logach. Mgła i przeszkody.",
+  "label": "🌫️ Fog Over the Server Room",
+  "desc": "You cannot see the board, only errors in the logs. Fog and obstacles.",
   "tick": 110,
   "obstacles": 14,
   "wrap": false,
@@ -1870,11 +1870,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Nie widzisz planszy, tylko błędy w logach. Mgła i przeszkody"
+  "hud": "You cannot see the board, only errors in the logs. Fog and o"
  },
  "chaos-odwrotny-code-review": {
-  "label": "🔀 Odwrotny Code Review",
-  "desc": "Komentarze mówią lewo, znaczy prawo. Sterowanie odwrócone.",
+  "label": "🔀 Reverse Code Review",
+  "desc": "Comments say left, they mean right. Controls reversed.",
   "tick": 100,
   "obstacles": 10,
   "wrap": false,
@@ -1888,11 +1888,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Komentarze mówią lewo, znaczy prawo. Sterowanie odwrócone."
+  "hud": "Comments say left, they mean right. Controls reversed."
  },
  "chaos-duch-w-repo": {
-  "label": "👻 Duch w Repo",
-  "desc": "Przechodzisz przez ściany jak stary commit przez CI. Tryb ducha.",
+  "label": "👻 Ghost in the Repo",
+  "desc": "You pass through walls like an old commit through CI. Ghost mode.",
   "tick": 95,
   "obstacles": 20,
   "wrap": false,
@@ -1906,11 +1906,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Przechodzisz przez ściany jak stary commit przez CI. Tryb du"
+  "hud": "You pass through walls like an old commit through CI. Ghost "
  },
  "chaos-portale-hr": {
-  "label": "🌀 Portale HR",
-  "desc": "Wchodzisz na rozmowę, wychodzisz w innym dziale. Portale wszędzie.",
+  "label": "🌀 HR Portals",
+  "desc": "You walk into an interview and walk out in another department. Portals everywhere.",
   "tick": 90,
   "obstacles": 12,
   "wrap": true,
@@ -1924,11 +1924,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Wchodzisz na rozmowę, wychodzisz w innym dziale. Portale wsz"
+  "hud": "You walk into an interview and walk out in another departmen"
  },
  "chaos-jelenie-w-biurze": {
-  "label": "🦌 Jelenie w Biurze",
-  "desc": "Jelenie przejęły open space. Uważaj, gdzie skręcasz.",
+  "label": "🦌 Deer in the Office",
+  "desc": "Deer have taken over the open space. Watch where you turn.",
   "tick": 105,
   "obstacles": 16,
   "wrap": false,
@@ -1942,11 +1942,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Jelenie przejęły open space. Uważaj, gdzie skręcasz."
+  "hud": "Deer have taken over the open space. Watch where you turn."
  },
  "chaos-zlote-jablko-budzetu": {
-  "label": "🍎 Złote Jabłko Budżetu",
-  "desc": "Budżet na Q4 znaleziony. Złote jabłka i mnożnik x5.",
+  "label": "🍎 Golden Apple of the Budget",
+  "desc": "The Q4 budget has been found. Golden apples and a x5 multiplier.",
   "tick": 85,
   "obstacles": 22,
   "wrap": false,
@@ -1960,11 +1960,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Budżet na Q4 znaleziony. Złote jabłka i mnożnik x5."
+  "hud": "The Q4 budget has been found. Golden apples and a x5 multipl"
  },
  "chaos-tarcza-szefa": {
-  "label": "🛡️ Tarcza Szefa",
-  "desc": "Szef bierze na siebie jeden błąd. Masz tarczę, ale tempo rośnie.",
+  "label": "🛡️ The Boss's Shield",
+  "desc": "The boss takes one mistake for you. You have a shield, but the pace rises.",
   "tick": 80,
   "obstacles": 15,
   "wrap": false,
@@ -1978,11 +1978,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Szef bierze na siebie jeden błąd. Masz tarczę, ale tempo roś"
+  "hud": "The boss takes one mistake for you. You have a shield, but t"
  },
  "chaos-kurczenie-sie-deadline": {
-  "label": "⏳ Kurczący się Deadline",
-  "desc": "Deadline się kurczy, wąż też. Przetrwaj jak najdłużej.",
+  "label": "⏳ Shrinking Deadline",
+  "desc": "The deadline shrinks, and so does the snake. Survive as long as you can.",
   "tick": 70,
   "obstacles": 10,
   "wrap": true,
@@ -1996,11 +1996,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Deadline się kurczy, wąż też. Przetrwaj jak najdłużej."
+  "hud": "The deadline shrinks, and so does the snake. Survive as long"
  },
  "chaos-wrap-around-swiata": {
-  "label": "🌍 Wrap Around Świata",
-  "desc": "Wyjdziesz z jednej strony, wrócisz z drugiej. Bez ścian, pełny chaos.",
+  "label": "🌍 Wrap Around the World",
+  "desc": "Exit on one side, come back on the other. No walls, full chaos.",
   "tick": 90,
   "obstacles": 24,
   "wrap": true,
@@ -2014,11 +2014,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Wyjdziesz z jednej strony, wrócisz z drugiej. Bez ścian, peł"
+  "hud": "Exit on one side, come back on the other. No walls, full cha"
  },
  "chaos-stazysta-usuwa-baze": {
-  "label": "🗑️ Stażysta Usuwa Bazę",
-  "desc": "DROP TABLE poszedł. Odwrócone sterowanie, mgła i panika.",
+  "label": "🗑️ Intern Drops the Database",
+  "desc": "The DROP TABLE went through. Reversed controls, fog and panic.",
   "tick": 75,
   "obstacles": 18,
   "wrap": false,
@@ -2032,11 +2032,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "DROP TABLE poszedł. Odwrócone sterowanie, mgła i panika."
+  "hud": "The DROP TABLE went through. Reversed controls, fog and pani"
  },
  "chaos-nocny-deploy": {
-  "label": "🌙 Nocny Deploy",
-  "desc": "Deploy o 3 w nocy. Mgła, duch i portale, kawa obowiązkowa.",
+  "label": "🌙 Night Deploy",
+  "desc": "Deploying at 3 AM. Fog, ghost and portals; coffee mandatory.",
   "tick": 85,
   "obstacles": 12,
   "wrap": true,
@@ -2050,11 +2050,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Deploy o 3 w nocy. Mgła, duch i portale, kawa obowiązkowa."
+  "hud": "Deploying at 3 AM. Fog, ghost and portals; coffee mandatory."
  },
  "chaos-sprint-bez-backlogu": {
-  "label": "🏃 Sprint bez Backlogu",
-  "desc": "Nikt nie wie, co robimy, ale robimy szybko. Ekstremalny tick.",
+  "label": "🏃 Sprint Without a Backlog",
+  "desc": "Nobody knows what we are doing, but we are doing it fast. Extreme tick.",
   "tick": 55,
   "obstacles": 6,
   "wrap": true,
@@ -2068,11 +2068,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Nikt nie wie, co robimy, ale robimy szybko. Ekstremalny tick"
+  "hud": "Nobody knows what we are doing, but we are doing it fast. Ex"
  },
  "chaos-labirynt-jiry": {
-  "label": "🧩 Labirynt Jiry",
-  "desc": "Ticket prowadzi do ticketu. Mnóstwo przeszkód, powolne tempo.",
+  "label": "🧩 Jira Labyrinth",
+  "desc": "One ticket leads to another. Tons of obstacles, slow pace.",
   "tick": 130,
   "obstacles": 36,
   "wrap": false,
@@ -2086,11 +2086,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Ticket prowadzi do ticketu. Mnóstwo przeszkód, powolne tempo"
+  "hud": "One ticket leads to another. Tons of obstacles, slow pace."
  },
  "chaos-frankenstein-jr-szaleje": {
-  "label": "🧟 Frankenstein-jr Szaleje",
-  "desc": "Stażysta zszył wszystkie tryby naraz. Wszystko włączone.",
+  "label": "🧟 Frankenstein-jr Goes Wild",
+  "desc": "The intern stitched all the modes together at once. Everything enabled.",
   "tick": 70,
   "obstacles": 20,
   "wrap": true,
@@ -2104,11 +2104,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Stażysta zszył wszystkie tryby naraz. Wszystko włączone."
+  "hud": "The intern stitched all the modes together at once. Everythi"
  },
  "chaos-cichy-piatek": {
-  "label": "🤫 Cichy Piątek",
-  "desc": "Niby spokój, a jelenie czają się za rogiem. Łagodny chaos.",
+  "label": "🤫 Quiet Friday",
+  "desc": "Supposedly calm, but deer lurk around the corner. Gentle chaos.",
   "tick": 125,
   "obstacles": 8,
   "wrap": true,
@@ -2122,11 +2122,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Niby spokój, a jelenie czają się za rogiem. Łagodny chaos."
+  "hud": "Supposedly calm, but deer lurk around the corner. Gentle cha"
  },
  "chaos-awaria-klawiatury": {
-  "label": "⌨️ Awaria Klawiatury",
-  "desc": "Klawisze działają odwrotnie i losowo w głowie. Reverse + szybko.",
+  "label": "⌨️ Keyboard Failure",
+  "desc": "Keys work backwards and randomly in your head. Reverse plus speed.",
   "tick": 65,
   "obstacles": 14,
   "wrap": false,
@@ -2140,11 +2140,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Klawisze działają odwrotnie i losowo w głowie. Reverse + szy"
+  "hud": "Keys work backwards and randomly in your head. Reverse plus "
  },
  "chaos-ostateczny-chaos": {
-  "label": "💥 Ostateczny Chaos",
-  "desc": "Finał batcha: szybko, gęsto, mgliście i ze stażystą na pokładzie.",
+  "label": "💥 Ultimate Chaos",
+  "desc": "Batch finale: fast, dense, foggy and with the intern on board.",
   "tick": 60,
   "obstacles": 28,
   "wrap": true,
@@ -2158,11 +2158,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Finał batcha: szybko, gęsto, mgliście i ze stażystą na pokła"
+  "hud": "Batch finale: fast, dense, foggy and with the intern on boar"
  },
  "night-mgla-nad-lakami": {
-  "label": "🌫️ Mgła nad łąkami",
-  "desc": "Gęsta mgła kryje kości, widać tylko kilka pól wokół głowy.",
+  "label": "🌫️ Fog Over the Meadows",
+  "desc": "Thick fog hides the bones; you only see a few tiles around your head.",
   "tick": 170,
   "obstacles": 6,
   "wrap": false,
@@ -2176,11 +2176,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Gęsta mgła kryje kości, widać tylko kilka pól wokół głowy."
+  "hud": "Thick fog hides the bones; you only see a few tiles around y"
  },
  "night-ksiezycowa-polana": {
-  "label": "🌕 Księżycowa polana",
-  "desc": "Pełnia rozświetla mgłę, ale jelenie nie śpią.",
+  "label": "🌕 Moonlit Clearing",
+  "desc": "The full moon lights up the fog, but the deer are not sleeping.",
   "tick": 150,
   "obstacles": 8,
   "wrap": false,
@@ -2194,11 +2194,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Pełnia rozświetla mgłę, ale jelenie nie śpią."
+  "hud": "The full moon lights up the fog, but the deer are not sleepi"
  },
  "night-czarna-godzina": {
-  "label": "🕛 Czarna godzina",
-  "desc": "Najciemniejsza godzina nocy: szybciej, gęściej, drożej punktowane.",
+  "label": "🕛 The Black Hour",
+  "desc": "The darkest hour of the night: faster, denser, higher-scoring.",
   "tick": 120,
   "obstacles": 12,
   "wrap": false,
@@ -2212,11 +2212,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Najciemniejsza godzina nocy: szybciej, gęściej, drożej punkt"
+  "hud": "The darkest hour of the night: faster, denser, higher-scorin"
  },
  "night-latarnia-stazysty": {
-  "label": "🔦 Latarnia stażysty",
-  "desc": "Stażysta świeci latarką i czasem gubi się we mgle.",
+  "label": "🔦 The Intern's Lantern",
+  "desc": "The intern shines a flashlight and sometimes gets lost in the fog.",
   "tick": 160,
   "obstacles": 5,
   "wrap": true,
@@ -2230,11 +2230,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Stażysta świeci latarką i czasem gubi się we mgle."
+  "hud": "The intern shines a flashlight and sometimes gets lost in th"
  },
  "night-sowy-na-warcie": {
-  "label": "🦉 Sowy na warcie",
-  "desc": "Sowy widzą przez mgłę i podpowiadają, gdzie kość.",
+  "label": "🦉 Owls on Watch",
+  "desc": "Owls see through the fog and hint at where the bone is.",
   "tick": 180,
   "obstacles": 10,
   "wrap": false,
@@ -2248,11 +2248,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Sowy widzą przez mgłę i podpowiadają, gdzie kość."
+  "hud": "Owls see through the fog and hint at where the bone is."
  },
  "night-wilcza-noc": {
-  "label": "🐺 Wilcza noc",
-  "desc": "Wycie w oddali, jelenie pędzą przez mgłę.",
+  "label": "🐺 Wolf Night",
+  "desc": "Howling in the distance; deer race through the fog.",
   "tick": 130,
   "obstacles": 9,
   "wrap": true,
@@ -2266,11 +2266,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Wycie w oddali, jelenie pędzą przez mgłę."
+  "hud": "Howling in the distance; deer race through the fog."
  },
  "night-swietliki": {
-  "label": "✨ Świetliki",
-  "desc": "Świetliki znaczą drogę do złotych kości.",
+  "label": "✨ Fireflies",
+  "desc": "Fireflies mark the way to the golden bones.",
   "tick": 165,
   "obstacles": 4,
   "wrap": true,
@@ -2284,11 +2284,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Świetliki znaczą drogę do złotych kości."
+  "hud": "Fireflies mark the way to the golden bones."
  },
  "night-mglany-labirynt": {
-  "label": "🌀 Mglany labirynt",
-  "desc": "Przeszkody wyłaniają się z mgły w ostatniej chwili.",
+  "label": "🌀 Foggy Labyrinth",
+  "desc": "Obstacles emerge from the fog at the last moment.",
   "tick": 155,
   "obstacles": 20,
   "wrap": false,
@@ -2302,11 +2302,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Przeszkody wyłaniają się z mgły w ostatniej chwili."
+  "hud": "Obstacles emerge from the fog at the last moment."
  },
  "night-nocny-porter": {
-  "label": "🚪 Nocny porter",
-  "desc": "Portale błyszczą we mgle jak drzwi do innego lasu.",
+  "label": "🚪 Night Porter",
+  "desc": "Portals glow in the fog like doors to another forest.",
   "tick": 145,
   "obstacles": 7,
   "wrap": true,
@@ -2320,11 +2320,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Portale błyszczą we mgle jak drzwi do innego lasu."
+  "hud": "Portals glow in the fog like doors to another forest."
  },
  "night-duch-poroza": {
-  "label": "👻 Duch poroża",
-  "desc": "Duch jelenia przenika ściany, ty też — prawie.",
+  "label": "👻 Antler Ghost",
+  "desc": "The deer ghost passes through walls; you do too — almost.",
   "tick": 150,
   "obstacles": 11,
   "wrap": false,
@@ -2338,11 +2338,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Duch jelenia przenika ściany, ty też — prawie."
+  "hud": "The deer ghost passes through walls; you do too — almost."
  },
  "night-odwrocona-polnoc": {
-  "label": "🧭 Odwrócona północ",
-  "desc": "We mgle kompas wariuje: sterowanie odwrócone.",
+  "label": "🧭 Reversed North",
+  "desc": "In the fog the compass goes crazy: controls reversed.",
   "tick": 175,
   "obstacles": 6,
   "wrap": true,
@@ -2356,11 +2356,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "We mgle kompas wariuje: sterowanie odwrócone."
+  "hud": "In the fog the compass goes crazy: controls reversed."
  },
  "night-senny-waz": {
-  "label": "😴 Senny wąż",
-  "desc": "Powolna noc, ale wąż kurczy się z senności.",
+  "label": "😴 Sleepy Snake",
+  "desc": "A slow night, but the snake shrinks from sleepiness.",
   "tick": 210,
   "obstacles": 3,
   "wrap": true,
@@ -2374,11 +2374,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Powolna noc, ale wąż kurczy się z senności."
+  "hud": "A slow night, but the snake shrinks from sleepiness."
  },
  "night-burza-nocna": {
-  "label": "⛈️ Burza nocna",
-  "desc": "Błyskawice na chwilę rozpraszają mgłę, tempo rośnie.",
+  "label": "⛈️ Night Storm",
+  "desc": "Lightning briefly scatters the fog; the pace rises.",
   "tick": 110,
   "obstacles": 14,
   "wrap": false,
@@ -2392,11 +2392,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Błyskawice na chwilę rozpraszają mgłę, tempo rośnie."
+  "hud": "Lightning briefly scatters the fog; the pace rises."
  },
  "night-mgla-i-tarcza": {
-  "label": "🛡️ Mgła i tarcza",
-  "desc": "Jedna tarcza na nocne potknięcie w ciemności.",
+  "label": "🛡️ Fog and Shield",
+  "desc": "One shield for a nighttime stumble in the dark.",
   "tick": 160,
   "obstacles": 13,
   "wrap": false,
@@ -2410,11 +2410,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Jedna tarcza na nocne potknięcie w ciemności."
+  "hud": "One shield for a nighttime stumble in the dark."
  },
  "night-zlota-polnoc": {
-  "label": "🦴 Złota północ",
-  "desc": "O północy złote kości sypią się jak gwiazdy.",
+  "label": "🦴 Golden Midnight",
+  "desc": "At midnight golden bones rain down like stars.",
   "tick": 140,
   "obstacles": 8,
   "wrap": true,
@@ -2428,11 +2428,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "O północy złote kości sypią się jak gwiazdy."
+  "hud": "At midnight golden bones rain down like stars."
  },
  "night-jeleni-rajd": {
-  "label": "🦌 Jeleni rajd nocny",
-  "desc": "Trzy jelenie ścigają się z tobą o kości we mgle.",
+  "label": "🦌 Night Deer Rally",
+  "desc": "Three deer race you for bones in the fog.",
   "tick": 135,
   "obstacles": 6,
   "wrap": true,
@@ -2446,11 +2446,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Trzy jelenie ścigają się z tobą o kości we mgle."
+  "hud": "Three deer race you for bones in the fog."
  },
  "night-kurczaca-sie-noc": {
-  "label": "🌑 Kurcząca się noc",
-  "desc": "Ciemność zjada brzegi planszy, mgła gęstnieje.",
+  "label": "🌑 Shrinking Night",
+  "desc": "Darkness eats the edges of the board; the fog thickens.",
   "tick": 150,
   "obstacles": 10,
   "wrap": false,
@@ -2464,11 +2464,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Ciemność zjada brzegi planszy, mgła gęstnieje."
+  "hud": "Darkness eats the edges of the board; the fog thickens."
  },
  "night-noc-bez-konca": {
-  "label": "♾️ Noc bez końca",
-  "desc": "Zawijanie świata, mgła i duchy — noc się nie kończy.",
+  "label": "♾️ Endless Night",
+  "desc": "World wrap, fog and ghosts — the night never ends.",
   "tick": 145,
   "obstacles": 9,
   "wrap": true,
@@ -2482,11 +2482,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Zawijanie świata, mgła i duchy — noc się nie kończy."
+  "hud": "World wrap, fog and ghosts — the night never ends."
  },
  "night-mglisty-stazysta": {
-  "label": "🧑‍💻 Mglisty stażysta",
-  "desc": "Stażysta programuje we mgle, wszystko działa odwrotnie.",
+  "label": "🧑‍💻 Foggy Intern",
+  "desc": "The intern codes in the fog; everything works backwards.",
   "tick": 155,
   "obstacles": 7,
   "wrap": true,
@@ -2500,11 +2500,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Stażysta programuje we mgle, wszystko działa odwrotnie."
+  "hud": "The intern codes in the fog; everything works backwards."
  },
  "night-swit-nad-mgla": {
-  "label": "🌅 Świt nad mgłą",
-  "desc": "Ostatnia prosta przed świtem: szybko i za dużą kasę punktową.",
+  "label": "🌅 Dawn Over the Fog",
+  "desc": "The final stretch before dawn: fast and for big points.",
   "tick": 100,
   "obstacles": 15,
   "wrap": false,
@@ -2518,11 +2518,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Ostatnia prosta przed świtem: szybko i za dużą kasę punktową"
+  "hud": "The final stretch before dawn: fast and for big points."
  },
  "portal-lustrzane-blizniaki": {
-  "label": "🪞 Lustrzane Bliźniaki",
-  "desc": "Dwa portale patrzą na siebie jak bliźniaki; sterowanie odbite, a wyjście zawsze zaskakuje.",
+  "label": "🪞 Mirror Twins",
+  "desc": "Two portals stare at each other like twins; controls are mirrored and the exit always surprises.",
   "tick": 160,
   "obstacles": 4,
   "wrap": false,
@@ -2536,11 +2536,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Dwa portale patrzą na siebie jak bliźniaki; sterowanie odbit"
+  "hud": "Two portals stare at each other like twins; controls are mir"
  },
  "portal-sala-luster": {
-  "label": "🪩 Sala Luster",
-  "desc": "Cztery portale i odwrócone skręty w sali pełnej odbić. Nie ufaj własnym oczom.",
+  "label": "🪩 Hall of Mirrors",
+  "desc": "Four portals and reversed turns in a hall full of reflections. Do not trust your own eyes.",
   "tick": 145,
   "obstacles": 8,
   "wrap": false,
@@ -2554,11 +2554,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Cztery portale i odwrócone skręty w sali pełnej odbić. Nie u"
+  "hud": "Four portals and reversed turns in a hall full of reflection"
  },
  "portal-korytarz-niekonczonosci": {
-  "label": "♾️ Korytarz Nieskończoności",
-  "desc": "Ściany zawijają planszę, a portale dokładają skróty przez nieskończony korytarz.",
+  "label": "♾️ Corridor of Infinity",
+  "desc": "Walls wrap the board, and portals add shortcuts through an endless corridor.",
   "tick": 150,
   "obstacles": 0,
   "wrap": true,
@@ -2572,11 +2572,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Ściany zawijają planszę, a portale dokładają skróty przez ni"
+  "hud": "Walls wrap the board, and portals add shortcuts through an e"
  },
  "portal-odwrocony-swiat": {
-  "label": "🙃 Odwrócony Świat",
-  "desc": "Wszystko jest na odwrót: skręty, poczucie kierunku i miejsce, w którym lądujesz.",
+  "label": "🙃 Upside-Down World",
+  "desc": "Everything is backwards: turns, sense of direction and where you land.",
   "tick": 155,
   "obstacles": 6,
   "wrap": false,
@@ -2590,11 +2590,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Wszystko jest na odwrót: skręty, poczucie kierunku i miejsce"
+  "hud": "Everything is backwards: turns, sense of direction and where"
  },
  "portal-mgliste-lustro": {
-  "label": "🌫️ Mgliste Lustro",
-  "desc": "Mgła zjada planszę, zostają tylko portale i odbicie głowy w ciemności.",
+  "label": "🌫️ Foggy Mirror",
+  "desc": "Fog eats the board; only portals and your head's reflection in the dark remain.",
   "tick": 175,
   "obstacles": 4,
   "wrap": false,
@@ -2608,11 +2608,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Mgła zjada planszę, zostają tylko portale i odbicie głowy w "
+  "hud": "Fog eats the board; only portals and your head's reflection "
  },
  "portal-duch-przez-lustro": {
-  "label": "👻 Duch przez Lustro",
-  "desc": "Jako duch przenikasz przez własne ciało i wyskakujesz z portali jak z zaświatów.",
+  "label": "👻 Ghost Through the Mirror",
+  "desc": "As a ghost you pass through your own body and pop out of portals like from the afterlife.",
   "tick": 140,
   "obstacles": 6,
   "wrap": true,
@@ -2626,11 +2626,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Jako duch przenikasz przez własne ciało i wyskakujesz z port"
+  "hud": "As a ghost you pass through your own body and pop out of por"
  },
  "portal-jelen-w-lustrze": {
-  "label": "🦌 Jeleń w Lustrze",
-  "desc": "Jeleń czai się po drugiej stronie lustra i kradnie kości, gdy teleportujesz się bez planu.",
+  "label": "🦌 Deer in the Mirror",
+  "desc": "A deer lurks on the other side of the mirror and steals bones when you teleport without a plan.",
   "tick": 150,
   "obstacles": 6,
   "wrap": false,
@@ -2644,11 +2644,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Jeleń czai się po drugiej stronie lustra i kradnie kości, gd"
+  "hud": "A deer lurks on the other side of the mirror and steals bone"
  },
  "portal-zlote-odbicie": {
-  "label": "✨ Złote Odbicie",
-  "desc": "Złote kości błyszczą w odbiciach portali. Zbieraj szybko, zanim znikną.",
+  "label": "✨ Golden Reflection",
+  "desc": "Golden bones shine in portal reflections. Collect them fast, before they vanish.",
   "tick": 135,
   "obstacles": 4,
   "wrap": true,
@@ -2662,11 +2662,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Złote kości błyszczą w odbiciach portali. Zbieraj szybko, za"
+  "hud": "Golden bones shine in portal reflections. Collect them fast,"
  },
  "portal-stazysta-teleporter": {
-  "label": "🧑‍💻 Stażysta Teleporter",
-  "desc": "Stażysta co chwilę przejmuje sterowanie i wrzuca cię w losowy portal. Powodzenia.",
+  "label": "🧑‍💻 Intern Teleporter",
+  "desc": "The intern keeps taking control and throwing you into a random portal. Good luck.",
   "tick": 150,
   "obstacles": 8,
   "wrap": false,
@@ -2680,11 +2680,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Stażysta co chwilę przejmuje sterowanie i wrzuca cię w losow"
+  "hud": "The intern keeps taking control and throwing you into a rand"
  },
  "portal-kalejdoskop": {
-  "label": "🔮 Kalejdoskop",
-  "desc": "Sześć portali, odwrócone sterowanie i plansza jak kalejdoskop po potrząśnięciu.",
+  "label": "🔮 Kaleidoscope",
+  "desc": "Six portals, reversed controls and a board like a shaken kaleidoscope.",
   "tick": 130,
   "obstacles": 10,
   "wrap": true,
@@ -2698,11 +2698,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Sześć portali, odwrócone sterowanie i plansza jak kalejdosko"
+  "hud": "Six portals, reversed controls and a board like a shaken kal"
  },
  "portal-pekniete-lustro": {
-  "label": "💥 Pęknięte Lustro",
-  "desc": "Pęknięcia to przeszkody, a każde przejście przez portal kurczy węża o segment.",
+  "label": "💥 Cracked Mirror",
+  "desc": "Cracks are obstacles, and every trip through a portal shrinks the snake by a segment.",
   "tick": 160,
   "obstacles": 14,
   "wrap": false,
@@ -2716,11 +2716,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Pęknięcia to przeszkody, a każde przejście przez portal kurc"
+  "hud": "Cracks are obstacles, and every trip through a portal shrink"
  },
  "portal-ciemna-strona": {
-  "label": "🌑 Ciemna Strona Lustra",
-  "desc": "Po ciemnej stronie nie widać prawie nic. Portale są jedynymi latarniami.",
+  "label": "🌑 Dark Side of the Mirror",
+  "desc": "On the dark side you see almost nothing. Portals are the only lighthouses.",
   "tick": 165,
   "obstacles": 10,
   "wrap": false,
@@ -2734,11 +2734,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Po ciemnej stronie nie widać prawie nic. Portale są jedynymi"
+  "hud": "On the dark side you see almost nothing. Portals are the onl"
  },
  "portal-labirynt-portali": {
-  "label": "🌀 Labirynt Portali",
-  "desc": "Osiem portali w labiryncie przeszkód. Mapa w głowie albo zguba w odbiciach.",
+  "label": "🌀 Portal Labyrinth",
+  "desc": "Eight portals in a maze of obstacles. A map in your head or doom in the reflections.",
   "tick": 155,
   "obstacles": 16,
   "wrap": false,
@@ -2752,11 +2752,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Osiem portali w labiryncie przeszkód. Mapa w głowie albo zgu"
+  "hud": "Eight portals in a maze of obstacles. A map in your head or "
  },
  "portal-szybkie-odbicie": {
-  "label": "⚡ Szybkie Odbicie",
-  "desc": "Błyskawiczne tempo i portale na każdym rogu. Refleks albo ściana.",
+  "label": "⚡ Fast Reflection",
+  "desc": "Lightning pace and portals on every corner. Reflexes or a wall.",
   "tick": 95,
   "obstacles": 6,
   "wrap": true,
@@ -2770,11 +2770,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Błyskawiczne tempo i portale na każdym rogu. Refleks albo śc"
+  "hud": "Lightning pace and portals on every corner. Reflexes or a wa"
  },
  "portal-wolne-lustro": {
-  "label": "🐢 Wolne Lustro",
-  "desc": "Powolny, medytacyjny rejs przez portale — ale jeden błąd i lustro pęka.",
+  "label": "🐢 Slow Mirror",
+  "desc": "A slow, meditative cruise through portals — but one mistake and the mirror cracks.",
   "tick": 220,
   "obstacles": 12,
   "wrap": false,
@@ -2788,11 +2788,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Powolny, medytacyjny rejs przez portale — ale jeden błąd i l"
+  "hud": "A slow, meditative cruise through portals — but one mistake "
  },
  "portal-jelen-przez-portal": {
-  "label": "🦌 Jeleń przez Portal",
-  "desc": "Jeleń też umie w portale. Uciekaj przez lustra, zanim poroże cię dopadnie.",
+  "label": "🦌 Deer Through the Portal",
+  "desc": "The deer can use portals too. Escape through mirrors before the antlers catch you.",
   "tick": 140,
   "obstacles": 8,
   "wrap": true,
@@ -2806,11 +2806,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Jeleń też umie w portale. Uciekaj przez lustra, zanim poroże"
+  "hud": "The deer can use portals too. Escape through mirrors before "
  },
  "portal-tarcza-lustrzana": {
-  "label": "🛡️ Tarcza Lustrzana",
-  "desc": "Lustrzana tarcza chroni przed jednym błędem, reszta zależy od twoich skrętów.",
+  "label": "🛡️ Mirror Shield",
+  "desc": "A mirror shield protects you from one mistake; the rest depends on your turns.",
   "tick": 150,
   "obstacles": 12,
   "wrap": false,
@@ -2824,11 +2824,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Lustrzana tarcza chroni przed jednym błędem, reszta zależy o"
+  "hud": "A mirror shield protects you from one mistake; the rest depe"
  },
  "portal-kurczace-odbicie": {
-  "label": "📉 Kurczące Odbicie",
-  "desc": "Każde jabłko daje punkty, ale odbicie kurczy węża. Krótki wąż, wielkie ryzyko.",
+  "label": "📉 Shrinking Reflection",
+  "desc": "Every apple gives points, but the reflection shrinks the snake. Short snake, big risk.",
   "tick": 145,
   "obstacles": 6,
   "wrap": true,
@@ -2842,11 +2842,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Każde jabłko daje punkty, ale odbicie kurczy węża. Krótki wą"
+  "hud": "Every apple gives points, but the reflection shrinks the sna"
  },
  "portal-stazysta-w-lustrze": {
-  "label": "🪞 Stażysta w Lustrze",
-  "desc": "Stażysta steruje twoim odbiciem i myli lewo z prawem. Dwie głowy, zero porozumienia.",
+  "label": "🪞 Intern in the Mirror",
+  "desc": "The intern steers your reflection and confuses left with right. Two heads, zero understanding.",
   "tick": 160,
   "obstacles": 8,
   "wrap": false,
@@ -2860,11 +2860,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Stażysta steruje twoim odbiciem i myli lewo z prawem. Dwie g"
+  "hud": "The intern steers your reflection and confuses left with rig"
  },
  "portal-ostateczne-lustro": {
-  "label": "👑 Ostateczne Lustro",
-  "desc": "Finał: mgła, jeleń, stażysta, odwrócenie i dziesięć portali. Tylko mistrz odbić przeżyje.",
+  "label": "👑 The Ultimate Mirror",
+  "desc": "Finale: fog, deer, intern, reversal and ten portals. Only a master of reflections survives.",
   "tick": 120,
   "obstacles": 18,
   "wrap": true,
@@ -2878,11 +2878,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Finał: mgła, jeleń, stażysta, odwrócenie i dziesięć portali."
+  "hud": "Finale: fog, deer, intern, reversal and ten portals. Only a "
  },
  "bone-golden-ribcage": {
-  "label": "🦴 Złota Klatka Żebrowa",
-  "desc": "Złote żebra zamykają arenę, a każde jabłko błyszczy jak skarb.",
+  "label": "🦴 Golden Ribcage",
+  "desc": "Golden ribs close the arena, and every apple shines like treasure.",
   "tick": 110,
   "obstacles": 18,
   "wrap": false,
@@ -2896,11 +2896,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Złote żebra zamykają arenę, a każde jabłko błyszczy jak skar"
+  "hud": "Golden ribs close the arena, and every apple shines like tre"
  },
  "bone-buried-treasure": {
-  "label": "💰 Zakopany Skarb",
-  "desc": "Kop w mgle między kośćmi i szukaj złotych monet.",
+  "label": "💰 Buried Treasure",
+  "desc": "Dig in the fog between bones and hunt for golden coins.",
   "tick": 140,
   "obstacles": 12,
   "wrap": true,
@@ -2914,11 +2914,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Kop w mgle między kośćmi i szukaj złotych monet."
+  "hud": "Dig in the fog between bones and hunt for golden coins."
  },
  "bone-dragon-hoard": {
-  "label": "🐉 Skarbiec Smoka",
-  "desc": "Szybki slalom przez kości smoka po jego złoto.",
+  "label": "🐉 Dragon's Hoard",
+  "desc": "A fast slalom through dragon bones for its gold.",
   "tick": 80,
   "obstacles": 24,
   "wrap": false,
@@ -2932,11 +2932,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Szybki slalom przez kości smoka po jego złoto."
+  "hud": "A fast slalom through dragon bones for its gold."
  },
  "bone-pirate-curse": {
-  "label": "🏴‍☠️ Klątwa Pirata",
-  "desc": "Odwrócone sterowanie i przeklęte złoto piratów.",
+  "label": "🏴‍☠️ Pirate's Curse",
+  "desc": "Reversed controls and cursed pirate gold.",
   "tick": 120,
   "obstacles": 14,
   "wrap": true,
@@ -2950,11 +2950,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Odwrócone sterowanie i przeklęte złoto piratów."
+  "hud": "Reversed controls and cursed pirate gold."
  },
  "bone-gold-rush": {
-  "label": "⛏️ Gorączka Złota",
-  "desc": "Bardzo szybka gorączka: dużo złota, mało czasu na myślenie.",
+  "label": "⛏️ Gold Rush",
+  "desc": "A very fast fever: lots of gold, little time to think.",
   "tick": 65,
   "obstacles": 8,
   "wrap": true,
@@ -2968,11 +2968,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Bardzo szybka gorączka: dużo złota, mało czasu na myślenie."
+  "hud": "A very fast fever: lots of gold, little time to think."
  },
  "bone-skeleton-king": {
-  "label": "👑 Król Szkieletów",
-  "desc": "Królewska korona ze złota czeka za ścianą kości.",
+  "label": "👑 Skeleton King",
+  "desc": "A royal crown of gold waits behind a wall of bones.",
   "tick": 100,
   "obstacles": 28,
   "wrap": false,
@@ -2986,11 +2986,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Królewska korona ze złota czeka za ścianą kości."
+  "hud": "A royal crown of gold waits behind a wall of bones."
  },
  "bone-ancient-tomb": {
-  "label": "🏺 Starożytny Grobowiec",
-  "desc": "Ciemny grobowiec pełen złotych artefaktów i pułapek.",
+  "label": "🏺 Ancient Tomb",
+  "desc": "A dark tomb full of golden artifacts and traps.",
   "tick": 130,
   "obstacles": 20,
   "wrap": false,
@@ -3004,11 +3004,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Ciemny grobowiec pełen złotych artefaktów i pułapek."
+  "hud": "A dark tomb full of golden artifacts and traps."
  },
  "bone-golden-deer": {
-  "label": "🦌 Złoty Jeleń",
-  "desc": "Goń złotego jelenia między białymi kośćmi.",
+  "label": "🦌 Golden Deer",
+  "desc": "Chase the golden deer between white bones.",
   "tick": 90,
   "obstacles": 10,
   "wrap": true,
@@ -3022,11 +3022,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Goń złotego jelenia między białymi kośćmi."
+  "hud": "Chase the golden deer between white bones."
  },
  "bone-marrow-mine": {
-  "label": "🪙 Kopalnia Szpiku",
-  "desc": "Wydobywaj złoty szpik z głębokich kości.",
+  "label": "🪙 Marrow Mine",
+  "desc": "Mine golden marrow from deep bones.",
   "tick": 115,
   "obstacles": 16,
   "wrap": true,
@@ -3040,11 +3040,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Wydobywaj złoty szpik z głębokich kości."
+  "hud": "Mine golden marrow from deep bones."
  },
  "bone-pharaohs-bones": {
-  "label": "🔱 Kości Faraona",
-  "desc": "Faraon nie odda złota bez walki z własnym cieniem.",
+  "label": "🔱 Pharaoh's Bones",
+  "desc": "The pharaoh will not give up his gold without a fight with your own shadow.",
   "tick": 95,
   "obstacles": 22,
   "wrap": false,
@@ -3058,11 +3058,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Faraon nie odda złota bez walki z własnym cieniem."
+  "hud": "The pharaoh will not give up his gold without a fight with y"
  },
  "bone-gilded-spine": {
-  "label": "✨ Pozłacany Kręgosłup",
-  "desc": "Pozłacane kręgi prowadzą przez portalowy labirynt.",
+  "label": "✨ Gilded Spine",
+  "desc": "Gilded vertebrae lead through a portal maze.",
   "tick": 105,
   "obstacles": 18,
   "wrap": true,
@@ -3076,11 +3076,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Pozłacane kręgi prowadzą przez portalowy labirynt."
+  "hud": "Gilded vertebrae lead through a portal maze."
  },
  "bone-ossuary-vault": {
-  "label": "🗝️ Skarbiec Kostnicy",
-  "desc": "Kostnica strzeże skarbca — duch przejdzie przez kości.",
+  "label": "🗝️ Ossuary Vault",
+  "desc": "The ossuary guards the vault — a ghost will pass through the bones.",
   "tick": 125,
   "obstacles": 26,
   "wrap": false,
@@ -3094,11 +3094,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Kostnica strzeże skarbca — duch przejdzie przez kości."
+  "hud": "The ossuary guards the vault — a ghost will pass through the"
  },
  "bone-gold-tooth": {
-  "label": "🦷 Złoty Ząb",
-  "desc": "Jeden złoty ząb wart jest więcej niż cała szczęka.",
+  "label": "🦷 Gold Tooth",
+  "desc": "One gold tooth is worth more than a whole jaw.",
   "tick": 85,
   "obstacles": 12,
   "wrap": true,
@@ -3112,11 +3112,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Jeden złoty ząb wart jest więcej niż cała szczęka."
+  "hud": "One gold tooth is worth more than a whole jaw."
  },
  "bone-sun-bleached": {
-  "label": "☀️ Wybielone Słońcem",
-  "desc": "Białe kości na pustyni i złoto topniejące w słońcu.",
+  "label": "☀️ Sun-Bleached",
+  "desc": "White bones in the desert and gold melting in the sun.",
   "tick": 135,
   "obstacles": 6,
   "wrap": true,
@@ -3130,11 +3130,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Białe kości na pustyni i złoto topniejące w słońcu."
+  "hud": "White bones in the desert and gold melting in the sun."
  },
  "bone-royal-crypt": {
-  "label": "⚰️ Królewska Krypta",
-  "desc": "Krypta pełna złota, tarcz i bardzo ciasnych korytarzy.",
+  "label": "⚰️ Royal Crypt",
+  "desc": "A crypt full of gold, shields and very tight corridors.",
   "tick": 110,
   "obstacles": 30,
   "wrap": false,
@@ -3148,11 +3148,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Krypta pełna złota, tarcz i bardzo ciasnych korytarzy."
+  "hud": "A crypt full of gold, shields and very tight corridors."
  },
  "bone-alchemist": {
-  "label": "⚗️ Kości Alchemika",
-  "desc": "Alchemik zamienił kości w złoto, ale sterowanie w chaos.",
+  "label": "⚗️ Alchemist's Bones",
+  "desc": "The alchemist turned bones into gold, but controls into chaos.",
   "tick": 100,
   "obstacles": 14,
   "wrap": true,
@@ -3166,11 +3166,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Alchemik zamienił kości w złoto, ale sterowanie w chaos."
+  "hud": "The alchemist turned bones into gold, but controls into chao"
  },
  "bone-golden-antlers": {
-  "label": "🫎 Złote Poroże",
-  "desc": "Jelenie ze złotym porożem uciekają przez mgłę.",
+  "label": "🫎 Golden Antlers",
+  "desc": "Deer with golden antlers flee through the fog.",
   "tick": 75,
   "obstacles": 10,
   "wrap": true,
@@ -3184,11 +3184,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Jelenie ze złotym porożem uciekają przez mgłę."
+  "hud": "Deer with golden antlers flee through the fog."
  },
  "bone-dust-and-gold": {
-  "label": "🌪️ Proch i Złoto",
-  "desc": "Wąż kurczy się w proch, lecz złoto mnoży wynik.",
+  "label": "🌪️ Dust and Gold",
+  "desc": "The snake crumbles to dust, but gold multiplies your score.",
   "tick": 90,
   "obstacles": 16,
   "wrap": true,
@@ -3202,11 +3202,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Wąż kurczy się w proch, lecz złoto mnoży wynik."
+  "hud": "The snake crumbles to dust, but gold multiplies your score."
  },
  "bone-intern-excavation": {
-  "label": "🦺 Wykopaliska Stażysty",
-  "desc": "Stażysta kopie kości i znajduje podejrzanie dużo złota.",
+  "label": "🦺 Intern Excavation",
+  "desc": "The intern digs up bones and finds suspiciously much gold.",
   "tick": 145,
   "obstacles": 8,
   "wrap": true,
@@ -3220,11 +3220,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Stażysta kopie kości i znajduje podejrzanie dużo złota."
+  "hud": "The intern digs up bones and finds suspiciously much gold."
  },
  "bone-midas-touch": {
-  "label": "👆 Dotyk Midasa",
-  "desc": "Wszystko zamienia się w złoto — nawet przeszkody bolą bardziej.",
+  "label": "👆 Midas Touch",
+  "desc": "Everything turns to gold — even the obstacles hurt more.",
   "tick": 70,
   "obstacles": 20,
   "wrap": false,
@@ -3238,11 +3238,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Wszystko zamienia się w złoto — nawet przeszkody bolą bardzi"
+  "hud": "Everything turns to gold — even the obstacles hurt more."
  },
  "xmas-choinka": {
-  "label": "🎄 Choinka Puppygirl",
-  "desc": "Ubierz choinkę ogonem, zbieraj bombki i nie wpadaj w prezenty pod drzewkiem.",
+  "label": "🎄 Puppygirl Christmas Tree",
+  "desc": "Decorate the tree with your tail, collect baubles and do not crash into the presents under it.",
   "tick": 140,
   "obstacles": 12,
   "wrap": false,
@@ -3256,11 +3256,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Ubierz choinkę ogonem, zbieraj bombki i nie wpadaj w prezent"
+  "hud": "Decorate the tree with your tail, collect baubles and do not"
  },
  "xmas-renifery": {
-  "label": "🦌 Sanie Reniferów",
-  "desc": "Renifery pędzą po planszy, trzymaj się sań Mikołaja i łap złote dzwonki.",
+  "label": "🦌 Reindeer Sleigh",
+  "desc": "Reindeer race across the board; hold on to Santa's sleigh and catch golden bells.",
   "tick": 90,
   "obstacles": 6,
   "wrap": true,
@@ -3274,11 +3274,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Renifery pędzą po planszy, trzymaj się sań Mikołaja i łap zł"
+  "hud": "Reindeer race across the board; hold on to Santa's sleigh an"
  },
  "xmas-pierniki": {
-  "label": "🍪 Piernikowa Puppygirl",
-  "desc": "Słodkie pierniki rosną szybko, a lukier ślizga ogon jak po lodzie.",
+  "label": "🍪 Gingerbread Puppygirl",
+  "desc": "Sweet gingerbread grows fast, and icing makes your tail slide like on ice.",
   "tick": 160,
   "obstacles": 8,
   "wrap": false,
@@ -3292,11 +3292,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": true,
-  "hud": "Słodkie pierniki rosną szybko, a lukier ślizga ogon jak po l"
+  "hud": "Sweet gingerbread grows fast, and icing makes your tail slid"
  },
  "xmas-snieg": {
-  "label": "❄️ Śnieżyca w Kojcu",
-  "desc": "Mgła śnieżna zasłania planszę, uszy puppygirl wskazują drogę do prezentów.",
+  "label": "❄️ Blizzard in the Kennel",
+  "desc": "Snow fog covers the board; puppygirl ears point the way to the presents.",
   "tick": 150,
   "obstacles": 10,
   "wrap": true,
@@ -3310,11 +3310,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Mgła śnieżna zasłania planszę, uszy puppygirl wskazują drogę"
+  "hud": "Snow fog covers the board; puppygirl ears point the way to t"
  },
  "xmas-mikolaj": {
-  "label": "🎅 Mikołaj Duchem",
-  "desc": "Przenikaj przez kominy jak duch Mikołaja, ale uważaj na odwrócone sterowanie.",
+  "label": "🎅 Ghost Santa",
+  "desc": "Pass through chimneys like Santa's ghost, but watch out for reversed controls.",
   "tick": 120,
   "obstacles": 20,
   "wrap": false,
@@ -3328,11 +3328,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": false,
-  "hud": "Przenikaj przez kominy jak duch Mikołaja, ale uważaj na odwr"
+  "hud": "Pass through chimneys like Santa's ghost, but watch out for "
  },
  "xmas-wigilia": {
-  "label": "🍽️ Wigilia Puppygirl",
-  "desc": "12 potraw na stole, każdy kęs wydłuża ogon, stażysta podaje kompot.",
+  "label": "🍽️ Puppygirl Christmas Eve",
+  "desc": "12 dishes on the table, every bite lengthens your tail, the intern serves compote.",
   "tick": 180,
   "obstacles": 12,
   "wrap": false,
@@ -3346,11 +3346,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "12 potraw na stole, każdy kęs wydłuża ogon, stażysta podaje "
+  "hud": "12 dishes on the table, every bite lengthens your tail, the "
  },
  "xmas-koleda": {
-  "label": "🎵 Kolęda Portalowa",
-  "desc": "Kolędnicy teleportują cię między domami, śpiewaj i zbieraj gwiazdki.",
+  "label": "🎵 Portal Carol",
+  "desc": "Carolers teleport you between houses; sing and collect little stars.",
   "tick": 110,
   "obstacles": 5,
   "wrap": true,
@@ -3364,11 +3364,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Kolędnicy teleportują cię między domami, śpiewaj i zbieraj g"
+  "hud": "Carolers teleport you between houses; sing and collect littl"
  },
  "xmas-swiatelka": {
-  "label": "✨ Światełka Neonowe",
-  "desc": "Szybkie światełka choinkowe migoczą, złote bombki warte pięć razy więcej.",
+  "label": "✨ Neon Christmas Lights",
+  "desc": "Fast Christmas lights twinkle; golden baubles are worth five times more.",
   "tick": 70,
   "obstacles": 4,
   "wrap": true,
@@ -3382,11 +3382,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Szybkie światełka choinkowe migoczą, złote bombki warte pięć"
+  "hud": "Fast Christmas lights twinkle; golden baubles are worth five"
  },
  "xmas-grinch": {
-  "label": "💚 Grinch Kradnie Prezenty",
-  "desc": "Grinch goni puppygirl, tarcza z piernika chroni przed kradzieżą ogona.",
+  "label": "💚 Grinch Steals the Presents",
+  "desc": "The Grinch chases the puppygirl; a gingerbread shield protects against tail theft.",
   "tick": 100,
   "obstacles": 15,
   "wrap": false,
@@ -3400,11 +3400,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Grinch goni puppygirl, tarcza z piernika chroni przed kradzi"
+  "hud": "The Grinch chases the puppygirl; a gingerbread shield protec"
  },
  "xmas-lodowisko": {
-  "label": "⛸️ Lodowisko Puppygirl",
-  "desc": "Śliska tafla, zawijana plansza i renifery ślizgające się w kółko.",
+  "label": "⛸️ Puppygirl Ice Rink",
+  "desc": "A slippery surface, a wrapping board and reindeer sliding in circles.",
   "tick": 85,
   "obstacles": 0,
   "wrap": true,
@@ -3418,11 +3418,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": false,
   "intern": true,
-  "hud": "Śliska tafla, zawijana plansza i renifery ślizgające się w k"
+  "hud": "A slippery surface, a wrapping board and reindeer sliding in"
  },
  "xmas-gwiazda": {
-  "label": "⭐ Pierwsza Gwiazdka",
-  "desc": "Czekaj na gwiazdkę w ciemności, mgła i portale prowadzą do stajenki.",
+  "label": "⭐ First Star",
+  "desc": "Wait for the first star in the darkness; fog and portals lead to the stable.",
   "tick": 170,
   "obstacles": 9,
   "wrap": false,
@@ -3436,11 +3436,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Czekaj na gwiazdkę w ciemności, mgła i portale prowadzą do s"
+  "hud": "Wait for the first star in the darkness; fog and portals lea"
  },
  "xmas-prezenty": {
-  "label": "🎁 Fabryka Prezentów",
-  "desc": "Stażysta pakuje prezenty, taśma przyspiesza, a ogon rośnie jak wstążka.",
+  "label": "🎁 Present Factory",
+  "desc": "The intern wraps presents, the conveyor speeds up, and your tail grows like ribbon.",
   "tick": 95,
   "obstacles": 18,
   "wrap": true,
@@ -3454,11 +3454,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Stażysta pakuje prezenty, taśma przyspiesza, a ogon rośnie j"
+  "hud": "The intern wraps presents, the conveyor speeds up, and your "
  },
  "xmas-bombki": {
-  "label": "🔴 Bombki Wybuchowe",
-  "desc": "Kruche bombki to przeszkody, duch puppygirl przechodzi między gałązkami.",
+  "label": "🔴 Explosive Baubles",
+  "desc": "Fragile baubles are obstacles; the puppygirl ghost slips between the branches.",
   "tick": 130,
   "obstacles": 25,
   "wrap": false,
@@ -3472,11 +3472,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": false,
-  "hud": "Kruche bombki to przeszkody, duch puppygirl przechodzi międz"
+  "hud": "Fragile baubles are obstacles; the puppygirl ghost slips bet"
  },
  "xmas-kakao": {
-  "label": "☕ Kakao z Piankami",
-  "desc": "Ciepłe kakao spowalnia czas, pianki skracają ogon i dają tarczę.",
+  "label": "☕ Cocoa With Marshmallows",
+  "desc": "Warm cocoa slows time; marshmallows shorten your tail and grant a shield.",
   "tick": 200,
   "obstacles": 3,
   "wrap": true,
@@ -3490,11 +3490,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Ciepłe kakao spowalnia czas, pianki skracają ogon i dają tar"
+  "hud": "Warm cocoa slows time; marshmallows shorten your tail and gr"
  },
  "xmas-sylwester": {
-  "label": "🎆 Sylwester Puppygirl",
-  "desc": "Fajerwerki, szybkie tempo i złote confetti dla najwytrwalszej puppygirl.",
+  "label": "🎆 Puppygirl New Year's Eve",
+  "desc": "Fireworks, fast pace and golden confetti for the most persistent puppygirl.",
   "tick": 60,
   "obstacles": 7,
   "wrap": true,
@@ -3508,11 +3508,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Fajerwerki, szybkie tempo i złote confetti dla najwytrwalsze"
+  "hud": "Fireworks, fast pace and golden confetti for the most persis"
  },
  "xmas-baltyk": {
-  "label": "🌊 Bałtyk Zimą",
-  "desc": "Zamarznięty Bałtyk, mgła znad morza i renifery na krze lodowej.",
+  "label": "🌊 Baltic Sea in Winter",
+  "desc": "The frozen Baltic, fog from the sea and reindeer on an ice floe.",
   "tick": 145,
   "obstacles": 11,
   "wrap": true,
@@ -3526,11 +3526,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": false,
-  "hud": "Zamarznięty Bałtyk, mgła znad morza i renifery na krze lodow"
+  "hud": "The frozen Baltic, fog from the sea and reindeer on an ice f"
  },
  "xmas-uszy": {
-  "label": "🎀 Uszy z Kokardą",
-  "desc": "Kokarda na uszach puppygirl świeci w ciemności i otwiera portale.",
+  "label": "🎀 Ears With a Bow",
+  "desc": "The bow on the puppygirl's ears glows in the dark and opens portals.",
   "tick": 115,
   "obstacles": 6,
   "wrap": false,
@@ -3544,11 +3544,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Kokarda na uszach puppygirl świeci w ciemności i otwiera por"
+  "hud": "The bow on the puppygirl's ears glows in the dark and opens "
  },
  "xmas-dzwonki": {
-  "label": "🔔 Dzwonki Sań",
-  "desc": "Dźwięk dzwonków odwraca sterowanie, podążaj za reniferami Mikołaja.",
+  "label": "🔔 Sleigh Bells",
+  "desc": "The sound of bells reverses your controls; follow Santa's reindeer.",
   "tick": 105,
   "obstacles": 8,
   "wrap": true,
@@ -3562,11 +3562,11 @@ export const SWARM_MODES={
   "golden": true,
   "shield": false,
   "intern": false,
-  "hud": "Dźwięk dzwonków odwraca sterowanie, podążaj za reniferami Mi"
+  "hud": "The sound of bells reverses your controls; follow Santa's re"
  },
  "xmas-sniezka": {
-  "label": "☃️ Bitwa na Śnieżki",
-  "desc": "Bałwany rzucają śnieżkami, tarcza i duch ratują ogon puppygirl.",
+  "label": "☃️ Snowball Fight",
+  "desc": "Snowmen throw snowballs; a shield and ghosting save the puppygirl's tail.",
   "tick": 125,
   "obstacles": 16,
   "wrap": false,
@@ -3580,11 +3580,11 @@ export const SWARM_MODES={
   "golden": false,
   "shield": true,
   "intern": true,
-  "hud": "Bałwany rzucają śnieżkami, tarcza i duch ratują ogon puppygi"
+  "hud": "Snowmen throw snowballs; a shield and ghosting save the pupp"
  },
  "xmas-final": {
-  "label": "👑 Finał Świąt Puppygirl",
-  "desc": "Wszystko naraz: renifery, portale, mgła, złoto i stażysta w czapce Mikołaja.",
+  "label": "👑 Puppygirl Christmas Final",
+  "desc": "Everything at once: reindeer, portals, fog, gold and the intern in a Santa hat.",
   "tick": 80,
   "obstacles": 14,
   "wrap": true,
@@ -3598,6 +3598,6 @@ export const SWARM_MODES={
   "golden": true,
   "shield": true,
   "intern": true,
-  "hud": "Wszystko naraz: renifery, portale, mgła, złoto i stażysta w "
+  "hud": "Everything at once: reindeer, portals, fog, gold and the int"
  }
 };
