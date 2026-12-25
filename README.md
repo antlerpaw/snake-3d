@@ -55,7 +55,7 @@ Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) —
 | **T** | Toggle A\* autopilot |
 | **C** | Cycle camera (orbit / top / follow / cinematic) |
 | **M** | Mute / unmute sound |
-| **B** or 🐞 button | Report a bug to the DAO bug inbox |
+| **B** or 🐞 button | Report a bug in-game, sent in one tap with a screenshot, no account needed |
 | 🔎 search in the menu | Search all 7,007 handcrafted modes by name, ID or description |
 | `?mode=<id>` · `?daily=1` | Deep-link a mode or the daily challenge |
 
@@ -64,6 +64,7 @@ Old mode links keep working: renamed IDs resolve through
 
 ## News 2026-12-25 🎄
 
+- 🐞 **Bug reporting that actually sends**: player report said the Snake ladybug was just a link to GitHub issues and still did not work, so it now copies the Puppygirl pattern for real. Tap 🐞 or press **B**, pick a category, describe the bug, and the game itself sends the report in one tap to the herd inbox via the FormSubmit relay, no GitHub account and no mail app. A screenshot is captured the moment you tap report, stamped with mode, score and time, previewed in the form and attached to the send, with download, copy image, copy report and share fallbacks. Mode, URL, HUD, screen size, browser and recent errors ride along automatically. The DAO bug inbox at https://github.com/antlerpaw/bug-reports stays as a fallback link only.
 - 📚 **Browse all modes**: the mode menu is now paginated at 24 modes per page with Prev/Next, a page counter with the total mode count, jump to page, and filters for featured, handcrafted packs and special modes, so every one of the 7,007 handcrafted modes is reachable by browsing without knowing its name. Only the current page renders, so phones stay fast and PLAY stays sticky and visible. Random Handcrafted Mode and a deterministic Mode of the Day sit near the top, search and `?mode=` links work as before.
 - 📱 **Mobile menu fix plus ladybug bug reporting** - player report said nothing was visible on phones: the menu rendered about 327 mode buttons and PLAY sat below the grid inside the scroll. The menu now shows only featured modes up front (a deep-linked mode gets its own selected button), every one of the 7,007 handcrafted modes stays reachable through search and `?mode=` links, PLAY sits above the mode list and sticks while scrolling, the card scrolls inside 92dvh with touch panning, and HUD and controls shrink and move clear of the touch buttons on small screens. New `bug-report.js` copies the Puppygirl ladybug pattern: tap 🐞 or press **B**, describe the bug, and send it to the DAO bug inbox at https://github.com/antlerpaw/bug-reports with mode, HUD, screen, browser and recent errors attached, plus copy and share fallbacks.
 - 🍄 **Handcrafted pack 021: +120 individually authored modes by cwel (7,007 / 100,000)** - glassblowing studio, fire lookout tower, cinema projection booth, mushroom tunnels, fish market dawn, tailor shop, stone quarry, bathhouse, toy hospital, paper mill, ski patrol hut and puppygirl errands in `packs/handcrafted-021.js`, every entry explicit with its own name, description and mechanics (no template expansion, no runtime generation; generated modes still do not count). Catalog regenerated. Play e.g. https://antlerpaw.github.io/snake-3d/?mode=hc-006381-first-gather-on-the-pipe
