@@ -178,3 +178,49 @@ export function stampedeLane(tick, N = 16) {
 export function bossDeerSurvived(tick) {
   return tick >= 200;
 }
+
+// --- Swarm rounds: czlowiek said swarm the fuck out of this. ---
+export const MODES_SWARM = [
+  { id: "nebula", name: "Nebula", desc: "Bones drift like stars toward the nearest gravity well.", tickMod: 5, intensity: 1 },
+  { id: "volcano", name: "Volcano", desc: "Lava tiles erupt every 40 ticks; the floor is briefly honest.", tickMod: 6, intensity: 2 },
+  { id: "tide", name: "Tide", desc: "Water rises from the bottom, shrinking safe rows each cycle.", tickMod: 7, intensity: 3 },
+  { id: "aurora", name: "Aurora", desc: "Colors cycle and only matching-color bones score double.", tickMod: 8, intensity: 4 },
+  { id: "monsoon", name: "Monsoon", desc: "Rain pushes the snake sideways every 6 ticks.", tickMod: 9, intensity: 5 },
+  { id: "desert", name: "Desert", desc: "Heat drains score unless you keep eating.", tickMod: 10, intensity: 1 },
+  { id: "glacier", name: "Glacier", desc: "Ice expands from corners, one ring per bone.", tickMod: 11, intensity: 2 },
+  { id: "jungle", name: "Jungle", desc: "Vines grow walls that rot away after 50 ticks.", tickMod: 12, intensity: 3 },
+  { id: "cave", name: "Cave", desc: "Darkness with sonar pings revealing bones briefly.", tickMod: 13, intensity: 4 },
+  { id: "reef", name: "Reef", desc: "Currents rotate the board's drift direction.", tickMod: 14, intensity: 5 },
+  { id: "storm", name: "Storm", desc: "Lightning strikes random rows with a 5-tick warning.", tickMod: 15, intensity: 1 },
+  { id: "eclipse-swarm", name: "Eclipse swarm", desc: "Dark phases get longer every cycle.", tickMod: 16, intensity: 2 },
+  { id: "meteor", name: "Meteor", desc: "Meteors land as temporary walls.", tickMod: 17, intensity: 3 },
+  { id: "bloom", name: "Bloom", desc: "Flowers bloom into bonus bones, then wilt.", tickMod: 18, intensity: 4 },
+  { id: "frostbite", name: "Frostbite", desc: "Speed drops unless you eat warm bones.", tickMod: 19, intensity: 5 },
+  { id: "wildfire", name: "Wildfire", desc: "Fire spreads across tiles behind you.", tickMod: 20, intensity: 1 },
+  { id: "quicksand", name: "Quicksand", desc: "Slow tiles sink you if you linger.", tickMod: 21, intensity: 2 },
+  { id: "rapids", name: "Rapids", desc: "River lanes carry the snake downstream.", tickMod: 5, intensity: 3 },
+  { id: "summit", name: "Summit", desc: "Altitude rises; controls get heavier each bone.", tickMod: 6, intensity: 4 },
+  { id: "abyss", name: "Abyss", desc: "The center is a pit that grows with score.", tickMod: 7, intensity: 5 },
+  { id: "harvest", name: "Harvest", desc: "Seasonal bones worth triple for 30 ticks.", tickMod: 8, intensity: 1 },
+  { id: "migration", name: "Migration", desc: "Deer lanes sweep the board in formation.", tickMod: 9, intensity: 2 },
+  { id: "rut", name: "Rut", desc: "Deer charge lanes telegraphed by antler marks.", tickMod: 10, intensity: 3 },
+  { id: "fawn", name: "Fawn", desc: "A fawn follows you; protect it from walls.", tickMod: 11, intensity: 4 },
+  { id: "pack", name: "Pack", desc: "Puppygirls herd bones toward you, badly.", tickMod: 12, intensity: 5 },
+  { id: "den", name: "Den", desc: "Return bones to the den to bank points.", tickMod: 13, intensity: 1 },
+  { id: "trail", name: "Trail", desc: "Your scent trail attracts deer opponents.", tickMod: 14, intensity: 2 },
+  { id: "antler-rain", name: "Antler rain", desc: "Antlers fall as spikes with shadows first.", tickMod: 15, intensity: 3 },
+  { id: "moonlight", name: "Moonlight", desc: "Only moonlit tiles are safe at night phase.", tickMod: 16, intensity: 4 },
+  { id: "dawn", name: "Dawn", desc: "Sunrise expands safe light from the east.", tickMod: 17, intensity: 5 },
+  { id: "dusk", name: "Dusk", desc: "Sunset shrinks safe light from the west.", tickMod: 18, intensity: 1 },
+  { id: "solstice", name: "Solstice", desc: "Longest day: double speed, double score.", tickMod: 19, intensity: 2 },
+  { id: "equinox", name: "Equinox", desc: "Balance: every bone flips day and night.", tickMod: 20, intensity: 3 },
+  { id: "comet", name: "Comet", desc: "A comet bone streaks across; catch the tail.", tickMod: 21, intensity: 4 },
+  { id: "orbit", name: "Orbit", desc: "Bones orbit the center; time your intercept.", tickMod: 5, intensity: 5 },
+  { id: "gravity-well", name: "Gravity well", desc: "A well bends your turns toward it.", tickMod: 6, intensity: 1 },
+  { id: "wormhole", name: "Wormhole", desc: "Paired holes relocate you and flip direction.", tickMod: 7, intensity: 2 },
+  { id: "timeslip", name: "Timeslip", desc: "Every 50 ticks you replay your last 10 moves.", tickMod: 8, intensity: 3 },
+  { id: "echo-chamber", name: "Echo chamber", desc: "Two echo snakes from different delays.", tickMod: 9, intensity: 4 },
+  { id: "mirror-maze", name: "Mirror maze", desc: "A mirrored snake moves opposite; both can die.", tickMod: 10, intensity: 5 },
+];
+export function swarmModeActive(mode, tick) { return tick % mode.tickMod === 0; }
+export function swarmIntensity(mode, score) { return mode.intensity + Math.floor(score / 10); }
