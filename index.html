@@ -81,8 +81,8 @@
 <div id="overlay"><div class="card">
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Eat apples, grow long, don't bite your tail.<br>Controls: WASD / arrows / swipe / buttons. P pause, tap R restart, <b>hold R to rewind time</b>, T autopilot.</p>
-  <input id="modesearch" placeholder="🔎 Search 3,686,907 modes… try: ludicrous laser boss mirror">
-  <p id="infinfo">♾️ <b>Infinite Engine:</b> 507 handcrafted + 3,686,400 generated modes. Search by mechanics, or roll one: <button id="infbtn" type="button">🎲 Random Infinite Mode</button></p>
+  <input id="modesearch" placeholder="🔎 Search handcrafted modes…">
+  <p id="infinfo">🖐️ <b>Handcrafted modes:</b> <span id="handcount"></span> / 100,000 target. Legacy generated modes remain playable by old links but do not count. <button id="infbtn" type="button">🎲 Random Handcrafted Mode</button></p>
   <div class="modes" id="infresults" style="display:none"></div>
   <div class="modes" id="modes">
     <button data-mode="classic" class="sel">🌿 Classic</button>
@@ -152,10 +152,11 @@ import {BATCH_D_MODES} from './modes-batch-d.js';
 import {BATCH_E_MODES} from './modes-batch-e.js';
 import {resolveMode} from './modes-aliases.js';
 import {INFINITE_COUNT,isInfiniteId,infiniteModeById,randomInfiniteId,searchInfinite} from './modes-infinite.js';
+import {HANDCRAFTED_MODES,HANDCRAFTED_TARGET} from './modes-handcrafted.js';
 import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
 import {SKINS,THEMES,SAVE_KEY,PENDING_LOAD_KEY,validateSave} from './snake-save.js';
 import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
-const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES,...BATCH_C_MODES,...BATCH_E_MODES,...BATCH_D_MODES};
+const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES,...BATCH_C_MODES,...BATCH_E_MODES,...BATCH_D_MODES,...HANDCRAFTED_MODES};
 let infCache={id:null,cfg:null};
 const cfg=()=>EXTRA[mode]||(isInfiniteId(mode)?(infCache.id===mode?infCache.cfg:(infCache={id:mode,cfg:infiniteModeById(mode)}).cfg):{});
 import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,MODES_ROUND_FOUR,MODES_ROUND_FIVE,MODES_SWARM,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
@@ -455,7 +456,7 @@ const LOCAL_DESC={classic:'Classic Snake 3D: eat apples, grow, avoid walls and y
 for(const[k,v]of Object.entries(EXTRA))LOCAL_DESC[k]=v.desc;
 for(const d of [...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM])if(!LOCAL_DESC[d.id])LOCAL_DESC[d.id]=d.desc;
 const HAND_MODE_COUNT=Object.keys(MODES).length;
-const TOTAL_MODE_COUNT=HAND_MODE_COUNT+INFINITE_COUNT;
+const TOTAL_MODE_COUNT=HAND_MODE_COUNT; // legacy generated modes do NOT count toward the handcrafted target
 function registerMode(m){if(isInfiniteId(m)&&!MODES[m]){const c=infiniteModeById(m);MODES[m]=c.label;LOCAL_DESC[m]=c.desc}return m}
 function toast(s){const t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast._h);toast._h=setTimeout(()=>t.style.opacity=0,1300)}
 function occupied(c,ignoreAi){
@@ -1033,20 +1034,20 @@ async function shareScore(){
     else{await navigator.clipboard.writeText(text);toast('📋 Score copied — paste it anywhere!')}
   }catch(e){ if(e&&e.name!=='AbortError')toast('📤 Share failed: '+e.message) }
 }
-for(const[k,v]of Object.entries(EXTRA)){const b=document.createElement('button');b.dataset.mode=k;b.textContent=v.label;$('modes').appendChild(b)}
+for(const[k,v]of Object.entries(EXTRA).slice(0,300)){const b=document.createElement('button');b.dataset.mode=k;b.textContent=v.label;$('modes').appendChild(b)}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
 let searchTimer=null;
 $('modesearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();
   document.querySelectorAll('#modes [data-mode]').forEach(b=>b.style.display=!q||b.textContent.toLowerCase().includes(q)||b.dataset.mode.includes(q)?'':'none');
   clearTimeout(searchTimer);
   searchTimer=setTimeout(()=>{const box=$('infresults');box.innerHTML='';
-    const hits=q.length>=2?searchInfinite(q,48):[];
+    const hits=q.length>=2?Object.entries(MODES).filter(([id,label])=>label.toLowerCase().includes(q)||id.includes(q)||(LOCAL_DESC[id]||'').toLowerCase().includes(q)).slice(0,96):[];
     box.style.display=hits.length?'grid':'none';
-    for(const hit of hits){const b=document.createElement('button');b.dataset.mode=hit.id;
-      b.textContent=hit.label;b.title=hit.desc+' ('+hit.id+')';
-      if(hit.id===mode)b.classList.add('sel');
-      b.addEventListener('click',()=>selectMode(hit.id));box.appendChild(b)}},160)});
-$('infbtn').addEventListener('click',()=>selectMode(randomInfiniteId()));
+    for(const [id,label] of hits){const b=document.createElement('button');b.dataset.mode=id;
+      b.textContent=label;b.title=(LOCAL_DESC[id]||'')+' ('+id+')';
+      if(id===mode)b.classList.add('sel');
+      b.addEventListener('click',()=>selectMode(id));box.appendChild(b)}},160)});
+$('infbtn').addEventListener('click',()=>{const ids=Object.keys(MODES);selectMode(ids[Math.floor(Math.random()*ids.length)])});
 function startGame(){reset();state='playing';$('overlay').style.display='none';
   ghostMesh.group.visible=!!(SETTINGS.ghost&&ghostData&&ghostData.frames&&ghostData.frames.length>2);
   if(ghostMesh.group.visible)toast('👻 Ghost rival active: beat your best run (🍎 '+ghostData.score+')!');
@@ -1099,7 +1100,7 @@ function syncSettingsUI(){
   $('setSpeed').value=String(SETTINGS.speed);$('setArena').value=String(SETTINGS.arena);
   $('setQuality').value=SETTINGS.quality;
   $('ghostbtn').textContent='👻 Ghost: '+(SETTINGS.ghost?'on':'off');
-  $('modesearch').placeholder=`🔎 Search ${TOTAL_MODE_COUNT.toLocaleString('en-US')} modes… try: ludicrous laser boss mirror`}
+  $('modesearch').placeholder=`🔎 Search ${TOTAL_MODE_COUNT.toLocaleString('en-US')} handcrafted modes…`;const hc=$('handcount');if(hc)hc.textContent=TOTAL_MODE_COUNT.toLocaleString('en-US')}
 $('setSpeed').addEventListener('change',e=>{SETTINGS.speed=+e.target.value;saveSettings();
   toast('⚙️ Speed '+SETTINGS.speed+'× — applies from the next run');reset()});
 $('setArena').addEventListener('change',e=>{SETTINGS.arena=+e.target.value;saveSettings();

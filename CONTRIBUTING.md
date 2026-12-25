@@ -73,3 +73,7 @@ what happened. Mode ideas are welcome — the weirder, the better, as
 long as they can be explained in one `desc`.
 
 Chaos is a mechanic. 🦌🐾
+
+## Handcrafted packs (100,000 target)
+
+Generated/virtual modes do not count. Counted modes must be explicit entries in data files. New bulk modes go in `packs/handcrafted-NNN.js` (1,000 per pack) via the curated authoring script `tools/author_handcrafted.py`, then import the pack in `modes-handcrafted.js`, regenerate the catalog (`npm run catalog`), add a README News entry, and run `npm test` (uniqueness of IDs/labels/descriptions and count are enforced).

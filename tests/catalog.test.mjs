@@ -18,6 +18,7 @@ import { BATCH_C_MODES } from '../modes-batch-c.js';
 import { BATCH_D_MODES } from '../modes-batch-d.js';
 import { BATCH_E_MODES } from '../modes-batch-e.js';
 import { MODE_ALIASES, resolveMode } from '../modes-aliases.js';
+import { HANDCRAFTED_MODES } from '../modes-handcrafted.js';
 import {
   MODES_ROUND_FOUR,
   MODES_ROUND_FIVE,
@@ -37,6 +38,7 @@ const collections = {
   BATCH_C_MODES,
   BATCH_D_MODES,
   BATCH_E_MODES,
+  HANDCRAFTED_MODES,
 };
 const extra = Object.assign({}, ...Object.values(collections));
 const debilModes = [...MODES_ROUND_FOUR, ...MODES_ROUND_FIVE, ...MODES_SWARM];
@@ -147,7 +149,7 @@ test('index.html wires in every mode collection', () => {
   for (const file of [
     'modes-weather.js', 'modes-arena.js', 'modes-chaos.js', 'modes-swarm.js',
     'modes-batch-a.js', 'modes-batch-b.js', 'modes-batch-c.js',
-    'modes-batch-d.js', 'modes-batch-e.js', 'modes-aliases.js', 'snake-modes.js',
+    'modes-batch-d.js', 'modes-batch-e.js', 'modes-aliases.js', 'snake-modes.js', 'modes-handcrafted.js',
   ])
     assert.ok(html.includes(`./${file}`), `index.html does not import ${file}`);
 });

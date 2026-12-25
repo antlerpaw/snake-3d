@@ -12,9 +12,8 @@ import {
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('infinite catalog exceeds the 100,000 mode target', () => {
+test('legacy generated catalog exists but does not count as handcrafted', () => {
   assert.equal(INFINITE_COUNT, 3686400);
-  assert.ok(INFINITE_COUNT + 507 >= 100000);
   const product =
     INFINITE_AXES.hazard.length * INFINITE_AXES.speed.length *
     INFINITE_AXES.obstacles.length * INFINITE_AXES.appleValue.length *
@@ -93,12 +92,10 @@ test('random rolls always land inside the catalog', () => {
   for (const r of [0, 0.5, 0.999999]) assert.ok(isInfiniteId(randomInfiniteId(() => r)));
 });
 
-test('game and README wire in the Infinite Engine', () => {
+test('legacy generated links remain playable but README is honest', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(html.includes("./modes-infinite.js"));
-  assert.ok(html.includes('randomInfiniteId'));
-  assert.ok(html.includes('searchInfinite'));
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-  assert.ok(readme.includes('3,686,907'));
-  assert.ok(readme.includes('Infinite Engine'));
+  assert.ok(readme.includes('do not count'));
+  assert.ok(readme.includes('100,000 handcrafted'));
 });

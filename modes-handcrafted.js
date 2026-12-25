@@ -1,0 +1,23 @@
+// Explicit handcrafted mode packs. Every mode is a full entry in packs/*.js;
+// this loader only expands the authored tuples into runtime configs.
+// Progress toward the 100,000 handcrafted target: add pack files + imports here.
+import {HANDCRAFTED_001} from './packs/handcrafted-001.js';
+import {HANDCRAFTED_002} from './packs/handcrafted-002.js';
+import {HANDCRAFTED_003} from './packs/handcrafted-003.js';
+import {HANDCRAFTED_004} from './packs/handcrafted-004.js';
+import {HANDCRAFTED_005} from './packs/handcrafted-005.js';
+export const HANDCRAFTED_PACKS=[HANDCRAFTED_001,HANDCRAFTED_002,HANDCRAFTED_003,HANDCRAFTED_004,HANDCRAFTED_005];
+export const HANDCRAFTED_TARGET=100000;
+const HAZARDS=[null,'blizzard','storm','lava','wildfire','rain','vortex','meteor','minefield','laser'];
+export function expandHandcrafted([id,label,desc,tick,obstacles,flags,appleValue,growth,hazard,timer,target,ai]){
+  const c={label,desc,hud:desc,tick,obstacles,appleValue,growth,
+    wrap:!!(flags&1),fog:!!(flags&2),mirror:!!(flags&4),ghost:!!(flags&8),
+    golden:!!(flags&16),shield:!!(flags&32),deer:!!(flags&64),
+    intern:!!(flags&128),shrink:!!(flags&256)};
+  if(HAZARDS[hazard]){c.hazard=HAZARDS[hazard];c.spawnEvery=6;c.hazardLife=30;c.maxHazards=9}
+  if(timer){c.timer=timer;c.target=target}
+  if(ai)c.ai=ai;
+  return [id,c];
+}
+export const HANDCRAFTED_MODES=Object.fromEntries(HANDCRAFTED_PACKS.flat().map(expandHandcrafted));
+export const HANDCRAFTED_PACK_COUNT=Object.keys(HANDCRAFTED_MODES).length;
