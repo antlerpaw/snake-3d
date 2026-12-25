@@ -52,6 +52,10 @@
     <button data-mode="day-night">🌗 Dzień / noc</button>
     <button data-mode="powerups">⭐ Power-upy</button>
     <button data-mode="mirror">🪞 Odwrócone sterowanie</button>
+    <button data-mode="antler-gates">🦌 Bramy poroża</button>
+    <button data-mode="fog">🌫️ Mgła nad lasem</button>
+    <button data-mode="bone-trail">🦴 Szlak kości</button>
+    <button data-mode="intern-snake">🧑‍🎓 Tryb stażysty</button>
   </div>
   <p id="modedesc"></p>
   <p id="result"></p>
@@ -60,7 +64,8 @@
 
 <script type="module">
 import * as THREE from 'three';
-import {MODES as DEBIL_MODES,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone} from './snake-modes.js';
+import {MODES as DEBIL_MODES,MODES_ROUND_TWO,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection} from './snake-modes.js';
+const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO];
 const N=21, HALF=(N-1)/2;
 const $=id=>document.getElementById(id);
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -80,7 +85,8 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updat
 // arena: checkerboard tiles + fence
 const tileGeo=new THREE.BoxGeometry(1,.18,1);
 const matA=new THREE.MeshStandardMaterial({color:0x57b24a}),matB=new THREE.MeshStandardMaterial({color:0x4aa33f});
-for(let x=0;x<N;x++)for(let z=0;z<N;z++){const t=new THREE.Mesh(tileGeo,(x+z)%2?matA:matB);t.position.set(x-HALF,-.09,z-HALF);t.receiveShadow=true;scene.add(t)}
+const tiles=[];
+for(let x=0;x<N;x++)for(let z=0;z<N;z++){const t=new THREE.Mesh(tileGeo,(x+z)%2?matA:matB);t.position.set(x-HALF,-.09,z-HALF);t.receiveShadow=true;t.userData={x,z};scene.add(t);tiles.push(t)}
 const fenceMat=new THREE.MeshStandardMaterial({color:0x8b5a2b});
 for(let i=-HALF-1;i<=HALF+1;i++)for(const [x,z] of [[i,-HALF-1],[i,HALF+1],[-HALF-1,i],[HALF+1,i]]){
   const p=new THREE.Mesh(new THREE.BoxGeometry(.32,1,.32),fenceMat);p.position.set(x,.5,z);p.castShadow=true;scene.add(p)}
@@ -154,6 +160,23 @@ const shieldRing=new THREE.Mesh(new THREE.TorusGeometry(.75,.07,10,28),
   new THREE.MeshStandardMaterial({color:0x38bdf8,emissive:0x0369a1,transparent:true,opacity:.85}));
 shieldRing.rotation.x=Math.PI/2;shieldRing.visible=false;scene.add(shieldRing);
 
+// antler gates (debil round two) + bone trail markers
+const GATE_CELLS=[];for(const gx of[6,14])for(const gz of[5,8,11,14])GATE_CELLS.push({x:gx,z:gz});
+const gateGroup=new THREE.Group();gateGroup.visible=false;scene.add(gateGroup);
+const gateMat=new THREE.MeshStandardMaterial({color:0x22c55e,emissive:0x14532d});
+for(const c of GATE_CELLS){
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,1.7,8),gateMat);
+  post.position.set(c.x-HALF,.85,c.z-HALF);post.castShadow=true;gateGroup.add(post);
+  for(const sx of[-1,1]){const br=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,.85,6),gateMat);
+    br.position.set(c.x-HALF+.28*sx,1.85,c.z-HALF);br.rotation.z=-.7*sx;gateGroup.add(br)}}
+function makeBoneMarker(color,scale){
+  const g=new THREE.Group();const m=new THREE.MeshStandardMaterial({color,emissive:0x444444});
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.6,8),m);bar.rotation.z=Math.PI/2;g.add(bar);
+  for(const sx of[-1,1])for(const sy of[-1,1]){const k=new THREE.Mesh(new THREE.SphereGeometry(.15,10,8),m);
+    k.position.set(.32*sx,.12*sy,0);g.add(k)}
+  g.scale.setScalar(scale);g.position.y=.5;g.visible=false;scene.add(g);return g}
+const trailMarkers=[makeBoneMarker(0xffffff,.85),makeBoneMarker(0xcccccc,.65)];
+
 // obstacles (walls mode)
 const obstacleGroup=new THREE.Group();scene.add(obstacleGroup);
 let obstacles=[];
@@ -194,10 +217,12 @@ let aiSnake=[],prevAi=[],aiDir={x:-1,z:0};
 let appleCell={x:15,z:10};
 let tickCount=0,deer={x:18,z:18},goldenCell=null,goldenSpawnTick=-999,timeLeft=60,level=1;
 let bossHp=3,shield=false,slowUntil=0,powerCell=null,powerType=null,powerSpawnTick=0;
+let trailQueue=[],trailStreak=0,lastEatTick=-999;
 const MODES={classic:'🌿 Klasyczny',speed:'⚡ Speed',walls:'🧱 Ściany',ai:'🤖 vs AI wąż',
  forest:'🌲 Las jeleni','deer-chase':'🦌 Jeleń przeciwnik',portal:'🌀 Portale',shrinking:'🌳 Kurczący się las',
  'golden-bone':'🦴 Złota kość',speedrun:'⏱️ Speedrun',maze:'🦌 Labirynt poroża',
- boss:'👑 Boss jeleń','day-night':'🌗 Dzień / noc',powerups:'⭐ Power-upy',mirror:'🪞 Odwrócone sterowanie'};
+ boss:'👑 Boss jeleń','day-night':'🌗 Dzień / noc',powerups:'⭐ Power-upy',mirror:'🪞 Odwrócone sterowanie',
+ 'antler-gates':'🦌 Bramy poroża',fog:'🌫️ Mgła nad lasem','bone-trail':'🦴 Szlak kości','intern-snake':'🧑‍🎓 Tryb stażysty'};
 const LOCAL_DESC={boss:'Wielki jeleń goni twoją głowę. Każde 5 jabłek łamie mu poroże: 3 trafienia i wygrywasz!',
  'day-night':'Cykl dnia i nocy co 40 sekund. Nocą jabłka świecą i dają +2, ale widać mniej.',
  powerups:'Zbieraj gwiazdki: tarcza ratuje życie, spowolnienie, skrócenie ogona albo +3 punkty.',
@@ -218,6 +243,20 @@ function placeGolden(){
     if(!occupied(c)&&!(c.x===appleCell.x&&c.z===appleCell.z)){goldenCell=c;goldenSpawnTick=tickCount;
       goldenMesh.position.set(c.x-HALF,.5,c.z-HALF);goldenMesh.visible=true;toast('🦴 Złota kość! +5, szybko!');return}}
 }
+function randomFreeCell(extra=[]){
+  for(let i=0;i<500;i++){const c={x:Math.floor(Math.random()*N),z:Math.floor(Math.random()*N)};
+    if(!occupied(c)&&!(c.x===appleCell.x&&c.z===appleCell.z)
+      &&!extra.some(e=>e.x===c.x&&e.z===c.z))return c}
+  return {x:15,z:10}}
+function syncTrailMarkers(){
+  trailMarkers.forEach((m,i)=>{const c=trailQueue[i];m.visible=mode==='bone-trail'&&!!c;
+    if(c)m.position.set(c.x-HALF,.5,c.z-HALF)})}
+function initTrail(){trailQueue=[];trailStreak=0;lastEatTick=-999;
+  trailQueue.push(randomFreeCell());trailQueue.push(randomFreeCell(trailQueue));syncTrailMarkers()}
+function advanceTrail(){
+  const nxt=trailQueue.shift()||randomFreeCell();
+  appleCell=nxt;apple.position.set(nxt.x-HALF,.46,nxt.z-HALF);
+  trailQueue.push(randomFreeCell(trailQueue));syncTrailMarkers()}
 const POWER_TYPES=[['shield','🛡️ Tarcza! Jedno życie gratis'],['slow','🐌 Spowolnienie czasu!'],
  ['shrink','✂️ Ogon skrócony!'],['star','⭐ +3 punkty!']];
 function placePower(){
@@ -248,7 +287,11 @@ function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '
     :mode==='boss'?`👑 boss HP ${'🦌'.repeat(Math.max(0,bossHp))} · ${score%5}/5 jabłek`
     :mode==='powerups'?`${shield?'🛡️ tarcza aktywna':'⭐ szukaj gwiazdki'}${performance.now()<slowUntil?' · 🐌 slow':''}`
     :mode==='mirror'?'🪞 wszystko odwrotnie!'
-    :mode==='day-night'?(sun.intensity<.7?'🌙 noc: jabłko +2':'☀️ dzień'):''}
+    :mode==='day-night'?(sun.intensity<.7?'🌙 noc: jabłko +2':'☀️ dzień')
+    :mode==='antler-gates'?(antlerGateOpen(tickCount)?`🦌 bramy OTWARTE (${6-tickCount%6})`:`🦌 bramy ZAMKNIĘTE (${6-tickCount%6})`)
+    :mode==='fog'?'🌫️ widać promień 4 — jabłko świeci'
+    :mode==='bone-trail'?`🦴 seria ${trailStreak} · bonus x${boneTrailBonus(Math.max(1,trailStreak))}`
+    :mode==='intern-snake'?`🧑‍🎓 stażysta skręca za ${9-tickCount%9} ticków`:''}
 function reset(){
   snake=[{x:5,z:10},{x:4,z:10},{x:3,z:10}];prevSnake=snake.map(c=>({...c}));
   dir={x:1,z:0};nextDir={x:1,z:0};score=0;aiScore=0;acc=0;
@@ -263,7 +306,13 @@ function reset(){
   deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
   buildObstacles(mode==='walls'||mode==='maze');
   if(mode==='forest')forestObstacles();
-  placeApple();hud();
+  gateGroup.visible=mode==='antler-gates';
+  trailQueue=[];trailStreak=0;lastEatTick=-999;syncTrailMarkers();
+  if(mode==='fog'){scene.background.set(0x223528);scene.fog.color.set(0x223528);
+    scene.fog.near=14;scene.fog.far=34;sun.intensity=.55;hemi.intensity=.5;headLight.intensity=30}
+  else{scene.fog.near=45;scene.fog.far=90}
+  ab.material.emissive=new THREE.Color(mode==='fog'?0xff2244:0x000000);
+  placeApple();if(mode==='bone-trail')initTrail();hud();
   playerMesh.sync(snake,1,prevSnake);if(mode==='ai')aiMesh.sync(aiSnake,1,prevAi);
 }
 function gameOver(msg){
@@ -297,6 +346,10 @@ function aiChoose(){
 function step(){
   tickCount++;
   prevSnake=snake.map(c=>({...c}));prevAi=aiSnake.map(c=>({...c}));
+  if(mode==='intern-snake'){const f=internDirection(tickCount);
+    if(f){let fd={x:f[1],z:f[0]};
+      if(fd.x===-dir.x&&fd.z===-dir.z)fd={x:dir.z,z:-dir.x}; // stażysta nie zabija zawrotką
+      nextDir=fd;toast('🧑‍🎓 Stażysta skręca!')}}
   dir=nextDir;
   let head={x:snake[0].x+dir.x,z:snake[0].z+dir.z};
   if(mode==='portal'){const w=wrapCell([head.z,head.x],N);head={x:w[1],z:w[0]};prevSnake[0]={...head}}
@@ -304,6 +357,8 @@ function step(){
   if(mode==='shrinking'){const b=boardBounds(score,N);
     if(head.x<b.min||head.x>b.max||head.z<b.min||head.z>b.max)return die('🌳 Las się skurczył!')}
   if(obstacles.some(s=>s.x===head.x&&s.z===head.z))return die('🧱 Wpadłeś w przeszkodę!');
+  if(mode==='antler-gates'&&!antlerGateOpen(tickCount)
+    &&GATE_CELLS.some(s=>s.x===head.x&&s.z===head.z))return die('🦌 Brama poroża była zamknięta!');
   const eats=head.x===appleCell.x&&head.z===appleCell.z;
   const bodyToCheck=eats?snake:snake.slice(0,-1);
   if(bodyToCheck.some(s=>s.x===head.x&&s.z===head.z))return die('🌀 Ugryzłeś własny ogon!');
@@ -311,13 +366,16 @@ function step(){
   const eatsGolden=mode==='golden-bone'&&goldenCell&&head.x===goldenCell.x&&head.z===goldenCell.z;
   if(mode==='boss'&&head.x===deer.x&&head.z===deer.z)return die('👑 Boss jeleń cię stratował!');
   snake.unshift(head);
-  if(eats){const gain=(mode==='day-night'&&sun.intensity<.7)?2:1;score+=gain;toast('🍎 +'+gain);
+  if(eats){let gain=(mode==='day-night'&&sun.intensity<.7)?2:1;
+    if(mode==='bone-trail'){trailStreak=(tickCount-lastEatTick<=60)?trailStreak+1:1;
+      lastEatTick=tickCount;gain=boneTrailBonus(trailStreak)}
+    score+=gain;toast('🍎 +'+gain+(mode==='bone-trail'&&gain>1?` (seria ${trailStreak}!)`:''));
     if(mode==='boss'&&score%5===0){bossHp--;toast(bossHp>0?`👑 Poroże pęka! Boss HP ${bossHp}`:'👑 Boss pokonany!');
       if(bossHp<=0){hud();return gameOver('🏆 Boss jeleń pokonany! Jesteś legendą lasu.')}}if(mode==='speed')tickMs=Math.max(62,tickMs-4);
     if(mode==='forest'&&levelForScore(score)!==level){level=levelForScore(score);forestObstacles();toast('🌲 Poziom '+level+' — więcej drzew!')}
     if(mode==='golden-bone'&&score%7===0&&!goldenCell)placeGolden();
     if(mode==='speedrun'&&score>=10){hud();return gameOver('🏆 Speedrun ukończony!')}
-    placeApple()}
+    if(mode==='bone-trail')advanceTrail();else placeApple()}
   else if(eatsGolden){score+=5;for(let i=0;i<4;i++)snake.push({...snake[snake.length-1]});
     goldenCell=null;goldenMesh.visible=false;toast('🦴 +5!')}
   else snake.pop();
@@ -376,7 +434,7 @@ addEventListener('touchend',e=>{
 function selectMode(m){
   if(!MODES[m])m='classic';mode=m;
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===m));
-  const d=DEBIL_MODES.find(x=>x.id===m);$('modedesc').textContent=d?d.desc:(LOCAL_DESC[m]||'');
+  const d=ALL_DEBIL_MODES.find(x=>x.id===m);$('modedesc').textContent=d?d.desc:(LOCAL_DESC[m]||'');
   const u=new URL(location.href);u.searchParams.set('mode',m);history.replaceState(null,'',u);
   reset();
 }
@@ -407,6 +465,16 @@ function loop(now){
     if(snake.length&&playerMesh.meshes[0])headLight.position.copy(playerMesh.meshes[0].position).y=2.2;
     if(state==='playing'&&tickCount%10===0)hud();
   }
+  if(mode==='antler-gates'){const open=antlerGateOpen(tickCount);
+    gateMat.color.set(open?0x22c55e:0xe63950);gateMat.emissive.set(open?0x14532d:0x7f1d1d);
+    gateGroup.scale.y=open?.55:1.15;
+    if(state==='playing')hud()}
+  if(mode==='fog'&&snake.length){
+    for(const tl of tiles)tl.visible=fogVisible([tl.userData.z,tl.userData.x],[snake[0].z,snake[0].x],4);
+    if(playerMesh.meshes[0])headLight.position.copy(playerMesh.meshes[0].position).y=2.4;
+  }else if(tiles.some(tl=>!tl.visible))for(const tl of tiles)tl.visible=true;
+  if(mode==='intern-snake'&&state==='playing')hud();
+  trailMarkers.forEach((m,i)=>{m.rotation.y=t*(2+i);m.position.y=.5+Math.sin(t*4+i)*.08});
   powerMesh.rotation.y=t*3;powerMesh.position.y=.6+Math.sin(t*4)*.14;
   shieldRing.visible=shield&&state==='playing';
   if(shieldRing.visible&&playerMesh.meshes[0])shieldRing.position.copy(playerMesh.meshes[0].position);

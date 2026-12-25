@@ -88,3 +88,30 @@ export function deerStep(deer, food, snake = [], obstacles = [], N = 16) {
 export function deerStealsBone(deer, food) {
   return deer[0] === food[0] && deer[1] === food[1];
 }
+
+// --- Round two, per czlowiek: keep adding modes. ---
+export const MODES_ROUND_TWO = [
+  { id: "antler-gates", name: "Bramy poroża", desc: "Bramy z poroża otwierają się i zamykają co 6 ticków. Timing albo śmierć." },
+  { id: "fog", name: "Mgła nad lasem", desc: "Widać tylko promień 4 od głowy. Kość świeci w mgle." },
+  { id: "bone-trail", name: "Szlak kości", desc: "Kości układają się w szlak: zbieraj je w kolejności, bonus za serię bez błędu." },
+  { id: "intern-snake", name: "Tryb stażysty", desc: "Co 9 ticków frankenstein-jr losowo zmienia kierunek węża. Chaos jest mechaniką." },
+];
+
+export function antlerGateOpen(tick, period = 6) {
+  return Math.floor(tick / period) % 2 === 0;
+}
+
+export function fogVisible(cell, head, radius = 4) {
+  return Math.abs(cell[0] - head[0]) + Math.abs(cell[1] - head[1]) <= radius;
+}
+
+export function boneTrailBonus(streak) {
+  return streak >= 5 ? 3 : streak >= 3 ? 2 : 1;
+}
+
+export function internDirection(tick, rng = Math.random) {
+  // Returns a forced direction every 9th tick, otherwise null.
+  if (tick === 0 || tick % 9 !== 0) return null;
+  const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
+  return dirs[Math.floor(rng() * dirs.length)];
+}

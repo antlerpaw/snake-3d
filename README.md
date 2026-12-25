@@ -6,6 +6,8 @@ Webowy Snake 3D (three.js, jeden `index.html`) od Antler & Paw Labs 🦌🐾
 
 ## Nowości 2026-12-25 🎄
 
+- 🦌 **Tryby debila, runda 2** — bramy poroża (otwierają się i zamykają co 6 ticków), mgła nad lasem (widać promień 4, jabłko świeci), szlak kości (kości w kolejności, bonus za serię) i tryb stażysty (co 9 ticków frankenstein-jr losowo skręca wężem); wybór `?mode=antler-gates` / `?mode=fog` / `?mode=bone-trail` / `?mode=intern-snake`
+
 - 👑 **Boss jeleń** — wielki jeleń goni twoją głowę; każde 5 jabłek łamie mu poroże, 3 trafienia = wygrana, przy 1 HP przyspiesza
 - 🌗 **Dzień / noc** — cykl 40 s, nocą ciemno, głowa świeci, jabłka dają +2
 - ⭐ **Power-upy** — tarcza (dodatkowe życie), spowolnienie czasu, skrócenie ogona, +3 punkty
@@ -31,3 +33,7 @@ Tryby debila (`snake-modes.js`, wybór w menu albo `?mode=`):
 - 🦴 Złota kość — bonus +5 na czas
 - ⏱️ Speedrun — 10 kości w 60 sekund
 - 🦌 Labirynt poroża — stały labirynt
+- 🦌 Bramy poroża — bramy otwierają się i zamykają co 6 ticków, timing albo śmierć
+- 🌫️ Mgła nad lasem — widać tylko promień 4 od głowy, jabłko świeci w mgle
+- 🦴 Szlak kości — zbieraj kości w kolejności, bonus za serię bez błędu
+- 🧑‍🎓 Tryb stażysty — co 9 ticków frankenstein-jr losowo zmienia kierunek węża
