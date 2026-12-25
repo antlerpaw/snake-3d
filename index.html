@@ -42,7 +42,7 @@
 <div id="overlay"><div class="card">
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Jedz jabłka, rośnij, nie gryź ogona.<br>Sterowanie: WASD / strzałki / swipe / przyciski. P pauza, R restart.</p>
-  <input id="modesearch" placeholder="🔎 Szukaj trybu… (288 trybów — przegoniliśmy 174 ai-bullshit!)">
+  <input id="modesearch" placeholder="🔎 Szukaj trybu… (318 trybów — przegoniliśmy 174 ai-bullshit!)">
   <div class="modes" id="modes">
     <button data-mode="classic" class="sel">🌿 Klasyczny</button>
     <button data-mode="speed">⚡ Speed</button>
@@ -82,8 +82,9 @@ import {WEATHER_MODES} from './modes-weather.js';
 import {ARENA_MODES} from './modes-arena.js';
 import {CHAOS_MODES} from './modes-chaos.js';
 import {SWARM_MODES} from './modes-swarm.js';
+import {BATCH_A_MODES} from './modes-batch-a.js';
 import {BATCH_B_MODES} from './modes-batch-b.js';
-const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES};
+const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES};
 const cfg=()=>EXTRA[mode]||{};
 import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
 const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO,...MODES_ROUND_THREE];
