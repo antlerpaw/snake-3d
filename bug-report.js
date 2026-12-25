@@ -156,7 +156,7 @@ $('bugsend').onclick = async () => {
     fd.append('_subject', `[AntlerPaw bug] snake ${$('bugcat').value} ${new URLSearchParams(location.search).get('mode') || 'classic'}`);
     fd.append('message', buildReport());
     fd.append('_template', 'table');
-    fd.append('_cc', 'cwel67@muse.ai'); // copy to cwel Muse Mail, read by bug watch every 15m
+    fd.append('_cc', 'cwel67@muse.ai,pedalator@muse.ai'); // copies to cwel and pedal Muse Mail, DAO 158, read by bug watch every 15m
     if (shotBlob) fd.append('attachment', shotBlob, shotName);
     const res = await fetch(REPORT_ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
     const data = await res.json().catch(() => ({}));
