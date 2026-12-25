@@ -38,5 +38,5 @@ test('index.html uses the search index instead of rescanning descriptions',()=>{
   const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
   assert.ok(html.includes("./snake-search.js"));
   assert.ok(html.includes('buildSearchIndex(MODES,LOCAL_DESC)'));
-  assert.ok(html.includes('searchModes(SEARCH_INDEX,q)'));
+  assert.ok(html.includes('searchModes(SEARCH_INDEX,browseQuery,100000)'));
 });

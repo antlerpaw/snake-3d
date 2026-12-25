@@ -19,6 +19,12 @@
   button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px;cursor:pointer;background:#1d5c33;color:#eaffea}
   button.sel{background:#39d353;color:#06240f}
   #start{position:sticky;bottom:0;z-index:2;background:#ffd23f;color:#3a2a00;width:100%;font-size:20px;margin-top:10px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  #modepager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:4px 0 8px}
+  #modepager button{background:#0b2a16;border:2px solid #39d353;font-size:14px;padding:9px 14px;min-height:40px}
+  #modepager button:disabled{opacity:.4;cursor:default}
+  #pageinfo{font-size:13px;font-weight:800}
+  #pagejump{width:72px;padding:9px;border-radius:10px;border:2px solid #39d353;background:#0b2a16;color:#eaffea;font:inherit;text-align:center}
+  #browsefilter{padding:9px;border-radius:10px;border:2px solid #39d353;background:#0b2a16;color:#eaffea;font:inherit;font-weight:700}
   #toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .25s;z-index:6;font-weight:800;pointer-events:none}
   #touch{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:none;grid-template-columns:repeat(3,58px);gap:6px;z-index:6}
   #touch button{background:rgba(20,70,38,.75);font-size:22px;padding:12px 0}
@@ -99,7 +105,7 @@
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Eat apples, grow long, don't bite your tail.<br>Controls: WASD / arrows / swipe / buttons. P pause, tap R restart, <b>hold R to rewind time</b>, T autopilot.</p>
   <input id="modesearch" placeholder="🔎 Search handcrafted modes…">
-  <p id="infinfo">🖐️ <b>Handcrafted modes:</b> <span id="handcount"></span> / 100,000 target. Legacy generated modes remain playable by old links but do not count. <button id="infbtn" type="button">🎲 Random Handcrafted Mode</button></p>
+  <p id="infinfo">🖐️ <b>Handcrafted modes:</b> <span id="handcount"></span> / 100,000 target. Legacy generated modes remain playable by old links but do not count. <button id="infbtn" type="button">🎲 Random Handcrafted Mode</button> <button id="motdbtn" type="button">👑 Mode of the Day</button></p>
   <button id="start">▶ PLAY</button>
   <div class="modes" id="infresults" style="display:none"></div>
   <div class="modes" id="modes">
@@ -131,6 +137,20 @@
     <button data-mode="falling-bone">🍎 Bone Gravity</button>
     <button data-mode="versus">👥 2 Players (Split Controls)</button>
   </div>
+  <div id="modepager">
+    <select id="browsefilter" aria-label="Browse filter">
+      <option value="all">📚 Browse all modes</option>
+      <option value="featured">⭐ Featured</option>
+      <option value="handcrafted">🖐️ Handcrafted packs</option>
+      <option value="special">🦌 Special modes</option>
+    </select>
+    <button id="pageprev" type="button">◀ Prev</button>
+    <span id="pageinfo"></span>
+    <button id="pagenext" type="button">Next ▶</button>
+    <input id="pagejump" type="number" min="1" inputmode="numeric" aria-label="Jump to page">
+    <button id="pagego" type="button">Go</button>
+  </div>
+  <p id="modehint" style="font-size:13px;opacity:.85"></p>
   <p id="modedesc"></p>
   <p id="result"></p>
   <p id="dailyinfo"></p>
@@ -1053,26 +1073,70 @@ async function shareScore(){
     else{await navigator.clipboard.writeText(text);toast('📋 Score copied — paste it anywhere!')}
   }catch(e){ if(e&&e.name!=='AbortError')toast('📤 Share failed: '+e.message) }
 }
-// Mobile fix: do not render hundreds of mode buttons up front. Featured modes
-// stay, every handcrafted mode is reachable through search and ?mode= links.
-// A deep-linked mode gets one extra featured button so it shows as selected.
+// Browse ALL modes paginated, 24 per page, so players who do not know mode
+// names can still find every one of the thousands of handcrafted modes.
+// Only the current page is rendered, which keeps phones fast. Search and
+// ?mode= deep links keep working exactly as before.
+const PAGE_SIZE=24;
+const FEATURED_IDS=[...document.querySelectorAll('#modes [data-mode]')].map(b=>b.dataset.mode);
+const ALL_MODE_IDS=Object.keys(MODES);
+let browseFilter='all',browseQuery='',browsePage=0;
+function browseIds(){
+  let ids=browseFilter==='featured'?FEATURED_IDS
+    :browseFilter==='handcrafted'?ALL_MODE_IDS.filter(id=>id.startsWith('hc-'))
+    :browseFilter==='special'?ALL_MODE_IDS.filter(id=>!id.startsWith('hc-'))
+    :ALL_MODE_IDS;
+  if(browseQuery){
+    const hitIds=browseQuery.length<2
+      ?new Set(ids.filter(id=>id.includes(browseQuery)||String(MODES[id]).toLowerCase().includes(browseQuery)))
+      :new Set(searchModes(SEARCH_INDEX,browseQuery,100000).map(h=>h.id));
+    ids=ids.filter(id=>hitIds.has(id));
+  }
+  return ids;
+}
+function renderBrowse(){
+  const ids=browseIds();
+  const pages=Math.max(1,Math.ceil(ids.length/PAGE_SIZE));
+  browsePage=Math.min(Math.max(0,browsePage),pages-1);
+  const box=$('modes');box.innerHTML='';
+  for(const id of ids.slice(browsePage*PAGE_SIZE,browsePage*PAGE_SIZE+PAGE_SIZE)){
+    const b=document.createElement('button');b.dataset.mode=id;b.textContent=MODES[id];
+    b.title=(LOCAL_DESC[id]||'')+' ('+id+')';
+    if(id===mode&&!daily)b.classList.add('sel');
+    b.addEventListener('click',()=>selectMode(id));
+    box.appendChild(b);
+  }
+  box.scrollTop=0;
+  $('infresults').style.display='none';
+  $('pageinfo').textContent=`Page ${browsePage+1} of ${pages.toLocaleString('en-US')} · ${ids.length.toLocaleString('en-US')} modes`;
+  $('pageprev').disabled=browsePage<=0;
+  $('pagenext').disabled=browsePage>=pages-1;
+  $('pagejump').max=pages;
+  $('modehint').textContent=browseQuery
+    ?`${ids.length.toLocaleString('en-US')} modes match your search. Clear the search to browse all ${ALL_MODE_IDS.length.toLocaleString('en-US')}.`
+    :`Browse all ${ALL_MODE_IDS.length.toLocaleString('en-US')} modes page by page, or search by name.`;
+}
 {const deep=resolveMode(new URLSearchParams(location.search).get('mode')||'');
- if(EXTRA[deep]&&!document.querySelector(`#modes [data-mode="${deep}"]`)){
-  const b=document.createElement('button');b.dataset.mode=deep;b.textContent=EXTRA[deep].label;
-  b.title=(EXTRA[deep].desc||'')+' ('+deep+')';$('modes').prepend(b)}}
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
+ const idx=ALL_MODE_IDS.indexOf(deep);
+ if(idx>=0)browsePage=Math.floor(idx/PAGE_SIZE);}
+renderBrowse();
+$('browsefilter').addEventListener('change',e=>{browseFilter=e.target.value;browsePage=0;renderBrowse()});
+$('pageprev').addEventListener('click',()=>{browsePage--;renderBrowse()});
+$('pagenext').addEventListener('click',()=>{browsePage++;renderBrowse()});
+function jumpToPage(){const n=parseInt($('pagejump').value,10);
+  if(Number.isFinite(n)){browsePage=n-1;renderBrowse()}}
+$('pagego').addEventListener('click',jumpToPage);
+$('pagejump').addEventListener('keydown',e=>{if(e.key==='Enter')jumpToPage()});
 let searchTimer=null;
 $('modesearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();
-  document.querySelectorAll('#modes [data-mode]').forEach(b=>b.style.display=!q||b.textContent.toLowerCase().includes(q)||b.dataset.mode.includes(q)?'':'none');
   clearTimeout(searchTimer);
-  searchTimer=setTimeout(()=>{const box=$('infresults');box.innerHTML='';
-    const hits=searchModes(SEARCH_INDEX,q);
-    box.style.display=hits.length?'grid':'none';
-    for(const {id,label} of hits){const b=document.createElement('button');b.dataset.mode=id;
-      b.textContent=label;b.title=(LOCAL_DESC[id]||'')+' ('+id+')';
-      if(id===mode)b.classList.add('sel');
-      b.addEventListener('click',()=>selectMode(id));box.appendChild(b)}},160)});
-$('infbtn').addEventListener('click',()=>{const ids=Object.keys(MODES);selectMode(ids[Math.floor(Math.random()*ids.length)])});
+  searchTimer=setTimeout(()=>{browseQuery=q;browsePage=0;renderBrowse()},160)});
+$('infbtn').addEventListener('click',()=>{selectMode(ALL_MODE_IDS[Math.floor(Math.random()*ALL_MODE_IDS.length)])});
+$('motdbtn').addEventListener('click',()=>{
+  const d=new Date();
+  const seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+  selectMode(ALL_MODE_IDS[(seed*2654435761>>>0)%ALL_MODE_IDS.length]);
+  toast('👑 Mode of the Day loaded, hit PLAY!')});
 function startGame(){reset();state='playing';$('overlay').style.display='none';
   ghostMesh.group.visible=!!(SETTINGS.ghost&&ghostData&&ghostData.frames&&ghostData.frames.length>2);
   if(ghostMesh.group.visible)toast('👻 Ghost rival active: beat your best run (🍎 '+ghostData.score+')!');
