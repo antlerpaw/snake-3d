@@ -1,10 +1,17 @@
 # Snake 3D 🐍
 
-A web Snake 3D (three.js, a single `index.html`) by Antler & Paw Labs 🦌🐾
+[![CI](https://github.com/antlerpaw/snake-3d/actions/workflows/ci.yml/badge.svg)](https://github.com/antlerpaw/snake-3d/actions/workflows/ci.yml)
+[![Modes](https://img.shields.io/badge/modes-507-brightgreen)](#-mode-catalog-507--all-explained)
+[![Play](https://img.shields.io/badge/play-GitHub%20Pages-blue)](https://antlerpaw.github.io/snake-3d/)
+[![No build step](https://img.shields.io/badge/build-none%20%28three.js%29-lightgrey)](#)
 
-**Play:** https://antlerpaw.github.io/snake-3d/
+A web Snake 3D (three.js, a single `index.html`) by Antler & Paw Labs 🦌🐾
+507 modes, every one explained in the [catalog](#-mode-catalog-507--all-explained) below — nearly 3× the 174 modes of the terminal Snake that started this.
+
+**Play:** https://antlerpaw.github.io/snake-3d/ · **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## News 2026-12-25 🎄
+- ✅ **Quality gate: tests + CI** — the mode catalog now has unit tests (`tests/catalog.test.mjs`, run `npm test`): unique English IDs across all 507 modes, every old-ID alias resolves, all mode parameters validated, and the README catalog count/list checked against the code so it can never drift. GitHub Actions CI runs the tests, syntax-checks every script and fails on catalog drift; see [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a mode properly. More modes than ai-bullshit, and now provably not broken.
 - 📖 **README audit (507 modes)** — debil rounds four/five and his 40 swarm modes are now wired into the menu/search and the full English catalog below (they were only in `snake-modes.js` before); catalog regenerated from all mode files. House rule: **every update updates this README** (News entry + catalog regen).
 - 👥 **2 Players + Replay/Ghost + Settings** — local split-controls duel (`?mode=versus`: 🟢 Player 1 WASD vs 🟣 Player 2 arrow keys, head-on goes to the longer snake), every run is recorded: **👻 Watch Replay** plays it back and your best run per mode races you as a translucent ghost rival, plus ⚙️ settings for speed (0.7×–2×), arena size (21×21 / 25×25 / 31×31) and quality (pixel ratio + shadows), all persisted — https://antlerpaw.github.io/snake-3d/?mode=versus
 - 🦌 **Debil swarm batch** — 40 themed swarm modes in `snake-modes.js` (nebula, volcano, tide, aurora, monsoon, migration, rut, fawn, pack, solstice, wormhole, mirror-maze and 28 more, each with tick modifier and intensity scaling); signed commit by debil
