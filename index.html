@@ -699,7 +699,7 @@ function captureState(){
     skin:SETTINGS.skin,theme:SETTINGS.theme};
 }
 function applyState(s){
-  mode=s.mode==='ai-bullshit'?'mutation-engine':(MODES[s.mode]?s.mode:'classic'); // pre-rename saves
+  mode=MODES[s.mode]?s.mode:'classic';
   daily=s.daily?dailyChallenge(s.daily,Object.keys(MODES)):null;
   score=s.score;aiScore=s.aiScore;snake=s.snake.map(c=>({...c}));aiSnake=s.aiSnake.map(c=>({...c}));
   prevSnake=snake.map(c=>({...c}));prevAi=aiSnake.map(c=>({...c}));
