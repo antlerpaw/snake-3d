@@ -13,8 +13,9 @@ export const HYBRID_KINDS={
   'hc-009688':'breakout','hc-009689':'sokoban','hc-009690':'mines',
   'hc-009691':'pinball','hc-009692':'tower',
   'hc-010533':'pong', 'hc-010534':'maze', 'hc-010535':'falling', 'hc-010536':'chess', 'hc-010537':'dice', 'hc-010538':'taiko', 'hc-010539':'breakout', 'hc-010540':'sokoban', 'hc-010541':'mines', 'hc-010542':'pinball', 'hc-010543':'tower', 'hc-010544':'chess', 'hc-011052':'pong', 'hc-011053':'maze', 'hc-011054':'falling', 'hc-011055':'chess', 'hc-011056':'dice', 'hc-011057':'taiko', 'hc-011058':'breakout', 'hc-011059':'sokoban', 'hc-011060':'mines', 'hc-011061':'pinball', 'hc-011062':'tower', 'hc-011063':'chess', 'hc-011064':'pong', 'hc-011065':'maze', 'hc-011066':'falling', 'hc-011067':'chess', 'hc-011068':'dice', 'hc-011070':'taiko', 'hc-011071':'breakout', 'hc-011072':'sokoban', 'hc-011073':'mines', 'hc-011074':'pinball', 'hc-011075':'tower', 'hc-011076':'pong', 'hc-011077':'maze', 'hc-011078':'falling', 'hc-011079':'chess', 'hc-011080':'dice', 'hc-011082':'taiko', 'hc-011083':'breakout', 'hc-011084':'sokoban', 'hc-011085':'mines', 'hc-011086':'pinball', 'hc-011087':'tower',
+  'hc-011088':'timeloop', 'hc-011089':'pocket', 'hc-011090':'joker', 'hc-011091':'possess', 'hc-011092':'bomb', 'hc-011093':'stretch', 'hc-011094':'audio', 'hc-011095':'deck', 'hc-011096':'bullet', 'hc-011097':'portalboss', 'hc-011098':'perspective', 'hc-011099':'impossible',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1051,10 +1052,175 @@ export function createHybrid3D(THREE,scene,arena=21){
       }};
   }
 
+  // ----- modern mechanics batch (DAO consultation 2026-12-26) -----
+  // Jan rule: no thirty variants of one family. Each kind below is a
+  // different modern mechanic with its own 3D props and its own rule.
+  function modernBase(kind,title,instruction){
+    slab(0x241f31,0xffd166);
+    const st={kind,title,instruction,score:0,cool:0,phase:0,
+      get status(){return title+' - layer score '+st.score},
+      tap(){},update(){}};
+    return st}
+  function ringAt(x,z,r,color){
+    const m=add(torus(r,.09,color,{emissive:color,emissiveIntensity:.7}),x,.45,z);
+    m.rotation.x=Math.PI/2;return m}
+  const near=(hw,x,z,r)=>Math.hypot(hw.x-x,hw.z-z)<r;
+  function award(st,events,n,label){
+    st.score+=n;events.push({type:'points',n,msg:label+' +'+n});
+    events.push({type:'judge',label})}
+  function buildTimeloop(){
+    const st=modernBase('timeloop','Time Loop Ghost','Park on the plate, your ghost repeats it next loop');
+    ringAt(-6,0,2.6,0x69f0ae);ringAt(6,0,2.6,0xffd166);
+    add(box(.5,4.5,7,0x6750a4),0,2.25,0);
+    const ghost=add(sph(.7,0xb2ebf2,{transparent:true,opacity:.55,emissive:0x4fc3f7,emissiveIntensity:.8}),-6,1,0);
+    let parked=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const loop=Math.floor(info.t/18),ph=(info.t%18)/18;
+      ghost.position.x=-6+12*Math.min(1,ph*1.4);
+      ghost.position.z=Math.sin(ph*Math.PI*4)*3;
+      if(near(hw,-6,0,2.6)&&ph<.5)parked=loop;
+      if(near(hw,6,0,2.6)&&parked===loop-1&&st.cool<info.t){
+        st.cool=info.t+9;award(st,events,2,'GHOST HELD THE PLATE')}};
+    return st}
+  function buildPocket(){
+    const st=modernBase('pocket','Pocket Dimension Orb','Push the orb, dive through its glowing mouth');
+    const orb=add(sph(2.2,0xb3e5fc,{transparent:true,opacity:.45,emissive:0x4fc3f7,emissiveIntensity:.5}),0,2.2,-4);
+    add(sph(.55,0xef5350),0,2.2,-4);add(cyl(.18,.18,1.6,0x6d4c41),0,3.4,-4);
+    ringAt(0,6,2.4,0xffd166);
+    let ox=0,oz=-4;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      if(near(hw,ox,oz,3)){ox+=(hw.x-ox)*.02;oz+=(hw.z-oz)*.02}
+      orb.position.set(ox,2.2+Math.sin(info.t*2)*.15,oz);
+      if(near(hw,ox,oz,1.4)&&st.cool<info.t){st.cool=info.t+8;
+        award(st,events,2,'MINI APPLE INSIDE THE ORB')}};
+    return st}
+  function buildJoker(){
+    const st=modernBase('joker','Joker Order Body','Cross joker pads head-first in scoring order');
+    const pads=[[-7,-5,0xef5350,'x2'],[0,-7,0xffd166,'GOLD'],[7,-5,0x69f0ae,'SHIELD'],[0,6,0xba68c8,'SLOW']];
+    for(const[x,z,c,t]of pads){ringAt(x,z,2,c);
+      const s=textSprite(t,'#ffffff',1.6);s.position.set(x,1.6,z);group.add(s)}
+    let chain=[];
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      pads.forEach(([x,z],i)=>{if(near(hw,x,z,2)&&chain[chain.length-1]!==i){
+        chain.push(i);if(chain.length>=3&&st.cool<info.t){
+          st.cool=info.t+10;award(st,events,chain[0]===0?3:1,'JOKER CHAIN FIRED');chain=[]}}})};
+    return st}
+  function buildPossess(){
+    const st=modernBase('possess','Possess the Furniture','Touch an object to possess it, tap to use its trick');
+    add(box(2.4,1.8,1.6,0xb0bec5),-7,1,-5);add(box(1.8,.3,.5,0x8d6e63),-7,2.1,-5);
+    add(cyl(.3,.3,3.4,0x90a4ae),7,1.7,-5);
+    const blades=add(box(3.4,.25,.6,0xe1f5fe),7,3.6,-5);
+    add(box(2.2,1.2,2.2,0xffd54f),0,.7,7);
+    let held=null;
+    st.tap=(side,head,events)=>{if(held&&st.cool<performance.now()/1000){
+      st.cool=performance.now()/1000+6;award(st,events,1,'POSSESSED '+held.toUpperCase())}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);blades.rotation.y=info.t*7;
+      held=near(hw,-7,-5,2.6)?'toaster':near(hw,7,-5,2.6)?'fan':near(hw,0,7,2.6)?'sponge':held};
+    return st}
+  function buildBomb(){
+    const st=modernBase('bomb','Bomb Propulsion','Coil beside a lit bomb and let the blast throw you');
+    add(box(arena,.3,3.4,0x141218),0,.15,0);
+    for(const x of[-6,6]){add(sph(1,0x263238),x,1,-5);
+      add(cyl(.12,.12,1.1,0xffd166,{emissive:0xff8f00,emissiveIntensity:1}),x,2.2,-5);
+      ringAt(x,-5,2.8,0xff7043)}
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const fuse=(info.t%7);
+      if(fuse>6.4&&[-6,6].some(x=>near(hw,x,-5,3))&&st.cool<info.t){
+        st.cool=info.t+7;award(st,events,2,'BLAST LAUNCH OVER THE CHASM')}};
+    return st}
+  function buildStretch(){
+    const st=modernBase('stretch','Stretch Rooms','Hook a wall ring and pull the room longer');
+    const wall=add(box(.6,3.6,arena,0x7e57c2),-EDGE+1,1.8,0);
+    ringAt(-EDGE+2.6,0,2,0xffd166);ringAt(EDGE-3,0,2.4,0x69f0ae);
+    let pull=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      if(near(hw,-EDGE+2.6,0,2.4))pull=Math.min(1,pull+info.dt*.25);
+      else pull=Math.max(0,pull-info.dt*.5);
+      wall.position.x=-EDGE+1+pull*4;wall.scale.y=1+pull*.4;
+      if(pull>.85&&near(hw,EDGE-3,0,2.6)&&st.cool<info.t){
+        st.cool=info.t+9;award(st,events,2,'APPLE SLID DOWN THE SLOPE')}};
+    return st}
+  function buildAudio(){
+    const st=modernBase('audio','Audio Plants','Touch the singing plants in the hummed order');
+    const notes=[[-8,-6,0xef5350],[-4,4,0xff9800],[0,-8,0xffd166],[4,4,0x69f0ae],[8,-6,0x42a5f5]];
+    const heads=notes.map(([x,z,c])=>{add(cyl(.16,.22,2.2,0x33691e),x,1.1,z);
+      return add(sph(.75,c,{emissive:c,emissiveIntensity:.4}),x,2.7,z)});
+    const order=[2,0,4,1,3];let step=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      heads.forEach((h,i)=>{h.scale.setScalar(order[step]===i?1.25+Math.sin(info.t*6)*.15:1)});
+      notes.forEach(([x,z],i)=>{if(near(hw,x,z,1.9)&&last!==i){last=i;
+        if(i===order[step]){step++;if(step===5){step=0;
+          award(st,events,3,'MELODY BLOOMED')}}else step=0}})};
+    return st}
+  function buildDeck(){
+    const st=modernBase('deck','Deckbuilder Draft','Steer onto one of three rule cards to draft it');
+    const cards=[[-7,-6,0x4fc3f7,'WRAP'],[0,-8,0xffd166,'GOLD'],[7,-6,0xba68c8,'GHOST']];
+    for(const[x,z,c,t]of cards){add(box(3,4.4,.3,c),x,2.4,z);
+      const s=textSprite(t,'#141218',1.8);s.position.set(x,2.6,z+.4);group.add(s)}
+    let drafted=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      if(st.cool<info.t)for(const[x,z]of cards)if(near(hw,x,z,2.2)){
+        st.cool=info.t+12;drafted++;
+        award(st,events,1,'RULE DRAFTED '+drafted);break}};
+    return st}
+  function buildBullet(){
+    const st=modernBase('bullet','Bullet Heaven Orchard','You only steer, the orchard weapons fire themselves');
+    const cores=[0,1,2].map(i=>add(sph(.5,0xffd166,{emissive:0xff8f00,emissiveIntensity:.9}),0,1.4,0));
+    ringAt(0,0,5,0xef5350);
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      cores.forEach((c,i)=>{const a=info.t*2.4+i*Math.PI*2/3;
+        c.position.set(hw.x+Math.cos(a)*3.4,1.4,hw.z+Math.sin(a)*3.4)});
+      if(Math.hypot(hw.x,hw.z)<5&&st.cool<info.t){st.cool=info.t+6;
+        award(st,events,1,'ORBIT CORES CLEARED THE SURGE')}};
+    return st}
+  function buildPortalBoss(){
+    const st=modernBase('portalboss','Portal Boss Phases','Bait the boss charge out of the flashing ring, on the beat');
+    const rings=[[-7,-7],[7,-7],[-7,7],[7,7]].map(([x,z])=>{
+      const m=add(torus(1.9,.18,0xba68c8,{emissive:0x7e57c2,emissiveIntensity:.9}),x,2.2,z);
+      return{x,z,m}});
+    const boss=add(sph(1.3,0x9a6a3b),0,1.6,0);
+    add(cone(.2,1.2,0xffd700),-.6,3,0);add(cone(.2,1.2,0xffd700),.6,3,0);
+    let phase=1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const beat=Math.floor(info.t*1.4),active=rings[beat%4];
+      rings.forEach(r=>r.m.material.emissiveIntensity=r===active?2:.5);
+      boss.position.x+=(active.x-boss.position.x)*.04;
+      boss.position.z+=(active.z-boss.position.z)*.04;
+      if(near(hw,active.x,active.z,2.4)&&st.cool<info.t){
+        st.cool=info.t+8;phase=Math.min(3,phase+1);
+        award(st,events,2,'BOSS PHASE '+phase+' BROKEN')}};
+    return st}
+  function buildPerspective(){
+    const st=modernBase('perspective','Forced Perspective','Align head, apple and tower to make it giant');
+    add(cyl(1.2,1.8,9,0x8d6e63),0,4.5,-EDGE+2);
+    add(cone(2.2,2.6,0x5d4037),0,10.2,-EDGE+2);
+    const apple=add(sph(.8,0xef5350,{emissive:0xb71c1c,emissiveIntensity:.6}),0,1.4,-2);
+    ringAt(0,7,2.2,0xffd166);
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const aligned=Math.abs(hw.x)<1.6&&hw.z>3;
+      apple.scale.setScalar(aligned?2.6:1);
+      if(aligned&&near(hw,0,7,2.4)&&st.cool<info.t){st.cool=info.t+9;
+        award(st,events,3,'GIANT BY PERSPECTIVE')}};
+    return st}
+  function buildImpossible(){
+    const st=modernBase('impossible','Impossible Geometry','Enter an arch at an angle, exit somewhere impossible');
+    const arch=(x,z,ry,c)=>{const g=new THREE.Group();
+      add(box(.6,5,.6,c),-2,2.5,0,g);add(box(.6,5,.6,c),2,2.5,0,g);
+      add(box(4.6,.6,.6,c),0,5,0,g);g.position.set(x,0,z);g.rotation.y=ry;group.add(g)};
+    arch(0,-8,0,0x42a5f5);arch(0,8,0,0xef5350);
+    arch(-8,0,Math.PI/2,0xffd166);arch(8,0,Math.PI/2,0x69f0ae);
+    let last=null;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const doors=[[0,-8],[0,8],[-8,0],[8,0]];
+      doors.forEach(([x,z],i)=>{if(near(hw,x,z,2)&&last!==i){
+        if(last!==null&&st.cool<info.t){st.cool=info.t+7;
+          award(st,events,2,'IMPOSSIBLE EXIT FOUND')}last=i}})};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible};
   return{
     group,
     get state(){return state},

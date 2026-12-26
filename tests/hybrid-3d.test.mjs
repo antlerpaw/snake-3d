@@ -69,15 +69,20 @@ test('black engine replies with a legal move',()=>{
 
 test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
-    ['breakout','chess','dice','falling','maze','mines','pinball',
-     'pong','sokoban','taiko','tower']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,57);
+    ['audio','bomb','breakout','bullet','chess','deck','dice','falling',
+     'impossible','joker','maze','mines','perspective','pinball','pocket',
+     'pong','portalboss','possess','sokoban','stretch','taiko','timeloop','tower']);
+  assert.equal(Object.keys(HYBRID_KINDS).length,69);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
   assert.equal(kindOf('hc-009686-snake-rhythm-circles'),null);
   assert.equal(kindOf('hc-011058-snake-breakout-ice-palace'),'breakout');
   assert.equal(kindOf('hc-011063-snake-chess-pawn-storm'),'chess');
+  // modern mechanics batch: new families, no old family variants
+  assert.equal(kindOf('hc-011088-snake-time-loop-ghost'),'timeloop');
+  assert.equal(kindOf('hc-011097-snake-portal-boss-phases'),'portalboss');
+  assert.equal(kindOf('hc-011099-snake-impossible-geometry'),'impossible');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{

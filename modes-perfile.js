@@ -60,7 +60,19 @@ import M_011084 from './modes/hc-011084-snake-sokoban-tidepool-crates.js';
 import M_011085 from './modes/hc-011085-snake-minesweeper-clock-garden.js';
 import M_011086 from './modes/hc-011086-snake-pinball-volcano-table.js';
 import M_011087 from './modes/hc-011087-snake-tower-defense-orchard-siege.js';
-export const PERFILE_MODES=[M_009681, M_009682, M_009683, M_009684, M_009685, M_009686, M_009687, M_009688, M_009689, M_009690, M_009691, M_009692, M_010533, M_010534, M_010535, M_010536, M_010537, M_010538, M_010539, M_010540, M_010541, M_010542, M_010543, M_010544, M_011052, M_011053, M_011054, M_011055, M_011056, M_011057, M_011058, M_011059, M_011060, M_011061, M_011062, M_011063, M_011064, M_011065, M_011066, M_011067, M_011068, M_011069, M_011070, M_011071, M_011072, M_011073, M_011074, M_011075, M_011076, M_011077, M_011078, M_011079, M_011080, M_011081, M_011082, M_011083, M_011084, M_011085, M_011086, M_011087];
+import M_11088 from './modes/hc-011088-snake-time-loop-ghost.js';
+import M_11089 from './modes/hc-011089-snake-pocket-dimension-orb.js';
+import M_11090 from './modes/hc-011090-snake-joker-order-body.js';
+import M_11091 from './modes/hc-011091-snake-possess-the-furniture.js';
+import M_11092 from './modes/hc-011092-snake-bomb-propulsion.js';
+import M_11093 from './modes/hc-011093-snake-stretch-rooms.js';
+import M_11094 from './modes/hc-011094-snake-audio-plants.js';
+import M_11095 from './modes/hc-011095-snake-deckbuilder-draft.js';
+import M_11096 from './modes/hc-011096-snake-bullet-heaven-orchard.js';
+import M_11097 from './modes/hc-011097-snake-portal-boss-phases.js';
+import M_11098 from './modes/hc-011098-snake-forced-perspective.js';
+import M_11099 from './modes/hc-011099-snake-impossible-geometry.js';
+export const PERFILE_MODES=[M_009681, M_009682, M_009683, M_009684, M_009685, M_009686, M_009687, M_009688, M_009689, M_009690, M_009691, M_009692, M_010533, M_010534, M_010535, M_010536, M_010537, M_010538, M_010539, M_010540, M_010541, M_010542, M_010543, M_010544, M_011052, M_011053, M_011054, M_011055, M_011056, M_011057, M_011058, M_011059, M_011060, M_011061, M_011062, M_011063, M_011064, M_011065, M_011066, M_011067, M_011068, M_011069, M_011070, M_011071, M_011072, M_011073, M_011074, M_011075, M_011076, M_011077, M_011078, M_011079, M_011080, M_011081, M_011082, M_011083, M_011084, M_011085, M_011086, M_011087, M_11088, M_11089, M_11090, M_11091, M_11092, M_11093, M_11094, M_11095, M_11096, M_11097, M_11098, M_11099];
 export const PERFILE_TUPLES=PERFILE_MODES.map(m=>m.tuple);
 // Temporary separate category so players can tell the new era apart from old
 // pack modes while the per-mode file migration runs (Jan, 2026-12-26).
