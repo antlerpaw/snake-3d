@@ -42,7 +42,8 @@ export function joystickDirection(dx, dy, deadZone = 18) {
   return cardinal(dx, dy, deadZone);
 }
 
-export function showsDpad(mode) {
+export function showsDpad(mode, hideDpad = false) {
+  if (hideDpad) return false;
   return mode === 'hybrid' || mode === 'dpad';
 }
 export function usesSwipe(mode) {

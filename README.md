@@ -42,7 +42,7 @@ Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) - a
 - ⚙️ **Settings that persist** — speed (0.7×–2×), arena size
   (21×21 / 25×25 / 31×31), quality (pixel ratio + shadows), camera and sound
   preferences, all in `localStorage`.
-- 📱 **Best phone controls, researched** - swipe anywhere with mid-swipe turn chaining plus a 64px D-pad by default, or switch in Settings to swipe only, D-pad only, floating joystick, or tap zones. Haptics on turn, direction arrow feedback, tutorial hint, safe areas, controls only while playing. Comparison in docs/mobile-controls.md.
+- 📱 **Best phone controls, researched** - swipe anywhere with mid-swipe turn chaining plus a 64px D-pad by default, or switch in Settings to swipe only, D-pad only, floating joystick, or tap zones, with an explicit Hide D-pad toggle that applies immediately and persists. Haptics on turn, direction arrow feedback, tutorial hint, safe areas, controls only while playing. Comparison in docs/mobile-controls.md.
 
 ## 🎮 Controls
 
@@ -50,7 +50,7 @@ Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) - a
 |---|---|
 | WASD / arrow keys | Steer on desktop |
 | Swipe anywhere (24px chaining) + D-pad | Steer on phone, default hybrid |
-| Settings: swipe / D-pad / joystick / tap zones | Phone control scheme |
+| Settings: swipe / D-pad / joystick / tap zones + Hide D-pad toggle | Phone control scheme |
 | Tap (rhythm modes) | Hit circle with the snake head, drag to steer |
 | Player 1: WASD · Player 2: arrow keys | Versus mode |
 | **P** / **Esc** | Pause menu |
@@ -66,6 +66,7 @@ Old mode links keep working: renamed IDs resolve through
 `modes-aliases.js` and rewrite to the current English ID.
 
 ## News 2026-12-26
+- 🙈 **Hide D-pad toggle in Settings** - Jan asked why the D-pad could not be hidden in Settings, so now it can: an explicit Hide D-pad on/off button next to Touch controls, persisted in localStorage and applied immediately in the menu and in game. Swipe only, floating joystick and tap zones hide the D-pad by mode, hybrid and D-pad only show it, and Hide D-pad on overrides both. The tutorial hint follows the setting too.
 - 🌀 **Rhythm Circles is now a true 3D beatmap stage, not a 2D overlay** - Jan called it: the old 512x384 playfield was flat. The map is now geometry in the three.js scene: a raised beatmap stage with glowing edge frame and corner posts under a perspective camera, hit circles as 3D rings and raised discs with light pillars and floating combo numbers, approach rings shrinking 3x to 1x while descending in 3D, sliders as 3D tubes with tick spheres, repeat cone and a follow ball with a green following ring, and the spinner as a rotating 3D vortex with stacked rings that grow with your spins. The 3D snake body walks the stage, the head clicks hit circles, the body follows sliders, coiling spins the spinner, and apples, growth and tail collision stay live. Shadows are on for mobile too so depth reads on a phone in portrait. The canvas overlay is HUD only now (HP, score, accuracy, combo, judgement bursts). Imported .osz and .osu maps play on the same 3D stage, built lazily for the visible window so big maps stay cheap. Play https://antlerpaw.github.io/snake-3d/?mode=hc-009686-snake-rhythm-circles
 - 🎛️ **Handcrafted pack 061: +120 individually authored modes by cwel (10,439 / 100,000)** - theremin antenna tuning loft, marquetry veneer press room, gyrocompass calibration bench, steelpan tuning yard, bobbin lace pillow school, leaded glass came workshop, funicular counterweight pit, salt evaporation pan boardwalk, quill pen cutting desk, concertina reed pan bench, woodturning bowl lathe shed and honeycomb uncapping room in `packs/handcrafted-061.js`, every entry explicit with its own name, description and unique mechanics signature. Catalog regenerated. Play e.g. https://antlerpaw.github.io/snake-3d/?mode=hc-009753-pitch-antenna-rod-theremin-antenna-tuning-loft
 - 🔭 **Handcrafted pack 062: +60 individually authored modes by pedał (10,439 / 100,000)** - astrolabe engraving studio, sourdough starter library, falconry hood stitching loft, glacier core sample freezer, calliope steam organ shed and mushroom spore print archive in `packs/handcrafted-062.js`, every entry explicit with its own name, description and mechanics. Catalog regenerated. Play e.g. https://antlerpaw.github.io/snake-3d/?mode=hc-009873-brass-rete-plate-astrolabe-engraving-studio

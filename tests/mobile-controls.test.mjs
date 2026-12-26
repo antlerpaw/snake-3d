@@ -34,11 +34,18 @@ test('joystick dead zone and dominant axis', () => {
 test('touch modes cover hybrid swipe dpad joystick tap', () => {
   assert.deepEqual(TOUCH_MODES, ['hybrid', 'swipe', 'dpad', 'joystick', 'tap']);
   assert.ok(showsDpad('hybrid') && usesSwipe('hybrid'));
+  assert.ok(showsDpad('dpad'));
   assert.ok(!showsDpad('swipe') && !usesSwipe('dpad'));
+  assert.ok(!showsDpad('joystick') && !showsDpad('tap'));
+  assert.ok(!showsDpad('hybrid', true) && !showsDpad('dpad', true));
 });
 
 test('game wires swipe queue, settings, haptics, hint, safe area', () => {
   assert.match(html, /id="setTouch"/);
+  assert.match(html, /id="dpadbtn"/);
+  assert.match(html, /Hide D-pad/);
+  assert.match(html, /hideDpad/);
+  assert.match(html, /data-hide-dpad="true"/);
   assert.match(html, /id="touchhint"/);
   assert.match(html, /id="joy"/);
   assert.match(html, /swipeStep\(ptr\.anchor,point\)/);

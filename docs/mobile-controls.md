@@ -68,3 +68,5 @@ shows on the first runs until the first turn. Controls render only
 while playing, respect safe areas, and keep 48dp minimum targets.
 Rhythm hybrid modes keep tap to hit: a tap with no drag hits, a drag
 steers the snake head, so osu style play stays touch friendly.
+
+Hide D-pad: Settings has an explicit Hide D-pad toggle, persisted and applied immediately. Swipe only, joystick and tap zones hide the D-pad by mode, hybrid and D-pad only show it unless Hide D-pad is on.

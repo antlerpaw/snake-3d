@@ -175,6 +175,7 @@
   #touch button{min-height:64px;font-size:24px}
   @media(max-width:700px),(max-height:500px){body.playing #touch{display:grid}}
   body[data-touch="swipe"] #touch,body[data-touch="joystick"] #touch,body[data-touch="tap"] #touch{display:none!important}
+  body[data-hide-dpad="true"] #touch{display:none!important}
   #joy{position:fixed;width:128px;height:128px;border-radius:50%;z-index:44;display:none;touch-action:none;
     background:color-mix(in srgb,var(--md-sys-color-surface-container-high) 55%,transparent);
     border:2px solid var(--md-sys-color-outline-variant);pointer-events:none}
@@ -349,6 +350,7 @@
     <label>🐍 Snake skin<select id="setSkin"></select></label>
     <label>🎨 Arena theme<select id="setTheme"></select></label>
     <label>📱 Touch controls<select id="setTouch"><option value="hybrid">Swipe + D-pad (best)</option><option value="swipe">Swipe only</option><option value="dpad">D-pad only</option><option value="joystick">Floating joystick</option><option value="tap">Tap zones</option></select></label>
+    <label>Hide D-pad<button id="dpadbtn" type="button" aria-pressed="false">🙈 Hide D-pad: off</button></label>
     <label>Haptics<button id="hapticsbtn" type="button">📳 Haptics: on</button></label>
   </div>
   <div id="metapanel"></div>
@@ -389,11 +391,11 @@ const shrinkBounds=()=>{const d=dna();if(mode==='shrinking')return boardBounds(s
   return{min:0,max:N-1}};
 import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,MODES_ROUND_FOUR,MODES_ROUND_FIVE,MODES_SWARM,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
 const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO,...MODES_ROUND_THREE,...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM];
-const SETTINGS=(()=>{try{const s={speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest',touch:'hybrid',haptics:true,...JSON.parse(localStorage.getItem('snake3d-settings')||'{}')};
+const SETTINGS=(()=>{try{const s={speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest',touch:'hybrid',hideDpad:false,haptics:true,...JSON.parse(localStorage.getItem('snake3d-settings')||'{}')};
   if(![21,25,31].includes(s.arena))s.arena=21;if(!['low','medium','high'].includes(s.quality))s.quality='high';
   if(!SKINS[s.skin])s.skin='classic';if(!THEMES[s.theme])s.theme='forest';
-  if(!TOUCH_MODES.includes(s.touch))s.touch='hybrid';s.haptics=s.haptics!==false;
-  s.speed=Math.min(2,Math.max(.5,+s.speed||1));return s}catch(e){return{speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest',touch:'hybrid',haptics:true}}})();
+  if(!TOUCH_MODES.includes(s.touch))s.touch='hybrid';s.hideDpad=s.hideDpad===true;s.haptics=s.haptics!==false;
+  s.speed=Math.min(2,Math.max(.5,+s.speed||1));return s}catch(e){return{speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest',touch:'hybrid',hideDpad:false,haptics:true}}})();
 const saveSettings=()=>localStorage.setItem('snake3d-settings',JSON.stringify(SETTINGS));
 const N=SETTINGS.arena, HALF=(N-1)/2, ASCALE=N/21;
 const $=id=>document.getElementById(id);
@@ -1310,14 +1312,14 @@ function flashArrow(dir,x,y){const a=$('swipearrow');a.textContent=ARROWS[dir.x+
   clearTimeout(flashArrow.t);flashArrow.t=setTimeout(()=>a.style.opacity='0',260)}
 let hintShown=false;
 function showTouchHint(){if(hintShown||!(matchMedia('(pointer:coarse)').matches||innerWidth<700))return;
-  const h=$('touchhint');const text={hybrid:'👆 Swipe anywhere to turn, or use the D-pad',
+  const h=$('touchhint');const text={hybrid:SETTINGS.hideDpad?'👆 Swipe anywhere to turn. D-pad hidden in Settings':'👆 Swipe anywhere to turn, or use the D-pad',
     swipe:'👆 Swipe anywhere to turn. One drag can chain turns!',
-    dpad:'👆 Tap the D-pad arrows to turn',joystick:'🕹️ Touch and lean the joystick to turn',
+    dpad:SETTINGS.hideDpad?'👆 D-pad hidden. Unhide it in Settings to turn':'👆 Tap the D-pad arrows to turn',joystick:'🕹️ Touch and lean the joystick to turn',
     tap:'👆 Tap a side of the screen to turn that way'}[SETTINGS.touch];
   h.textContent=text;h.style.display='block';hintShown=true;
   clearTimeout(showTouchHint.t);showTouchHint.t=setTimeout(hideTouchHint,6000)}
 function hideTouchHint(){$('touchhint').style.display='none'}
-function applyTouchMode(){document.body.dataset.touch=SETTINGS.touch}
+function applyTouchMode(){document.body.dataset.touch=SETTINGS.touch;document.body.dataset.hideDpad=String(SETTINGS.hideDpad===true);const t=$('touch');if(t)t.style.display=showsDpad(SETTINGS.touch,SETTINGS.hideDpad)?'':'none'}
 applyTouchMode();
 let ptr=null;
 addEventListener('pointerdown',e=>{
@@ -1666,7 +1668,7 @@ function syncSettingsUI(){
   $('setSpeed').value=String(SETTINGS.speed);$('setArena').value=String(SETTINGS.arena);
   $('setQuality').value=SETTINGS.quality;
   $('ghostbtn').textContent='👻 Ghost: '+(SETTINGS.ghost?'on':'off');
-  $('setTouch').value=SETTINGS.touch;$('hapticsbtn').textContent='📳 Haptics: '+(SETTINGS.haptics?'on':'off');applyTouchMode();
+  $('setTouch').value=SETTINGS.touch;$('dpadbtn').textContent='🙈 Hide D-pad: '+(SETTINGS.hideDpad?'on':'off');$('dpadbtn').setAttribute('aria-pressed',String(SETTINGS.hideDpad));$('hapticsbtn').textContent='📳 Haptics: '+(SETTINGS.haptics?'on':'off');applyTouchMode();
   $('modesearch').placeholder=`Search ${TOTAL_MODE_COUNT.toLocaleString('en-US')} handcrafted modes`;const hc=$('handcount');if(hc)hc.textContent=TOTAL_MODE_COUNT.toLocaleString('en-US')}
 $('setSpeed').addEventListener('change',e=>{SETTINGS.speed=+e.target.value;saveSettings();
   toast('⚙️ Speed '+SETTINGS.speed+'× — applies from the next run');reset()});
@@ -1685,6 +1687,8 @@ $('setTheme').addEventListener('change',e=>{SETTINGS.theme=e.target.value;saveSe
   toast('🎨 Arena theme: '+THEMES[SETTINGS.theme].label)});
 $('setTouch').addEventListener('change',e=>{SETTINGS.touch=e.target.value;saveSettings();applyTouchMode();
   hintShown=false;toast('📱 Touch controls: '+e.target.selectedOptions[0].textContent)});
+$('dpadbtn').addEventListener('click',()=>{SETTINGS.hideDpad=!SETTINGS.hideDpad;saveSettings();syncSettingsUI();
+  hintShown=false;toast(SETTINGS.hideDpad?'🙈 D-pad hidden':'🎮 D-pad shown in hybrid and D-pad modes')});
 $('hapticsbtn').addEventListener('click',()=>{SETTINGS.haptics=!SETTINGS.haptics;saveSettings();syncSettingsUI();
   if(SETTINGS.haptics&&navigator.vibrate)navigator.vibrate(12);
   toast('📳 Haptics '+(SETTINGS.haptics?'on':'off'))});
