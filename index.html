@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var t=new URLSearchParams(location.search).get("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Snake 3D 🐍 Antler &amp; Paw Labs</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,sans-serif;background:#0b1d12;color:#eaffea;overflow:hidden}
+  body{font-family:system-ui,sans-serif;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);overflow:hidden}
   #game{position:fixed;inset:0}
   #hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-weight:700;text-shadow:0 2px 6px #000;z-index:5;flex-wrap:wrap}
   .pill{background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
@@ -18,7 +19,7 @@
   #modesearch{width:100%;padding:10px;border-radius:10px;border:2px solid #39d353;background:#0b2a16;color:#eaffea;font:inherit;margin-top:12px}
   button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px;cursor:pointer;background:#1d5c33;color:#eaffea}
   button.sel{background:#39d353;color:#06240f}
-  #start{position:sticky;bottom:0;z-index:2;background:#ffd23f;color:#3a2a00;width:100%;font-size:20px;margin-top:10px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  #start{position:sticky;bottom:0;z-index:2;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);width:100%;font-size:20px;margin-top:10px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
   #modepager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:4px 0 8px}
   #modepager button{background:#0b2a16;border:2px solid #39d353;font-size:14px;padding:9px 14px;min-height:40px}
   #modepager button:disabled{opacity:.4;cursor:default}
@@ -51,7 +52,7 @@
   #pause{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,12,6,.62);backdrop-filter:blur(5px);z-index:11;padding:16px}
   #pause .card{max-width:380px}
   #pause button{width:100%;margin:6px 0}
-  #pause .primary{background:#ffd23f;color:#3a2a00;font-size:19px}
+  #pause .primary{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);font-size:19px}
   .bar{position:fixed;left:0;right:0;height:7vh;background:#000;z-index:4;transition:transform .6s;pointer-events:none}
   #barTop{top:0;transform:translateY(-100%)}#barBot{bottom:0;transform:translateY(100%)}
   body.cinematic #barTop,body.cinematic #barBot{transform:none}
@@ -73,20 +74,101 @@
     #toast{bottom:170px;width:92vw;text-align:center}
   }
   #game canvas{display:block;width:100%;height:100%}
-  /* Material 3 Expressive mobile UI (m3.material.io): dynamic color roles,
-     expressive shapes, containment, 48dp touch targets, safe areas. */
-  :root{--m3-primary:#7ee787;--m3-on-primary:#06240f;--m3-surface:#16241b;--m3-surface-high:#22392a;--m3-tertiary:#ffd23f;--m3-outline:#4a7a58}
+/* Material 3 Expressive color system (m3.material.io), seed #6750A4.
+     Tonal palettes primary/secondary/tertiary/neutral/neutral-variant/error
+     mapped to semantic roles, light tone 40 containers 90, dark tone 80
+     containers 30, surface containers lowest to highest. Every fill is
+     paired with its on- role. No raw brand hex in components below. */
+  :root{color-scheme:light;--md-sys-color-primary:#6750A4;--md-sys-color-on-primary:#FFFFFF;--md-sys-color-primary-container:#EADDFF;--md-sys-color-on-primary-container:#21005D;--md-sys-color-secondary:#625B71;--md-sys-color-on-secondary:#FFFFFF;--md-sys-color-secondary-container:#E8DEF8;--md-sys-color-on-secondary-container:#1D192B;--md-sys-color-tertiary:#7D5260;--md-sys-color-on-tertiary:#FFFFFF;--md-sys-color-tertiary-container:#FFD8E4;--md-sys-color-on-tertiary-container:#31111D;--md-sys-color-error:#BA1A1A;--md-sys-color-on-error:#FFFFFF;--md-sys-color-error-container:#FFDAD6;--md-sys-color-on-error-container:#410002;--md-sys-color-surface:#FEF7FF;--md-sys-color-surface-dim:#DED8E1;--md-sys-color-surface-bright:#FEF7FF;--md-sys-color-surface-container-lowest:#FFFFFF;--md-sys-color-surface-container-low:#F7F2FA;--md-sys-color-surface-container:#F3EDF7;--md-sys-color-surface-container-high:#ECE6F0;--md-sys-color-surface-container-highest:#E6E0E9;--md-sys-color-on-surface:#1D1B20;--md-sys-color-on-surface-variant:#49454F;--md-sys-color-outline:#79747E;--md-sys-color-outline-variant:#CAC4D0;--md-sys-color-inverse-surface:#322F35;--md-sys-color-inverse-on-surface:#F5EFF7;--md-sys-color-inverse-primary:#D0BCFF;--md-sys-color-scrim:#000000;--md-sys-color-shadow:#000000;
+    --m3-primary:var(--md-sys-color-primary);--m3-on-primary:var(--md-sys-color-on-primary);
+    --m3-surface:var(--md-sys-color-surface-container-low);--m3-surface-high:var(--md-sys-color-surface-container-high);
+    --m3-tertiary:var(--md-sys-color-tertiary);--m3-outline:var(--md-sys-color-outline-variant)}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--md-sys-color-primary:#D0BCFF;--md-sys-color-on-primary:#381E72;--md-sys-color-primary-container:#4F378B;--md-sys-color-on-primary-container:#EADDFF;--md-sys-color-secondary:#CCC2DC;--md-sys-color-on-secondary:#332D41;--md-sys-color-secondary-container:#4A4458;--md-sys-color-on-secondary-container:#E8DEF8;--md-sys-color-tertiary:#EFB8C8;--md-sys-color-on-tertiary:#633B48;--md-sys-color-tertiary-container:#7D5260;--md-sys-color-on-tertiary-container:#FFD8E4;--md-sys-color-error:#FFB4AB;--md-sys-color-on-error:#690005;--md-sys-color-error-container:#93000A;--md-sys-color-on-error-container:#FFDAD6;--md-sys-color-surface:#141218;--md-sys-color-surface-dim:#141218;--md-sys-color-surface-bright:#3B383E;--md-sys-color-surface-container-lowest:#0F0D13;--md-sys-color-surface-container-low:#1D1B20;--md-sys-color-surface-container:#211F26;--md-sys-color-surface-container-high:#2B2930;--md-sys-color-surface-container-highest:#36343B;--md-sys-color-on-surface:#E6E0E9;--md-sys-color-on-surface-variant:#CAC4D0;--md-sys-color-outline:#938F99;--md-sys-color-outline-variant:#49454F;--md-sys-color-inverse-surface:#E6E0E9;--md-sys-color-inverse-on-surface:#322F35;--md-sys-color-inverse-primary:#6750A4;--md-sys-color-scrim:#000000;--md-sys-color-shadow:#000000;}}
+  :root[data-theme="dark"]{color-scheme:dark;--md-sys-color-primary:#D0BCFF;--md-sys-color-on-primary:#381E72;--md-sys-color-primary-container:#4F378B;--md-sys-color-on-primary-container:#EADDFF;--md-sys-color-secondary:#CCC2DC;--md-sys-color-on-secondary:#332D41;--md-sys-color-secondary-container:#4A4458;--md-sys-color-on-secondary-container:#E8DEF8;--md-sys-color-tertiary:#EFB8C8;--md-sys-color-on-tertiary:#633B48;--md-sys-color-tertiary-container:#7D5260;--md-sys-color-on-tertiary-container:#FFD8E4;--md-sys-color-error:#FFB4AB;--md-sys-color-on-error:#690005;--md-sys-color-error-container:#93000A;--md-sys-color-on-error-container:#FFDAD6;--md-sys-color-surface:#141218;--md-sys-color-surface-dim:#141218;--md-sys-color-surface-bright:#3B383E;--md-sys-color-surface-container-lowest:#0F0D13;--md-sys-color-surface-container-low:#1D1B20;--md-sys-color-surface-container:#211F26;--md-sys-color-surface-container-high:#2B2930;--md-sys-color-surface-container-highest:#36343B;--md-sys-color-on-surface:#E6E0E9;--md-sys-color-on-surface-variant:#CAC4D0;--md-sys-color-outline:#938F99;--md-sys-color-outline-variant:#49454F;--md-sys-color-inverse-surface:#E6E0E9;--md-sys-color-inverse-on-surface:#322F35;--md-sys-color-inverse-primary:#6750A4;--md-sys-color-scrim:#000000;--md-sys-color-shadow:#000000;}
+  body{background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);
+    font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+  #overlay,#pause{background:color-mix(in srgb,var(--md-sys-color-scrim) 38%,transparent)}
+  .card{background:var(--md-sys-color-surface-container-low);color:var(--md-sys-color-on-surface);
+    border:1px solid var(--md-sys-color-outline-variant);border-radius:28px;
+    box-shadow:0 1px 2px color-mix(in srgb,var(--md-sys-color-shadow) 30%,transparent),0 8px 24px color-mix(in srgb,var(--md-sys-color-shadow) 18%,transparent)}
+  .card h1{color:var(--md-sys-color-on-surface);letter-spacing:-.02em}
+  .card p{color:var(--md-sys-color-on-surface-variant);opacity:1}
+  .card b,.card strong{color:var(--md-sys-color-on-surface)}
+  #dailyinfo{color:var(--md-sys-color-tertiary)}
+  /* M3 type scale: display/headline/title/body/label, expressive motion */
+  .card h1{font-size:32px;font-weight:700;line-height:1.15}
+  .card p{font-size:14px;line-height:1.5}
+  button{font-size:14px;font-weight:700;letter-spacing:.01em}
+  #start{font-size:20px;font-weight:800;letter-spacing:.04em}
+  .modes button{font-size:13px}
+  #beatmapbox summary{color:var(--md-sys-color-on-surface);font-size:15px}
+  #pause .card{background:var(--md-sys-color-surface-container-high)}
+  #pause button{margin:6px 0}
+  .card::-webkit-scrollbar,.modes::-webkit-scrollbar{width:8px}
+  .card::-webkit-scrollbar-thumb,.modes::-webkit-scrollbar-thumb{
+    background:var(--md-sys-color-outline-variant);border-radius:999px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  #beatmapurl{background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface);
+    border:1px solid var(--md-sys-color-outline-variant)}
+  #beatmaplist button{display:block;width:100%;margin:6px 0;text-align:left;border-radius:16px;
+    background:var(--md-sys-color-surface-container);color:var(--md-sys-color-on-surface);
+    border:1px solid var(--md-sys-color-outline-variant)}
+  /* Filled button = primary/on-primary. Tonal = secondary-container.
+     Tertiary container only for the expressive Mode of the Day accent. */
+  button{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);
+    border:0;transition:background .18s,border-radius .25s,transform .18s}
+  button:hover{background:color-mix(in srgb,var(--md-sys-color-on-secondary-container) 8%,var(--md-sys-color-secondary-container))}
+  button:active{background:color-mix(in srgb,var(--md-sys-color-on-secondary-container) 12%,var(--md-sys-color-secondary-container));border-radius:16px}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--md-sys-color-primary);outline-offset:2px}
+  button.sel{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+  #start,#pause .primary{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);
+    box-shadow:0 1px 3px color-mix(in srgb,var(--md-sys-color-shadow) 30%,transparent),0 6px 16px color-mix(in srgb,var(--md-sys-color-primary) 35%,transparent)}
+  #start:hover,#pause .primary:hover{background:color-mix(in srgb,var(--md-sys-color-on-primary) 8%,var(--md-sys-color-primary))}
+  #motdbtn{background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)}
+  #infbtn{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+  .modes button{background:var(--md-sys-color-surface-container);color:var(--md-sys-color-on-surface);
+    border:1px solid var(--md-sys-color-outline-variant)}
+  .modes button:hover{background:var(--md-sys-color-surface-container-high)}
+  .modes button.sel{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);
+    border-color:var(--md-sys-color-primary)}
+  .modes button.new-era{border:2px solid var(--md-sys-color-tertiary);
+    background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);box-shadow:none}
+  /* Search bar and filled text field: surface-container-highest */
+  #modesearch{background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface);
+    border:1px solid var(--md-sys-color-outline-variant);border-radius:28px;padding:14px 20px;min-height:56px}
+  #modesearch::placeholder{color:var(--md-sys-color-on-surface-variant)}
+  #modesearch:focus{border-color:var(--md-sys-color-primary);outline:2px solid var(--md-sys-color-primary)}
+  #browsefilter,#pagejump,.settings select,.settings button,.metarow button,#modepager button{
+    background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);
+    border:1px solid var(--md-sys-color-outline-variant);border-radius:16px}
+  #modepager button:disabled{opacity:.38}
+  #metapanel{background:var(--md-sys-color-surface-container);color:var(--md-sys-color-on-surface-variant)}
+  .settings label{color:var(--md-sys-color-on-surface-variant)}
+  /* Assist chips over the arena, snackbar toast = inverse surface */
+  .pill,#controls button{background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);
+    border:1px solid var(--md-sys-color-outline-variant);text-shadow:none;
+    box-shadow:0 1px 3px color-mix(in srgb,var(--md-sys-color-shadow) 25%,transparent)}
+  #hud{text-shadow:none}
+  #toast{background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface);border:0;border-radius:12px}
+  #touch button{background:color-mix(in srgb,var(--md-sys-color-primary-container) 88%,transparent);
+    color:var(--md-sys-color-on-primary-container);border:1px solid var(--md-sys-color-outline-variant);
+    box-shadow:0 2px 8px color-mix(in srgb,var(--md-sys-color-shadow) 30%,transparent)}
+  #touch button:active{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+  #mutlog{background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface);
+    border:1px solid var(--md-sys-color-outline-variant)}
+  #mutlog div:first-child{color:var(--md-sys-color-inverse-primary)}
+  /* M3E containment, expressive shapes, 48dp touch, safe areas. */
   #hybrid{position:fixed;inset:0;z-index:3;pointer-events:none}
   body:not(.playing) #touch{display:none!important}
   body.playing #mascotWrap{display:none!important}
-  body.playing #bugbtn{left:calc(10px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom))!important;width:48px!important;height:48px!important}
-  #toast{top:calc(96px + env(safe-area-inset-top));bottom:auto;z-index:30;max-width:min(92vw,520px);text-align:center;background:var(--m3-surface-high);border:2px solid var(--m3-outline);border-radius:20px;padding:10px 18px}
+  body.playing #bugbtn{left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom))!important}
+  #toast{top:calc(96px + env(safe-area-inset-top));bottom:auto;z-index:30;max-width:min(92vw,520px);text-align:center;padding:12px 18px}
   #overlay{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
-  .card{background:var(--m3-surface);border:2px solid var(--m3-outline);border-radius:32px 32px 32px 12px}
+  .card{border-radius:32px 32px 32px 12px}
   button{min-height:48px;border-radius:999px}
   #start{border-radius:28px 12px 28px 12px;min-height:56px}
-  .modes button{border-radius:20px 20px 20px 8px;background:var(--m3-surface-high)}
-  .pill{background:var(--m3-surface-high);border:1px solid var(--m3-outline)}
+  .modes button{border-radius:20px 20px 20px 8px}
+  
   #touch button{border-radius:20px 20px 20px 8px;min-height:56px}
   @media(max-width:640px){
     #controls{top:calc(86px + env(safe-area-inset-top));bottom:auto;right:calc(6px + env(safe-area-inset-right));flex-direction:row}
@@ -94,8 +176,8 @@
     #toast{top:calc(142px + env(safe-area-inset-top));width:auto}
     .card{max-height:calc(100dvh - 84px)}
     #overlay{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-    #mascotWrap{left:auto!important;right:calc(8px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));top:auto!important;width:48px!important}
-    #mascotWrap svg{width:48px!important;height:auto!important}
+    #mascotWrap{left:auto!important;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));top:auto!important;width:auto!important}
+    #mascotWrap svg{display:none!important}
     #mascotBubble{display:none!important}
   }
 </style>
@@ -110,11 +192,11 @@
     if(shown||window.__gameBooted)return;shown=true;
     var d=document.createElement('div');
     d.id='booterror';
-    d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#0b1d12;color:#eaffea;font-family:system-ui,sans-serif;padding:20px;text-align:center';
+    d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);font-family:system-ui,sans-serif;padding:20px;text-align:center';
     d.innerHTML='<div style="max-width:420px"><h1 style="font-size:26px;margin-bottom:10px">Game could not start</h1>'
       +'<p style="line-height:1.5;margin-bottom:8px">The 3D engine did not load on this device. This is a known mobile issue we are fixing, it is not your fault.</p>'
       +'<p style="font-size:13px;opacity:.85;word-break:break-word;margin-bottom:14px">'+String(msg||'').replace(/</g,'&lt;')+'</p>'
-      +'<button onclick="location.reload()" style="font:inherit;font-weight:800;border:0;border-radius:12px;padding:14px 22px;background:#ffd23f;color:#3a2a00;cursor:pointer">Reload game</button>'
+      +'<button onclick="location.reload()" style="font:inherit;font-weight:800;border:0;border-radius:12px;padding:14px 22px;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);cursor:pointer">Reload game</button>'
       +'<p style="font-size:13px;opacity:.85;margin-top:12px">Still blank after reload? Tap the ladybug button and send a report, it helps the DAO fix your exact phone.</p></div>';
     (document.body||document.documentElement).appendChild(d);
   }
@@ -218,6 +300,20 @@
     <button id="exportbtn">⬇️ Export Save JSON</button>
     <button id="importbtn">⬆️ Import Save JSON</button>
   </div>
+  <details id="beatmapbox" style="margin-top:12px;text-align:left">
+    <summary style="font-weight:800;cursor:pointer;min-height:48px">🎯 Rhythm beatmaps: import from osu! (.osz / .osu / .osk)</summary>
+    <p style="font-size:13px">Paste an osu.ppy.sh beatmapset link or ID to open the official page or download, then import the file you downloaded. Imported maps and skins play locally in your browser only, nothing is uploaded or redistributed. No login bypass, no bulk scraping.</p>
+    <input id="beatmapurl" placeholder="https://osu.ppy.sh/beatmapsets/123456 or ID" style="width:100%;padding:14px;border-radius:28px;min-height:56px;font:inherit;margin:6px 0">
+    <div class="metarow">
+      <button id="beatmapopen" type="button">↗ Open on osu.ppy.sh</button>
+      <button id="beatmapdl" type="button">⬇ Download from osu.ppy.sh</button>
+      <button id="beatmapfilebtn" type="button">📂 Import .osz / .osu / .osk</button>
+      <button id="beatmapbuiltin" type="button">🐍 Play built-in original map</button>
+    </div>
+    <input type="file" id="beatmapfile" accept=".osz,.osu,.osk" style="display:none">
+    <p id="beatmapstatus" style="font-size:13px;font-weight:700"></p>
+    <div id="beatmaplist"></div>
+  </details>
   <input type="file" id="importfile" accept="application/json,.json" style="display:none">
   <div class="settings">
     <label>⚙️ Speed<select id="setSpeed"><option value="0.7">Chill 0.7×</option><option value="1">Normal 1×</option><option value="1.4">Fast 1.4×</option><option value="2">Turbo 2×</option></select></label>
@@ -245,7 +341,9 @@ import {resolveMode} from './modes-aliases.js';
 import {INFINITE_COUNT,isInfiniteId,infiniteModeById,randomInfiniteId,searchInfinite} from './modes-infinite.js';
 import {HANDCRAFTED_MODES,HANDCRAFTED_TARGET} from './modes-handcrafted.js';
 import {NEW_ERA_IDS,NEW_ERA_SET,NEW_ERA_LABEL,isNewEraMode} from './modes-perfile.js';
-import {drawHybrid} from './hybrid-overlay.js';
+import {drawHybrid,rhythmPlayfield} from './hybrid-overlay.js';
+import {builtinMap,parseOsu,createRhythmState,rhythmTap,rhythmMove,rhythmUpdate,
+  unzipEntries,parseSkinIni,beatmapsetId,judgeTaiko} from './rhythm-osu.js';
 import {deriveDNA,rulesSummary,obstacleCells,mulberry} from './mode-dna.js';
 import {buildSearchIndex,searchModes} from './snake-search.js';
 import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
@@ -1277,9 +1375,18 @@ $('motdbtn').addEventListener('click',()=>{
   selectMode(ALL_MODE_IDS[(seed*2654435761>>>0)%ALL_MODE_IDS.length]);
   toast('👑 Mode of the Day loaded, hit PLAY!')});
 
-// New era hybrid playfield: tap judgement for rhythm/taiko, flippers for
-// pinball, and a tiny original WebAudio beat (no imported music).
+// New era hybrid playfield. Rhythm circles is Snake 3D on the beatmap:
+// the 3D snake head is the cursor (grid mapped to 512x384 osu! coords),
+// tap or click judges timing only when the head is on the circle, the
+// body follows sliders, and coiling the head around the centre spins the
+// spinner. Tail growth and tail collision stay live underneath.
 let hybridJudge='',hybridJudgeUntil=0,hybridCombo=0,hybridHitSide='',hybridAudio=null,hybridBeatTimer=null;
+let rhythmState=null,rhythmStartAt=0,rhythmMap=builtinMap(),rhythmAudioEl=null,rhythmSkin=null;
+let importedMaps=[];
+try{importedMaps=JSON.parse(localStorage.getItem('snake-imported-beatmaps')||'[]')}catch(e){}
+function headOsu(){const h=snake[0]||{x:10,z:10};
+  return{x:(h.x+.5)/(N||21)*512,y:(h.z+.5)/(N||21)*384}}
+function rhythmNow(){return performance.now()-rhythmStartAt}
 function hybridBeatNote(freq,when,dur,type='sine',gain=.12){
   if(!hybridAudio)return;const o=hybridAudio.createOscillator(),g=hybridAudio.createGain();
   o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,when);
@@ -1294,24 +1401,139 @@ function startHybridMusic(){
   hybridBeatTimer=setInterval(()=>{
     if(state!=='playing'||!(mode==='hc-009686-snake-rhythm-circles'||mode==='hc-009687-snake-taiko-drum-lane')){
       clearInterval(hybridBeatTimer);hybridBeatTimer=null;return}
+    if(rhythmAudioEl&&!rhythmAudioEl.paused)return; // imported song is the music
     const now=hybridAudio.currentTime;
     if(mode==='hc-009687-snake-taiko-drum-lane')hybridBeatNote(step%4===2?196:98,now,.18,'sine',.22);
     else hybridBeatNote(notes[step%notes.length],now,.22,'triangle',.1);
     step++;
   },500);
 }
+function startRhythm(){
+  rhythmState=createRhythmState(rhythmMap);
+  if(rhythmSkin&&rhythmSkin.comboColors.length)
+    rhythmState.objects.forEach((o,i)=>o.color=rhythmSkin.comboColors[i%rhythmSkin.comboColors.length]);
+  rhythmStartAt=performance.now()+250;
+  hybridCombo=0;
+  if(rhythmAudioEl){rhythmAudioEl.currentTime=0;
+    setTimeout(()=>rhythmAudioEl&&rhythmAudioEl.play().catch(()=>{}),250)}
+  startHybridMusic();
+}
 addEventListener('pointerdown',e=>{
   if(state!=='playing'||!isNewEraMode(mode)||(e.target.closest&&e.target.closest('button')))return;
   startHybridMusic();
-  const phase=Math.abs(((performance.now()/500)%1)-.5); // 0 = on the beat
+  hybridHitSide=e.clientX<innerWidth/2?'left':'right';
+  setTimeout(()=>hybridHitSide='',220);
+  if(mode==='hc-009686-snake-rhythm-circles'&&rhythmState){
+    const h=headOsu();
+    hybridJudge=rhythmTap(rhythmState,rhythmNow(),h.x,h.y);
+    hybridCombo=rhythmState.combo;hybridJudgeUntil=performance.now()+650;
+    return;
+  }
+  if(mode==='hc-009687-snake-taiko-drum-lane'){
+    // don = left tap on red notes, kat = right tap on blue notes, 500ms grid
+    const beat=Math.round(performance.now()/500),err=performance.now()-beat*500;
+    const wantKat=beat%3===2,isKat=hybridHitSide==='right';
+    const j=judgeTaiko(err,6);
+    hybridJudge=(wantKat===isKat)?j.label:'MISS';
+    hybridCombo=hybridJudge==='MISS'?0:hybridCombo+1;
+    hybridJudgeUntil=performance.now()+650;
+    return;
+  }
+  const phase=Math.abs(((performance.now()/500)%1)-.5);
   hybridJudge=phase<.09?'PERFECT':phase<.22?'GOOD':'MISS';
   hybridCombo=hybridJudge==='MISS'?0:hybridCombo+1;
   hybridJudgeUntil=performance.now()+650;
-  hybridHitSide=e.clientX<innerWidth/2?'left':'right';
-  setTimeout(()=>hybridHitSide='',220);
 });
-addEventListener('keydown',()=>{if(state==='playing'&&isNewEraMode(mode))startHybridMusic()});
+addEventListener('keydown',e=>{
+  if(state!=='playing'||!isNewEraMode(mode))return;
+  startHybridMusic();
+  if((e.code==='KeyZ'||e.code==='KeyX')&&mode==='hc-009686-snake-rhythm-circles'&&rhythmState){
+    const h=headOsu();hybridJudge=rhythmTap(rhythmState,rhythmNow(),h.x,h.y);
+    hybridCombo=rhythmState.combo;hybridJudgeUntil=performance.now()+650;
+  }
+});
+// ---- beatmap import: official links plus user files, local only ----
+function beatmapStatus(msg){const el=$('beatmapstatus');if(el)el.textContent=msg}
+function renderBeatmapList(){
+  const list=$('beatmaplist');if(!list)return;list.innerHTML='';
+  importedMaps.forEach((m,i)=>{
+    const b=document.createElement('button');b.type='button';
+    b.textContent='▶ '+m.title+(m.version?' ['+m.version+']':'')+' · '+m.objects+' objects';
+    b.onclick=()=>{rhythmMap=parseOsu(m.text);rhythmAudioEl=null;
+      selectMode('hc-009686-snake-rhythm-circles');startGame()};
+    list.appendChild(b);
+  });
+}
+async function importBeatmapFile(file){
+  const name=file.name.toLowerCase();
+  try{
+    if(name.endsWith('.osu')){
+      const text=await file.text();const map=parseOsu(text);
+      if(!map.objects.length)throw new Error('No hit objects in that .osu file');
+      importedMaps.unshift({title:map.title,version:map.version,objects:map.objects.length,text});
+      rhythmMap=map;rhythmAudioEl=null;
+    }else if(name.endsWith('.osz')||name.endsWith('.osk')){
+      const entries=await unzipEntries(await file.arrayBuffer());
+      if(name.endsWith('.osk')){
+        const ini=entries.find(e=>e.name.toLowerCase().endsWith('skin.ini'));
+        rhythmSkin=parseSkinIni(ini?new TextDecoder().decode(ini.data):'');
+        beatmapStatus('Skin imported locally: '+rhythmSkin.name+
+          ' ('+entries.length+' files, '+rhythmSkin.comboColors.length+' combo colors). It applies to rhythm circles.');
+        return;
+      }
+      const osuFiles=entries.filter(e=>e.name.toLowerCase().endsWith('.osu'));
+      if(!osuFiles.length)throw new Error('No .osu difficulties inside that .osz');
+      for(const f of osuFiles){
+        const text=new TextDecoder().decode(f.data);const map=parseOsu(text);
+        importedMaps.unshift({title:map.title,version:map.version,objects:map.objects.length,text});
+      }
+      rhythmMap=parseOsu(new TextDecoder().decode(osuFiles[0].data));
+      const audio=entries.find(e=>e.name.split('/').pop().toLowerCase()===
+        (rhythmMap.audioFile||'').split(/[\\/]/).pop().toLowerCase());
+      rhythmAudioEl=audio?new Audio(URL.createObjectURL(
+        new Blob([audio.data],{type:'audio/mpeg'}))):null;
+    }else throw new Error('Pick a .osz, .osu or .osk file');
+    importedMaps=importedMaps.slice(0,12);
+    try{localStorage.setItem('snake-imported-beatmaps',JSON.stringify(importedMaps))}catch(e){}
+    renderBeatmapList();
+    beatmapStatus('Imported locally: '+rhythmMap.title+' ['+rhythmMap.version+'], '+
+      rhythmMap.objects.length+' objects. Tap it in the list or press PLAY on Rhythm Circles.');
+    selectMode('hc-009686-snake-rhythm-circles');
+  }catch(err){beatmapStatus('Import failed: '+err.message)}
+}
+$('beatmapopen').addEventListener('click',()=>{
+  const id=beatmapsetId($('beatmapurl').value);
+  if(!id)return beatmapStatus('Paste an osu.ppy.sh beatmapset link or numeric ID first.');
+  open('https://osu.ppy.sh/beatmapsets/'+id,'_blank','noopener');
+});
+$('beatmapdl').addEventListener('click',()=>{
+  const id=beatmapsetId($('beatmapurl').value);
+  if(!id)return beatmapStatus('Paste an osu.ppy.sh beatmapset link or numeric ID first.');
+  beatmapStatus('Opening the official osu.ppy.sh download. If it asks you to log in, that is osu! itself, we never bypass it. Then import the .osz here.');
+  open('https://osu.ppy.sh/beatmapsets/'+id+'/download','_blank','noopener');
+});
+$('beatmapfilebtn').addEventListener('click',()=>$('beatmapfile').click());
+$('beatmapfile').addEventListener('change',e=>{
+  if(e.target.files[0])importBeatmapFile(e.target.files[0]);e.target.value=''});
+$('beatmapbuiltin').addEventListener('click',()=>{
+  rhythmMap=builtinMap();rhythmAudioEl=null;
+  selectMode('hc-009686-snake-rhythm-circles');startGame()});
+if(new URLSearchParams(location.search).get('beatmaps'))$('beatmapbox').open=true;
+renderBeatmapList();
+{const ui=new URLSearchParams(location.search).get('ui');
+ if(ui==='import'){$('beatmapbox').open=true;
+   setTimeout(()=>$('beatmapbox').scrollIntoView({block:'start'}),60)}
+ if(ui==='settings')setTimeout(()=>document.querySelector('.settings')
+   .scrollIntoView({block:'start'}),60);
+ if(ui==='pause'){$('overlay').style.display='none';$('pause').style.display='flex'}
+ if(ui==='gameover'){$('result').innerHTML='Game over. Score: <b>🍎 12</b> · length <b>15</b>';
+   $('start').textContent='↻ PLAY AGAIN'}
+ if(ui==='skin')setTimeout(()=>{const b=document.getElementById('mascotSkin');if(b)b.click()},120);
+ if(ui==='bug')setTimeout(()=>{const b=document.getElementById('bugbtn');if(b)b.click()},120);
+}
+
 function startGame(){reset();state='playing';$('overlay').style.display='none';
+  if(mode==='hc-009686-snake-rhythm-circles')startRhythm();
   ghostMesh.group.visible=!!(SETTINGS.ghost&&ghostData&&ghostData.frames&&ghostData.frames.length>2);
   if(ghostMesh.group.visible)toast('👻 Ghost rival active: beat your best run (🍎 '+ghostData.score+')!');
   const played=markModePlayed(localStorage,mode);
@@ -1538,10 +1760,19 @@ function loop(now){
   {const hc=$('hybrid');
    if(isNewEraMode(mode)&&(state==='playing'||state==='paused')){
      if(hc.width!==innerWidth||hc.height!==innerHeight){hc.width=innerWidth;hc.height=innerHeight}
+     let rhythm=null;
+     if(mode==='hc-009686-snake-rhythm-circles'&&rhythmState){
+       const h=headOsu();
+       rhythmMove(rhythmState,rhythmNow(),h.x,h.y,true);
+       rhythmUpdate(rhythmState,rhythmNow());
+       hybridCombo=rhythmState.combo;
+       rhythm={state:rhythmState,timeMs:rhythmNow()};
+     }
      drawHybrid(hc.getContext('2d'),innerWidth,innerHeight,{mode,label:MODES[mode],score,
        target:cfg().target,timeLeft:cfg().timer?timeLeft:0,t:now/1000,
        head:snake[0],N,judge:performance.now()<hybridJudgeUntil?hybridJudge:'',
-       combo:hybridCombo,hitSide:hybridHitSide});
+       combo:hybridCombo,hitSide:hybridHitSide,rhythm,
+       snakeTrail:snake.map(c=>({x:(c.x+.5)/(N||21)*512,y:(c.z+.5)/(N||21)*384}))});
    }else if(hc.width)hc.getContext('2d').clearRect(0,0,hc.width,hc.height);}
   if(!window.__gameBooted){window.__gameBooted=true;const be=document.getElementById('booterror');if(be)be.remove()}
 }

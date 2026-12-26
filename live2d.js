@@ -58,18 +58,21 @@
   st.textContent =
     '#mascotWrap{position:fixed;left:8px;bottom:8px;z-index:60;width:92px;text-align:center;font-family:system-ui,sans-serif}' +
     '#mascotWrap svg{width:92px;height:auto;filter:drop-shadow(0 6px 8px #0006);animation:mascotBob 2.6s ease-in-out infinite;cursor:pointer}' +
-    '#mascotBubble{background:#fffdf5;border:2px solid #222;border-radius:12px;padding:5px 7px;font-size:11px;font-weight:800;color:#222;box-shadow:0 3px 0 #222}' +
-    '#mascotSkin{margin-top:2px;border:2px solid #222;border-radius:999px;background:#ff9ecb;color:#222;font-weight:900;font-size:11px;padding:3px 10px;cursor:pointer;box-shadow:0 2px 0 #222}' +
+    '#mascotBubble{background:var(--md-sys-color-inverse-surface,#322F35);border:0;border-radius:12px;padding:6px 10px;font-size:11px;font-weight:700;color:var(--md-sys-color-inverse-on-surface,#F5EFF7);box-shadow:0 2px 8px rgba(0,0,0,.28)}' +
+    '#mascotSkin{margin-top:6px;min-height:48px;min-width:76px;border:0;border-radius:999px;background:var(--md-sys-color-tertiary-container,#FFD8E4);color:var(--md-sys-color-on-tertiary-container,#31111D);font:700 13px Roboto,system-ui,sans-serif;letter-spacing:.08em;padding:12px 18px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.2);transition:border-radius .25s cubic-bezier(.2,0,0,1),background .18s}' +
+    '#mascotSkin:hover{background:color-mix(in srgb,var(--md-sys-color-on-tertiary-container,#31111D) 8%,var(--md-sys-color-tertiary-container,#FFD8E4));border-radius:20px}' +
+    '#mascotSkin:active{background:color-mix(in srgb,var(--md-sys-color-on-tertiary-container,#31111D) 12%,var(--md-sys-color-tertiary-container,#FFD8E4));border-radius:16px}' +
+    '#mascotSkin:focus-visible{outline:3px solid var(--md-sys-color-primary,#6750A4);outline-offset:3px}' +
     '.mascotEyes{transform-box:fill-box;transform-origin:center;animation:mascotBlink 4.2s infinite}' +
     '@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}' +
     '@keyframes mascotBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}' +
-    '#mascotPicker{position:fixed;left:8px;bottom:8px;z-index:61;background:#fffdf5;border:3px solid #222;border-radius:16px;padding:10px;box-shadow:0 6px 0 #222;font-family:system-ui,sans-serif;color:#222;max-width:min(92vw,380px)}' +
+    '#mascotPicker{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));z-index:61;background:var(--md-sys-color-surface-container-high,#ECE6F0);border:1px solid var(--md-sys-color-outline-variant,#CAC4D0);border-radius:28px;padding:16px;box-shadow:0 8px 28px rgba(0,0,0,.28);font-family:Roboto,system-ui,sans-serif;color:var(--md-sys-color-on-surface,#1D1B20);max-width:min(92vw,380px)}' +
     '#mascotPicker h3{margin:0 0 8px;font-size:14px}' +
     '#mascotGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}' +
-    '.mascotCell{border:2px solid #222;border-radius:12px;background:#fff;cursor:pointer;padding:4px 2px;font-weight:800;font-size:11px;color:#222}' +
+    '.mascotCell{min-height:48px;border:1px solid var(--md-sys-color-outline-variant,#CAC4D0);border-radius:16px;background:var(--md-sys-color-surface-container,#F3EDF7);cursor:pointer;padding:6px 2px;font-weight:700;font-size:11px;color:var(--md-sys-color-on-surface,#1D1B20)}' +
     '.mascotCell svg{width:52px;height:auto;display:block;margin:0 auto}' +
-    '.mascotCell small{display:block;font-weight:600;color:#666;font-size:9px}' +
-    '.mascotCell.on{background:#ffe3f0;outline:3px solid #ff9ecb}' +
+    '.mascotCell small{display:block;font-weight:600;color:var(--md-sys-color-on-surface-variant,#49454F);font-size:9px}' +
+    '.mascotCell.on{background:var(--md-sys-color-primary-container,#EADDFF);color:var(--md-sys-color-on-primary-container,#21005D);outline:2px solid var(--md-sys-color-primary,#6750A4)}' +
     '@media(pointer:coarse){#mascotWrap{width:56px;left:6px;bottom:auto;top:228px}#mascotWrap svg{width:56px}#mascotBubble{display:none}#mascotPicker{bottom:auto;top:8px}}' +
     '@media(pointer:coarse) and (orientation:landscape){#mascotWrap{top:150px;width:48px}#mascotWrap svg{width:48px}}';
   document.head.appendChild(st);
@@ -79,10 +82,10 @@
 
   function render() {
     if (cur.id === 'none') {
-      wrap.innerHTML = '<button id="mascotSkin" aria-label="Choose mascot">SKIN</button>';
+      wrap.innerHTML = '<button id="mascotSkin" aria-label="Choose mascot skin" title="Choose mascot skin">SKIN</button>';
     } else {
       wrap.innerHTML = '<div id="mascotBubble">' + cur.lines[line % cur.lines.length] + '</div>' + svg(cur) +
-        '<button id="mascotSkin" aria-label="Choose mascot">SKIN</button>';
+        '<button id="mascotSkin" aria-label="Choose mascot skin" title="Choose mascot skin">SKIN</button>';
       wrap.querySelector('svg').addEventListener('click', function () {
         line++; wrap.querySelector('#mascotBubble').textContent = cur.lines[line % cur.lines.length];
         if (window.kawaiiSfx) window.kawaiiSfx('sparkle');

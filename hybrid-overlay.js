@@ -3,6 +3,7 @@
 // crates, mine grid, pinball table, defense lane - with hand drawn canvas
 // assets. No copied assets, names or branding. The snake underneath still
 // steers with WASD / arrows / swipe / D-pad and eats apples for the target.
+import {preemptMs,fadeInMs,circleRadius,accuracy,sliderBallAt,clamp} from './rhythm-osu.js';
 const TAU=Math.PI*2;
 const tri=x=>{x=((x%2)+2)%2;return x<1?x:2-x};
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
@@ -16,15 +17,27 @@ export function hybridPanel(W,H){
   return {x,y,w,h:Math.max(260,bottom-y),mobile};
 }
 
+export function rhythmPlayfield(W,H){
+  const p=hybridPanel(W,H);
+  const bx=p.x+18,by=p.y+62,bw=p.w-36,bh=p.h-104;
+  const scale=Math.min(bw/512,bh/384);
+  return{x:bx+(bw-512*scale)/2,y:by+(bh-384*scale)/2,scale,bx,by,bw,bh};
+}
 export function drawHybrid(c,W,H,info){
   const {mode,label,score,target,timeLeft,t,head,N,judge,combo,hitSide}=info;
   const p=hybridPanel(W,H),{x,y,w,h}=p;
   c.clearRect(0,0,W,H);
-  // Material 3 Expressive containment: tonal surface, expressive corners.
-  rr(c,x,y,w,h,32);c.fillStyle='rgba(18,24,38,.92)';c.fill();
-  c.strokeStyle='#ffd23f';c.lineWidth=3;c.stroke();
-  rr(c,x+8,y+8,w-16,44,22);c.fillStyle='#2b3a67';c.fill();
-  txt(c,label.replace(/^\S+\s/,''),x+w/2,y+30,Math.min(21,w/18),'#fff');
+  // Material 3 Expressive containment: surface-container panel, primary
+  // container title bar, on-container text. Playfield art keeps game colors.
+  const dark=typeof matchMedia!=='undefined'&&matchMedia('(prefers-color-scheme: dark)').matches
+    &&!(typeof document!=='undefined'&&document.documentElement.dataset.theme==='light')
+    ||(typeof document!=='undefined'&&document.documentElement.dataset.theme==='dark');
+  const m3=dark?{panel:'rgba(33,31,38,.94)',bar:'#4F378B',onBar:'#EADDFF',outline:'#49454F',foot:'#D0BCFF'}
+               :{panel:'rgba(247,242,250,.94)',bar:'#EADDFF',onBar:'#21005D',outline:'#CAC4D0',foot:'#6750A4'};
+  rr(c,x,y,w,h,32);c.fillStyle=m3.panel;c.fill();
+  c.strokeStyle=m3.outline;c.lineWidth=1;c.stroke();
+  rr(c,x+8,y+8,w-16,44,22);c.fillStyle=m3.bar;c.fill();
+  txt(c,label.replace(/^\S+\s/,''),x+w/2,y+30,Math.min(21,w/18),m3.onBar);
   const bx=x+18,by=y+62,bw=w-36,bh=h-104;
   c.save();rr(c,bx,by,bw,bh,24);c.clip();
   const cx=bx+bw/2,cy=by+bh/2;
@@ -89,37 +102,105 @@ export function drawHybrid(c,W,H,info){
     const pips={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[die];
     pips.forEach(([i,j])=>circ(c,cx+i*20,cy+j*20,7,'#d32f2f'));
     txt(c,'DICE RACE - roll '+die+', beat the deer token home',cx,by+bh-20,14,'#b7ffc4');
-  }else if(id==='hc-009686'){ // RHYTHM CIRCLES, osu style playfield
-    const grad=c.createLinearGradient(bx,by,bx+bw,by+bh);grad.addColorStop(0,'#2b1055');grad.addColorStop(1,'#0f3460');
+  }else if(id==='hc-009686'){ // RHYTHM CIRCLES, clean osu style playfield
+    // Dimmed playfield, 512x384 osu! coordinates, M3E HUD strip on top.
+    const pf=rhythmPlayfield(W,H),S=pf.scale;
+    const px=v=>pf.x+v*S, py=v=>pf.y+v*S;
+    c.fillStyle='#141218';c.fillRect(bx,by,bw,bh);
+    const grad=c.createRadialGradient(cx,cy,40,cx,cy,bw*.75);
+    grad.addColorStop(0,'rgba(103,80,164,.35)');grad.addColorStop(1,'rgba(20,18,24,0)');
     c.fillStyle=grad;c.fillRect(bx,by,bw,bh);
-    // health bar, combo, score, accuracy
-    rr(c,bx+14,by+12,bw*.42,16,8);c.fillStyle='rgba(255,255,255,.25)';c.fill();
-    rr(c,bx+14,by+12,bw*.42*Math.max(.15,1-(score%5)*.08),16,8);c.fillStyle='#69f0ae';c.fill();
-    txt(c,'HP',bx+30,by+20,11,'#06240f');
-    txt(c,String(1000+score*300+(combo||0)*50).padStart(8,'0'),bx+bw-16,by+20,20,'#fff','right');
-    txt(c,(combo||0)+'x COMBO',bx+16,by+bh-24,20,'#ffd23f','left');
-    txt(c,(96+((combo||0)%4))+'% ACC',bx+bw-16,by+bh-24,16,'#cfe0ff','right');
-    // slider path with follow ball
-    c.strokeStyle='rgba(110,231,255,.85)';c.lineWidth=26;c.lineCap='round';
-    c.beginPath();c.moveTo(bx+bw*.18,by+bh*.78);c.bezierCurveTo(bx+bw*.4,by+bh*.45,bx+bw*.62,by+bh*.95,bx+bw*.84,by+bh*.66);c.stroke();
-    c.strokeStyle='#fff';c.lineWidth=3;c.stroke();
-    const sp=tri(t*.35),sx=bx+bw*(.18+.66*sp),sy=by+bh*(.78-.12*sp)+Math.sin(sp*Math.PI)*bh*.12;
-    circ(c,sx,sy,17,'#6ee7ff','#fff',4);
-    // hit circles with approach circles and numbers
-    const spots=[[.24,.34],[.48,.24],[.72,.38],[.36,.58],[.64,.56]];
-    spots.forEach(([fx,fy],i)=>{
-      const px=bx+bw*fx,py=by+bh*fy,phase=((t*.9)+i*.37)%1;
-      circ(c,px,py,34+phase*58,null,'rgba(255,255,255,.9)',4);
-      circ(c,px,py,34,i%2?'#ff5d8f':'#7c4dff','#fff',5);
-      circ(c,px,py,24,null,'rgba(255,255,255,.75)',3);
-      txt(c,String(i+1),px,py,26,'#fff');
-    });
-    // spinner
-    const spinx=bx+bw*.86,spiny=by+bh*.24;
-    for(let i=0;i<3;i++){c.beginPath();c.arc(spinx,spiny,30-i*8,t*4+i,t*4+i+4.2);c.strokeStyle=['#ffd23f','#ff5d8f','#6ee7ff'][i];c.lineWidth=6;c.stroke()}
-    txt(c,'SPIN',spinx,spiny,11,'#fff');
-    if(judge)txt(c,judge,cx,cy-8,34,judge==='PERFECT'?'#ffd23f':judge==='GOOD'?'#69f0ae':'#ff8a80');
-    txt(c,'TAP on the beat - 300 / 100 / 50',cx,by+48,14,'#e6ddff');
+    c.strokeStyle='rgba(234,221,255,.18)';c.lineWidth=1;
+    c.strokeRect(pf.x,pf.y,512*S,384*S);
+    const st=info.rhythm&&info.rhythm.state, now=info.rhythm?info.rhythm.timeMs:t*1000;
+    if(st){
+      const d=st.map.difficulty,pre=preemptMs(d.ar),fade=fadeInMs(d.ar);
+      const R=circleRadius(d.cs)*S;
+      // HUD: HP bar, score, accuracy. Combo bottom left, judgement centre.
+      rr(c,bx+12,by+10,bw*.34,14,7);c.fillStyle='rgba(255,255,255,.22)';c.fill();
+      rr(c,bx+12,by+10,bw*.34*st.hp/100,14,7);
+      c.fillStyle=st.hp>30?'#69f0ae':'#ff8a80';c.fill();
+      txt(c,'HP',bx+24,by+17,10,'#141218','left');
+      txt(c,String(st.score).padStart(8,'0'),bx+bw-12,by+17,19,'#fff','right');
+      txt(c,accuracy(st.counts).toFixed(2)+'%',bx+bw-12,by+38,13,'#EADDFF','right');
+      txt(c,st.combo+'x',bx+14,by+bh-22,26,'#fff','left');
+      // objects, latest first so earliest is on top
+      const visible=st.objects.filter(o=>o.state!=='done'&&now>=o.time-pre&&now<=o.endTime+200);
+      for(const o of [...visible].reverse()){
+        const alpha=clamp((now-(o.time-pre))/fade,0,1);
+        c.globalAlpha=alpha;
+        if(o.kind==='slider'){
+          // body: thick combo-color track, dark core, ticks, repeat arrows
+          c.lineCap='round';c.lineJoin='round';
+          for(const[w,col]of[[R*2,o.color],[R*1.55,'rgba(20,18,24,.88)']]){
+            c.strokeStyle=col;c.lineWidth=w;c.beginPath();
+            o.points.forEach((pt,i)=>i?c.lineTo(px(pt.x),py(pt.y)):c.moveTo(px(pt.x),py(pt.y)));
+            c.stroke();
+          }
+          for(const tick of o.ticks||[]){
+            const ball=sliderBallAt(o,tick.time);
+            circ(c,px(ball.x),py(ball.y),Math.max(3,R*.14),'rgba(255,255,255,.9)');
+          }
+          if(o.slides>1)txt(c,'⟲',px(o.points[o.points.length-1].x),py(o.points[o.points.length-1].y),R,'#fff');
+          if(now>=o.time&&now<=o.endTime){
+            const ball=sliderBallAt(o,now);
+            circ(c,px(ball.x),py(ball.y),R*1.25,null,o.following?'#69f0ae':'rgba(255,255,255,.65)',3);
+            circ(c,px(ball.x),py(ball.y),R*.55,'#fff',o.color,4);
+          }
+        }
+        if(o.kind==='spinner'&&now>=o.time-pre){
+          const prog=clamp(o.spins/o.requiredSpins,0,1);
+          circ(c,px(256),py(192),150*S,'rgba(234,221,255,.10)','rgba(255,255,255,.5)',3);
+          c.beginPath();c.arc(px(256),py(192),150*S,-Math.PI/2,-Math.PI/2+prog*TAU);
+          c.strokeStyle=prog>=1?'#69f0ae':'#FFD8E4';c.lineWidth=10*S+4;c.stroke();
+          for(let i=0;i<3;i++){c.beginPath();
+            c.arc(px(256),py(192),(110-i*26)*S,now/140+i,now/140+i+4.4);
+            c.strokeStyle=['#EADDFF','#FFD8E4','#69f0ae'][i];c.lineWidth=6;c.stroke()}
+          txt(c,'SPIN!',px(256),py(192)-24*S,26*S+8,'#fff');
+          txt(c,Math.floor(o.spins)+' / '+Math.ceil(o.requiredSpins),px(256),py(192)+22*S,18*S+6,'#EADDFF');
+        }
+        if(o.kind!=='spinner'){
+          // hit circle: combo color ring, dark fill, white number
+          circ(c,px(o.x),py(o.y),R,o.color);
+          circ(c,px(o.x),py(o.y),R*.82,'rgba(20,18,24,.88)');
+          txt(c,String(o.number),px(o.x),py(o.y),R*.95,'#fff');
+          // approach circle shrinks 3x to 1x over preempt
+          if(now<o.time){
+            const k=1-(o.time-now)/pre;
+            circ(c,px(o.x),py(o.y),R*(3-2*k),null,o.color,Math.max(2,4*S));
+          }
+        }
+        c.globalAlpha=1;
+      }
+      // hit bursts 300/100/50/MISS
+      for(const b of st.bursts){
+        const age=(now-b.at)/700;
+        c.globalAlpha=1-age;
+        txt(c,b.label,cx,cy-30-age*36,40,b.label==='300'?'#6ee7ff':b.label==='100'?'#69f0ae':b.label==='50'?'#ffb35c':'#ff5d73');
+        c.globalAlpha=1;
+      }
+      if(st.finished)txt(c,'CLEAR! '+accuracy(st.counts).toFixed(2)+'%  max combo '+st.maxCombo,cx,cy,26,'#fff');
+      // 3D snake body as cursor trail on the playfield
+      if(info.snakeTrail&&info.snakeTrail.length>1){
+        c.lineCap='round';c.lineJoin='round';
+        info.snakeTrail.forEach((pt,i)=>{
+          if(!i)return;const prev=info.snakeTrail[i-1];
+          c.strokeStyle=i===1?'#69f0ae':'rgba(105,240,174,.75)';
+          c.lineWidth=Math.max(4,(R*1.1)*(1-i/(info.snakeTrail.length+4)));
+          c.beginPath();c.moveTo(px(prev.x),py(prev.y));c.lineTo(px(pt.x),py(pt.y));c.stroke();
+        });
+        const head=info.snakeTrail[0];
+        circ(c,px(head.x),py(head.y),R*.62,'#69f0ae','#fff',3);
+        circ(c,px(head.x)-R*.2,py(head.y)-R*.15,3,'#141218');
+        circ(c,px(head.x)+R*.2,py(head.y)-R*.15,3,'#141218');
+      }
+      // cursor ring
+      circ(c,px(st.cursor.x),py(st.cursor.y),16*S+6,null,'#fff',3);
+      circ(c,px(st.cursor.x),py(st.cursor.y),3,'#fff');
+    }else{
+      txt(c,'TAP the circles on the beat',cx,cy,20,'#fff');
+    }
+
   }else if(id==='hc-009687'){ // TAIKO drums, don and kat
     c.fillStyle='#3b1d12';c.fillRect(bx,by,bw,bh);
     // soul gauge
@@ -254,5 +335,5 @@ export function drawHybrid(c,W,H,info){
     txt(c,'TOWER DEFENSE - hold the lane',cx,by+bh-16,14,'#b7ffc4');
   }
   c.restore();
-  txt(c,'🍎 '+score+' / '+(target||'-')+(timeLeft?('   ⏱ '+Math.ceil(timeLeft)+'s'):''),x+w/2,y+h-20,16,'#ffd23f');
+  txt(c,'🍎 '+score+' / '+(target||'-')+(timeLeft?('   ⏱ '+Math.ceil(timeLeft)+'s'):''),x+w/2,y+h-20,16,m3.foot);
 }
