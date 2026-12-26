@@ -39,6 +39,23 @@ export function dailyChallenge(dateStr, modeIds){
 export function todayUTC(now = new Date()){
   return now.toISOString().slice(0,10);
 }
+// Mode of the Day must stay the same all day (nat blocker 2026-12-26).
+// The old pick was hash % modeIds.length, so every pack landing during
+// the day changed the mode. The pool now grows by date only, from the
+// 11,051 modes that existed on 2026-12-26, +180 per day at pack pace:
+// packs landing today cannot change today's pick, and new modes join
+// the pool on later days.
+export const MOTD_EPOCH = '2026-12-26';
+export const MOTD_BASE_POOL = 11051;
+export const MOTD_POOL_PER_DAY = 180;
+export function modeOfTheDayId(date, modeIds){
+  const d = date instanceof Date ? date : new Date(date);
+  const dayMs = 86400000;
+  const days = Math.max(0, Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.parse(MOTD_EPOCH + 'T00:00:00Z')) / dayMs));
+  const pool = Math.min(modeIds.length, MOTD_BASE_POOL + days * MOTD_POOL_PER_DAY);
+  const seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
+  return modeIds[(seed * 2654435761 >>> 0) % pool];
+}
 
 const SCORES_KEY = 'snake3d.scores.v1';
 const ACH_KEY = 'snake3d.achievements.v1';

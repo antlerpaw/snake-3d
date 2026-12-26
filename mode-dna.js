@@ -141,10 +141,21 @@ export function obstacleCells(id, c = {}, N = 21, snake = []) {
   const want = c.obstacles || 0;
   const cells = [], taken = new Set();
   const nearSnake = (x, z) => snake.some(s => Math.abs(s.x - x) + Math.abs(s.z - z) < 4);
+  // Spawn safety (nat blocker 2026-12-26): the snake spawns heading +x and
+  // the shield respawn is the arena centre heading +x, so both corridors
+  // stay clear. A cross layout used to wall the spawn row 4 ticks ahead
+  // and surround the respawn, ending Mode of the Day in about a second.
+  const half = (N - 1) / 2;
+  const head = snake[0] || { x: 5, z: half };
+  const inCorridor = (x, z) =>
+    (z === head.z && x > head.x && x <= head.x + 7) ||
+    (Math.abs(z - head.z) === 1 && x > head.x && x <= head.x + 3) ||
+    (z === half && x >= half - 2 && x <= half + 7) ||
+    (Math.abs(z - half) === 1 && x >= half && x <= half + 3);
   const add = (x, z) => {
     x = ((x % N) + N) % N; z = ((z % N) + N) % N;
     const k = x + ',' + z;
-    if (taken.has(k) || nearSnake(x, z) || cells.length >= want) return;
+    if (taken.has(k) || nearSnake(x, z) || inCorridor(x, z) || cells.length >= want) return;
     taken.add(k); cells.push({ x, z });
   };
   let guard = 0;

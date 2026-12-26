@@ -428,7 +428,7 @@ import {RHYTHM_MODS,formatScore,songEntry,filterSongs,resultRows,toggleMod} from
 import {normalizePortSettings,PORT_SETTINGS_KEY,PORT_SCORES_KEY,scoreKey,addLocalScore} from './osu-webport.js';
 import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
 import {SKINS,THEMES,SAVE_KEY,PENDING_LOAD_KEY,validateSave} from './snake-save.js';
-import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
+import {ACHIEVEMENTS,dailyChallenge,modeOfTheDayId,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
 const EXTRA={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES,...BATCH_C_MODES,...BATCH_E_MODES,...BATCH_D_MODES,...HANDCRAFTED_MODES};
 let infCache={id:null,cfg:null};
 const cfg=()=>EXTRA[mode]||(isInfiniteId(mode)?(infCache.id===mode?infCache.cfg:(infCache={id:mode,cfg:infiniteModeById(mode)}).cfg):{});
@@ -925,7 +925,13 @@ function die(msg){
   if(mode==='evolve')return evolveNext(msg);
   if((mode==='powerups'||mode==='mutation-engine'||cfg().shield)&&shield){shield=false;toast('🛡️ Your shield saved you!');
     if(mode==='mutation-engine'){bull.margin=0;bull.obstacleCount=0;buildObstacleCells([])}
-    snake=[{x:10,z:10},{x:9,z:10},{x:8,z:10}];prevSnake=snake.map(c=>({...c}));
+    snake=[{x:HALF,z:HALF},{x:HALF-1,z:HALF},{x:HALF-2,z:HALF}];prevSnake=snake.map(c=>({...c}));
+    // Shield respawn safety: clear obstacles and hazards around the
+    // respawn and its corridor, or the save is an instant second death.
+    const clearCell=c=>snake.some(s=>Math.abs(s.x-c.x)+Math.abs(s.z-c.z)<=2)
+      ||(c.z===HALF&&c.x>HALF&&c.x<=HALF+5);
+    if(obstacles.some(clearCell))buildObstacleCells(obstacles.filter(c=>!clearCell(c)));
+    if(hazards.some(clearCell)){hazards=hazards.filter(h=>!clearCell(h));syncHazards()}
     dir={x:1,z:0};nextDir={x:1,z:0};dirQueue=[];placeApple();hud();return}
   gameOver(msg)}
 function hud(){$('score').textContent='🍎 '+score;$('len').textContent='🐍 '+snake.length;
@@ -1503,9 +1509,7 @@ $('modesearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase(
   searchTimer=setTimeout(()=>{browseQuery=q;browsePage=0;renderBrowse()},160)});
 $('infbtn').addEventListener('click',()=>{selectMode(ALL_MODE_IDS[Math.floor(Math.random()*ALL_MODE_IDS.length)])});
 $('motdbtn').addEventListener('click',()=>{
-  const d=new Date();
-  const seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
-  selectMode(ALL_MODE_IDS[(seed*2654435761>>>0)%ALL_MODE_IDS.length]);
+  selectMode(modeOfTheDayId(new Date(),ALL_MODE_IDS));
   toast('👑 Mode of the Day loaded, hit PLAY!')});
 
 // New era hybrid playfield. Rhythm circles is Snake 3D on the beatmap:
