@@ -370,6 +370,7 @@ import {INFINITE_COUNT,isInfiniteId,infiniteModeById,randomInfiniteId,searchInfi
 import {HANDCRAFTED_MODES,HANDCRAFTED_TARGET} from './modes-handcrafted.js';
 import {NEW_ERA_IDS,NEW_ERA_SET,NEW_ERA_LABEL,isNewEraMode} from './modes-perfile.js';
 import {drawHybrid,rhythmPlayfield} from './hybrid-overlay.js';
+import {createRhythm3D} from './rhythm-3d.js';
 import {builtinMap,parseOsu,createRhythmState,rhythmTap,rhythmMove,rhythmUpdate,
   unzipEntries,parseSkinIni,beatmapsetId,judgeTaiko} from './rhythm-osu.js';
 import {deriveDNA,rulesSummary,obstacleCells,mulberry} from './mode-dna.js';
@@ -408,7 +409,7 @@ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();c
 renderer.domElement.addEventListener('webglcontextrestored',()=>location.reload());
 renderer.setPixelRatio(SETTINGS.quality==='low'||IS_MOBILE?1:Math.min(devicePixelRatio,SETTINGS.quality==='medium'?1.5:2));
 renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=SETTINGS.quality!=='low'&&!IS_MOBILE;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=SETTINGS.quality!=='low';renderer.shadowMap.type=THREE.PCFSoftShadowMap; // shadows on mobile too: 3D depth must read on phones
 $('game').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x87ceeb);scene.fog=new THREE.Fog(0x87ceeb,45,90);
 const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,200);
@@ -418,6 +419,7 @@ const headLight=new THREE.PointLight(0xffd9a0,0,14);scene.add(headLight);
 const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(14,26,10);sun.castShadow=true;
 sun.shadow.mapSize.set(SETTINGS.quality==='high'&&!IS_MOBILE?2048:1024,SETTINGS.quality==='high'&&!IS_MOBILE?2048:1024);sun.shadow.camera.left=-(HALF+8);sun.shadow.camera.right=HALF+8;sun.shadow.camera.top=HALF+8;sun.shadow.camera.bottom=-(HALF+8);
 scene.add(sun);
+const rhythm3d=createRhythm3D(THREE,scene,N); // true 3D beatmap stage, not a 2D overlay
 const onResize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)};
 addEventListener('resize',onResize);addEventListener('orientationchange',()=>setTimeout(onResize,250));if(window.visualViewport)visualViewport.addEventListener('resize',onResize);
 
@@ -929,7 +931,7 @@ function reset(keepEvo){
   if(!keepEvo)$('mutlog').innerHTML='';
   if(mode==='mutation-engine')bullLog('🧬 gen 1 · commit 000000: unsupervised codebase. The LLM improves the rules every 4 apples.');
   if(mode==='evolve'&&!keepEvo)bullLog('🦠 pokolenie 1 · wagi startowe jabłko 3.00 przestrzeń 0.35 ogon 0.60. Śmierć = mutacja + selekcja.');
-  if(mode==='fog'||cfg().fog){scene.background.set(0x223528);scene.fog.color.set(0x223528);
+  if((mode==='fog'||cfg().fog)&&mode!=='hc-009686-snake-rhythm-circles'){scene.background.set(0x223528);scene.fog.color.set(0x223528);
     scene.fog.near=14;scene.fog.far=34;sun.intensity=.55;hemi.intensity=.5;headLight.intensity=30}
   else{scene.fog.near=45;scene.fog.far=90}
   ab.material.emissive=new THREE.Color((mode==='fog'||mode==='solar-eclipse')?0xff2244:0x000000);
@@ -1004,7 +1006,7 @@ function applyState(s){
   deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
   aiMesh.group.visible=aiSnake.length>0&&(mode==='ai'||mode==='versus'||!!cfg().ai);
   $('mutlog').style.display=(mode==='mutation-engine'||mode==='evolve')?'block':'none';
-  if(mode==='fog'||cfg().fog){scene.background.set(0x223528);scene.fog.color.set(0x223528);
+  if((mode==='fog'||cfg().fog)&&mode!=='hc-009686-snake-rhythm-circles'){scene.background.set(0x223528);scene.fog.color.set(0x223528);
     scene.fog.near=14;scene.fog.far=34;sun.intensity=.55;hemi.intensity=.5;headLight.intensity=30}
   else{scene.fog.near=45;scene.fog.far=90;sun.intensity=1.6;hemi.intensity=.95;headLight.intensity=0}
   ab.material.emissive=new THREE.Color((mode==='fog'||mode==='solar-eclipse')?0xff2244:0x000000);
@@ -1484,6 +1486,10 @@ function startHybridMusic(){
   },500);
 }
 function startRhythm(){
+  rhythm3d.setVisible(false);
+  // 3D stage visibility: no DNA fog or dark sky over the beatmap arena
+  scene.background.set(0x87ceeb);scene.fog.color.set(0x87ceeb);
+  scene.fog.near=55;scene.fog.far=120;sun.intensity=1.6;hemi.intensity=.95;headLight.intensity=0;
   rhythmState=createRhythmState(rhythmMap);
   if(rhythmSkin&&rhythmSkin.comboColors.length)
     rhythmState.objects.forEach((o,i)=>o.color=rhythmSkin.comboColors[i%rhythmSkin.comboColors.length]);
@@ -1736,6 +1742,12 @@ function cycleCam(){camIdx=(camIdx+1)%CAMS.length;localStorage.setItem('snake3d-
   syncCamBtns();toast(CAMS[camIdx][1]+' camera');sfx('click')}
 const camTarget=new THREE.Vector3(0,27,24),camLook=new THREE.Vector3(0,0,1);
 function updateCamera(now,dt){const t=now/1000,h=playerMesh.meshes[0];
+  if(mode==='hc-009686-snake-rhythm-circles'&&(state==='playing'||state==='paused')){
+    const portrait=innerWidth<innerHeight;
+    camTarget.set((h?h.position.x:0)*.14,(portrait?37:23)*ASCALE,(portrait?30:20)*ASCALE);
+    camLook.set((h?h.position.x:0)*.2,0,1.2);
+    camera.position.lerp(camTarget,Math.min(1,(1-Math.pow(.0018,dt))));
+    camera.lookAt(camLook);return}
   const hx=h?h.position.x:0,hz=h?h.position.z:0;
   if(camMode()==='top'){camTarget.set(hx*.25,40*ASCALE,hz*.25+.01);camLook.set(hx*.25,0,hz*.25)}
   else if(camMode()==='follow'&&snake.length){
@@ -1817,7 +1829,7 @@ function loop(now){
     gateGroup.scale.y=open?.55:1.15;
     if(state==='playing')hud()}
   if(snake.length){
-    const foggy=mode==='fog'||bull.fog||cfg().fog||(mode==='solar-eclipse'&&eclipseDark(tickCount));
+    const foggy=mode!=='hc-009686-snake-rhythm-circles'&&(mode==='fog'||bull.fog||cfg().fog||(mode==='solar-eclipse'&&eclipseDark(tickCount)));
     const fogR=mode==='solar-eclipse'?2:(dna()&&dna().fogRadius?dna().fogRadius:4);
     for(const tl of tiles){
       const inside=!bull.margin||(tl.userData.x>=bull.margin&&tl.userData.x<=N-1-bull.margin
@@ -1836,6 +1848,8 @@ function loop(now){
   updateParticles(dt/1000);
   if(state==='playing'&&Math.random()<dt/90)burst(apple.position.x,.8,apple.position.z,0xff8fa3,3,1.1);
   updateCamera(now,dt/1000);
+  if(mode==='hc-009686-snake-rhythm-circles'&&rhythmState&&(state==='playing'||state==='paused'))
+    rhythm3d.update(rhythmState,rhythmNow());
   renderer.render(scene,camera);
   document.body.classList.toggle('playing',state==='playing');
   {const hc=$('hybrid');
@@ -1844,17 +1858,18 @@ function loop(now){
      let rhythm=null;
      if(mode==='hc-009686-snake-rhythm-circles'&&rhythmState){
        const h=headOsu();
-       rhythmMove(rhythmState,rhythmNow(),h.x,h.y,true);
-       rhythmUpdate(rhythmState,rhythmNow());
+       if(state==='playing'){rhythmMove(rhythmState,rhythmNow(),h.x,h.y,true);
+       rhythmUpdate(rhythmState,rhythmNow());}
        hybridCombo=rhythmState.combo;
        rhythm={state:rhythmState,timeMs:rhythmNow()};
-     }
+       rhythm3d.update(rhythmState,rhythmNow()); // map itself is 3D geometry
+     }else rhythm3d.setVisible(false);
      drawHybrid(hc.getContext('2d'),innerWidth,innerHeight,{mode,label:MODES[mode],score,
        target:cfg().target,timeLeft:cfg().timer?timeLeft:0,t:now/1000,
        head:snake[0],N,judge:performance.now()<hybridJudgeUntil?hybridJudge:'',
-       combo:hybridCombo,hitSide:hybridHitSide,rhythm,
+       combo:hybridCombo,hitSide:hybridHitSide,rhythm,rhythm3d:mode==='hc-009686-snake-rhythm-circles',
        snakeTrail:snake.map(c=>({x:(c.x+.5)/(N||21)*512,y:(c.z+.5)/(N||21)*384}))});
-   }else if(hc.width)hc.getContext('2d').clearRect(0,0,hc.width,hc.height);}
+   }else{rhythm3d.setVisible(false);if(hc.width)hc.getContext('2d').clearRect(0,0,hc.width,hc.height)}}
   if(!window.__gameBooted){window.__gameBooted=true;const be=document.getElementById('booterror');if(be)be.remove()}
 }
 requestAnimationFrame(loop);

@@ -1,7 +1,9 @@
 # Rhythm Circles vs osu! mechanics
 
-Snake Rhythm Circles is an original hybrid: the 3D snake head is the cursor
-on a 512x384 playfield, tap or click (or Z/X) judges timing when the head is
+Snake Rhythm Circles is an original hybrid: the beatmap is a true 3D stage
+in the three.js scene (raised slab, 3D rings and discs, slider tubes,
+spinner vortex, perspective camera, shadows), the 3D snake head is the
+cursor walking that stage, tap or click (or Z/X) judges timing when the head is
 on a circle, the body follows sliders, and coiling the head around the centre
 spins the spinner. Tail growth, apples and tail collision stay live.
 
@@ -51,3 +53,14 @@ Sources:
 | Skin elements | combo colors and name only, no skin image rendering |
 | Beatmap audio offset and hitsounds | audio plays from import, no hitsound samples |
 | Online scores, leaderboards for imported maps | none, local only by design |
+
+## 3D stage
+
+`rhythm-3d.js` builds the map as geometry: osu! 512x384 coordinates map
+onto the square snake arena (`osuToWorld`), hit circles are torus rings
+plus raised discs with light pillars and number sprites, approach rings
+shrink 3x to 1x while descending, sliders are tubes along a Catmull-Rom
+curve through the control points with a follow ball, and the spinner is
+a rotating vortex with stacked rings. Only the visible window of objects
+is built, so imported maps with thousands of objects stay cheap. The
+canvas overlay draws HUD only for this mode.

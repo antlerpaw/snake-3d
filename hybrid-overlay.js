@@ -34,6 +34,29 @@ export function drawHybrid(c,W,H,info){
     ||(typeof document!=='undefined'&&document.documentElement.dataset.theme==='dark');
   const m3=dark?{panel:'rgba(33,31,38,.94)',bar:'#4F378B',onBar:'#EADDFF',outline:'#49454F',foot:'#D0BCFF'}
                :{panel:'rgba(247,242,250,.94)',bar:'#EADDFF',onBar:'#21005D',outline:'#CAC4D0',foot:'#6750A4'};
+  if(info.rhythm3d&&info.rhythm&&info.rhythm.state){
+    // Map is true 3D geometry in the three.js scene. This canvas is HUD
+    // only: HP, score, accuracy, combo, judgement bursts. No 2D playfield.
+    const st=info.rhythm.state,now=info.rhythm.timeMs;
+    const top=148; // below chips and camera buttons, safe area
+    rr(c,12,top,Math.min(W*.42,190),34,17);c.fillStyle=m3.bar;c.fill();
+    rr(c,18,top+11,Math.min(W*.42,190)-12,12,6);c.fillStyle='rgba(255,255,255,.35)';c.fill();
+    rr(c,18,top+11,(Math.min(W*.42,190)-12)*st.hp/100,12,6);
+    c.fillStyle=st.hp>30?'#2e7d32':'#ba1a1a';c.fill();
+    txt(c,'HP',26,top+17,10,'#fff','left');
+    rr(c,W-172,top,160,52,20);c.fillStyle=m3.bar;c.fill();
+    txt(c,String(st.score).padStart(8,'0'),W-24,top+17,19,m3.onBar,'right');
+    txt(c,accuracy(st.counts).toFixed(2)+'%',W-24,top+39,13,m3.onBar,'right');
+    txt(c,st.combo+'x',18,H-118,30,'#fff','left');
+    for(const b of st.bursts){
+      const age=(now-b.at)/700;c.globalAlpha=Math.max(0,1-age);
+      txt(c,b.label,W/2,H*.3-age*40,44,b.label==='300'?'#6ee7ff':b.label==='100'?'#69f0ae':b.label==='50'?'#ffb35c':'#ff5d73');
+      c.globalAlpha=1;
+    }
+    if(st.finished)txt(c,'CLEAR! '+accuracy(st.counts).toFixed(2)+'%  max combo '+st.maxCombo,W/2,H*.42,24,'#fff');
+    if(judge&&!st.bursts.length)txt(c,judge,W/2,H*.3,40,'#fff');
+    return;
+  }
   rr(c,x,y,w,h,32);c.fillStyle=m3.panel;c.fill();
   c.strokeStyle=m3.outline;c.lineWidth=1;c.stroke();
   rr(c,x+8,y+8,w-16,44,22);c.fillStyle=m3.bar;c.fill();
