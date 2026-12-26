@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Snake Rhythm Web Port</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#171321;color:#fff;min-height:100dvh}
+button,input,select{font:inherit}button{min-height:48px;border:0;border-radius:999px;padding:10px 16px;background:#3b3159;color:#fff;font-weight:800}
+button.sel,button.primary{background:#ff66aa;color:#20101a}.top{display:flex;gap:8px;padding:12px;align-items:center}.top input{flex:1;min-height:48px;border-radius:999px;border:0;padding:0 16px}
+main{padding:0 12px 24px}.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#241d3d;border-radius:28px;padding:18px}.song{display:block;width:100%;text-align:left;margin:8px 0;border-radius:20px}.mods{display:flex;flex-wrap:wrap;gap:8px}
+#play{width:112px;height:112px;border-radius:50%;font-size:20px}canvas{width:100%;aspect-ratio:4/3;background:#100d1d;border-radius:24px;touch-action:none}
+.hidden{display:none!important}.hud{display:flex;justify-content:space-between;gap:8px;font-weight:900;padding:8px 2px}label{display:block;margin:12px 0}input[type=range]{width:100%}
+.small{opacity:.85;font-size:14px}.scores li{margin:6px 0}
+</style></head><body>
+<header class="top"><a href="../?ui=songselect"><button>Back</button></a><input id="search" placeholder="Search title, artist, difficulty, mapper"><button id="importBtn">Import .osz/.osu/.osk</button><input id="file" type="file" accept=".osz,.osu,.osk" class="hidden"></header>
+<main>
+<section id="select" class="grid"><div class="card"><p class="small">Snake Rhythm Web Port, original assets, mechanics studied from ppy/osu FOSS MIT</p><h1 id="title"></h1><p id="meta"></p><p id="stats"></p>
+<div class="mods" id="mods"></div><p><button id="play" class="primary">PLAY</button> <button id="taikoBtn">Taiko</button> <button id="editorBtn">Editor</button> <button id="settingsBtn">Settings</button></p>
+<h2>Local scores</h2><ol class="scores" id="scores"></ol></div><div class="card"><h2>Song select</h2><div id="songs"></div><p id="status" class="small"></p></div></section>
+<section id="game" class="hidden"><div class="hud"><span id="hp">HP 100</span><span id="score">00000000</span><span id="acc">100.00%</span><span id="combo">0x</span></div>
+<canvas id="cv" width="512" height="384"></canvas><p><button id="pauseBtn">Pause</button> <button id="retryBtn">Retry</button> <button id="quitBtn">Song select</button></p><p class="small">Pure cursor or snake cursor in Settings. Tap, click, Z/X hit. Hold sliders, coil spinner. Taiko: F don, J kat, tap left/right.</p></section>
+<section id="results" class="card hidden"><h1 id="grade">S</h1><p id="resultText"></p><button id="againBtn" class="primary">Retry</button> <button id="backBtn">Song select</button></section>
+<section id="settings" class="card hidden"><h2>Settings</h2><label>Cursor <select id="cursor"><option value="snake">Snake 3D integration cursor</option><option value="pure">Pure osu cursor</option></select></label>
+<label>Universal offset ms <input id="offset" type="number" min="-500" max="500"></label><label>Volume <input id="volume" type="range" min="0" max="1" step=".01"></label>
+<label>Background dim <input id="dim" type="range" min="0" max="1" step=".01"></label>
+<label>Key 1 <button id="key1"></button></label><label>Key 2 <button id="key2"></button></label><label>Taiko don <button id="donKey"></button></label><label>Taiko kat <button id="katKey"></button></label>
+<button id="settingsBack" class="primary">Done</button></section>
+<section id="editor" class="card hidden"><h2>Editor basics</h2><p class="small">Click timeline canvas to place objects at snapped time. Export creates a local .osu file.</p>
+<label>Tool <select id="tool"><option value="circle">Hit circle</option><option value="slider">Slider</option><option value="spinner">Spinner</option></select></label>
+<label>BPM <input id="bpm" type="number" value="120"></label><label>Time ms <input id="etime" type="number" value="1000" step="250"></label>
+<canvas id="ecv" width="512" height="384"></canvas><p id="ecount"></p><button id="undo">Undo</button> <button id="clear">Clear</button> <button id="export" class="primary">Export .osu</button> <button id="editorBack">Back</button></section>
+</main>
+<script type="module">
+import {builtinMap,parseOsu,createRhythmState,rhythmTap,rhythmMove,rhythmUpdate,unzipEntries,parseSkinIni,accuracy,gradeFor,preemptMs,circleRadius,sliderBallAt,sliderPointAt,judgeTaiko} from '../rhythm-osu.js';
+import {RHYTHM_MODS,formatScore,songEntry,filterSongs,toggleMod} from '../osu-ui.js';
+import {normalizePortSettings,PORT_SETTINGS_KEY,PORT_SCORES_KEY,scoreKey,addLocalScore,exportOsu,editorObject,taikoNotes} from '../osu-webport.js';
+const $=id=>document.getElementById(id);let settings=normalizePortSettings(JSON.parse(localStorage.getItem(PORT_SETTINGS_KEY)||'{}'));
+let maps=['Easy','Normal','Hard'].map((v,i)=>songEntry(builtinMap(v),'builtin',i));let selected=1,mods=new Set(),skin=null,audio=null,state=null,map=maps[1].map,startAt=0,pausedAt=0,pauseTotal=0,cursor={x:256,y:192},target={...cursor},held=false,trail=[],taiko=false,notes=[],taikoScore=0,taikoCombo=0,taikoCounts={great:0,ok:0,miss:0},bindTarget=null,editObjects=[];
+try{JSON.parse(localStorage.getItem('snake-imported-beatmaps')||'[]').forEach((m,i)=>maps.push(songEntry(parseOsu(m.text),'imported',i)))}catch(e){}
+function saveSettings(){localStorage.setItem(PORT_SETTINGS_KEY,JSON.stringify(settings))}
+function show(id){['select','game','results','settings','editor'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='select')renderSelect();if(id==='editor')drawEditor()}
+function renderSelect(){const visible=filterSongs(maps,$('search').value);$('songs').innerHTML='';visible.forEach(e=>{const i=maps.indexOf(e),b=document.createElement('button');b.className='song'+(i===selected?' sel':'');b.textContent=`${e.title} [${e.version}] ★${e.stars.toFixed(2)} · ${e.length} · ${e.objects} objects`;b.onclick=()=>{selected=i;renderSelect()};b.ondblclick=()=>start(false);$('songs').appendChild(b)});
+ const e=maps[selected];map=e.map;$('title').textContent=e.title;$('meta').textContent=`[${e.version}] mapped by ${e.creator}`;const d=map.difficulty;$('stats').textContent=`AR ${d.ar} OD ${d.od} CS ${d.cs} HP ${d.hp} · cursor ${settings.cursor}`;
+ $('mods').innerHTML='';RHYTHM_MODS.forEach(m=>{const b=document.createElement('button');b.textContent=m.id+' '+m.label;b.className=mods.has(m.id)?'sel':'';b.onclick=()=>{mods=toggleMod(mods,m.id);renderSelect()};$('mods').appendChild(b)});
+ const scores=JSON.parse(localStorage.getItem(PORT_SCORES_KEY)||'{}')[scoreKey(map,[...mods])]||[];$('scores').innerHTML=scores.map(s=>`<li>${formatScore(s.score)} · ${s.accuracy.toFixed(2)}% · ${s.grade} · ${s.maxCombo}x</li>`).join('')||'<li>No local score yet</li>'}
+function now(){return (audio&&!audio.paused?audio.currentTime*1000:performance.now()-startAt-pauseTotal)+settings.offsetMs}
+function start(isTaiko){taiko=isTaiko;map=maps[selected].map;state=createRhythmState(map,{mods:[...mods],skinColors:skin?.comboColors||[]});notes=taikoNotes(map);taikoScore=0;taikoCombo=0;taikoCounts={great:0,ok:0,miss:0};cursor={x:256,y:192};target={...cursor};trail=[];pauseTotal=0;startAt=performance.now()+state.leadIn/state.speed;if(audio){audio.volume=settings.volume;audio.playbackRate=state.speed;audio.currentTime=0;audio.play()}show('game');requestAnimationFrame(loop)}
+function finish(){const acc=accuracy(state.counts),grade=state.failed?'F':gradeFor(state.counts);$('grade').textContent=grade;$('resultText').textContent=`${map.title} [${map.version}] score ${formatScore(state.score)} accuracy ${acc.toFixed(2)}% max combo ${state.maxCombo}x counts 300 ${state.counts.n300} 100 ${state.counts.n100} 50 ${state.counts.n50} miss ${state.counts.nMiss}`;
+ const all=JSON.parse(localStorage.getItem(PORT_SCORES_KEY)||'{}'),k=scoreKey(map,[...mods]);all[k]=addLocalScore(all[k],{score:state.score,accuracy:acc,grade,maxCombo:state.maxCombo,date:Date.now()});localStorage.setItem(PORT_SCORES_KEY,JSON.stringify(all));show('results')}
+function draw(){const c=$('cv'),x=c.getContext('2d');x.fillStyle=`rgba(16,13,29,${settings.backgroundDim})`;x.fillRect(0,0,512,384);const t=now();
+ if(taiko){x.fillStyle='#2a2147';x.fillRect(0,150,512,90);x.strokeStyle='#fff';x.beginPath();x.arc(90,195,42,0,7);x.stroke();for(const n of notes){if(n.hit||n.missed)continue;const px=90+(n.time-t)*.35;if(px<40||px>540)continue;x.fillStyle=n.kat?'#55bbff':'#ff5544';x.beginPath();x.arc(px,195,28,0,7);x.fill()}return}
+ const pre=preemptMs(state.difficulty.ar),r=circleRadius(state.difficulty.cs);
+ for(const o of [...state.objects].reverse()){if(o.state==='done'||t<o.time-pre||t>o.endTime+300)continue;const col=o.color||'#ff66aa';x.strokeStyle=col;x.fillStyle=col;x.lineWidth=5;
+  if(o.kind==='slider'){x.beginPath();o.curve.points.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.globalAlpha=.75;x.stroke();x.globalAlpha=1;if(t>=o.time&&t<=o.endTime){const b=sliderBallAt(o,t);x.beginPath();x.arc(b.x,b.y,r*.8,0,7);x.stroke()}}
+  if(o.kind==='spinner'){x.beginPath();x.arc(256,192,90,0,7);x.stroke();x.fillText('SPIN '+Math.floor(o.spins)+'/'+Math.ceil(o.requiredSpins),225,192);continue}
+  const p=o.kind==='slider'?o.curve.points[0]:o;x.beginPath();x.arc(p.x,p.y,r,0,7);x.globalAlpha=.35;x.fill();x.globalAlpha=1;x.stroke();
+  const approach=r*(1+2*Math.max(0,(o.time-t)/pre));x.beginPath();x.arc(p.x,p.y,approach,0,7);x.stroke();x.fillStyle='#fff';x.font='bold 20px system-ui';x.fillText(String((o.comboNumber||0)+1),p.x-6,p.y+7)}
+ if(settings.cursor==='snake'){x.strokeStyle='#69f0ae';x.lineWidth=14;x.lineCap='round';x.beginPath();trail.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.stroke()}
+ x.fillStyle='#fff';x.beginPath();x.arc(cursor.x,cursor.y,settings.cursor==='pure'?10:16,0,7);x.fill();x.fillStyle='#171321';x.fillText(settings.cursor==='pure'?'':'🐍',cursor.x-8,cursor.y+6);
+ $('hp').textContent='HP '+Math.round(state.hp);$('score').textContent=formatScore(taiko?taikoScore:state.score);$('acc').textContent=accuracy(state.counts).toFixed(2)+'%';$('combo').textContent=(taiko?taikoCombo:state.combo)+'x'}
+function loop(){if($('game').classList.contains('hidden')||pausedAt)return;const t=now();
+ if(settings.cursor==='pure')cursor={...target};else{const dx=target.x-cursor.x,dy=target.y-cursor.y,d=Math.hypot(dx,dy),step=25;if(d>1){cursor.x+=dx/d*Math.min(d,step);cursor.y+=dy/d*Math.min(d,step)}trail.unshift({...cursor});trail=trail.slice(0,45)}
+ if(taiko){for(const n of notes)if(!n.hit&&!n.missed&&t>n.time+180){n.missed=true;taikoCombo=0;taikoCounts.miss++}if(notes.every(n=>n.hit||n.missed))return finishTaiko()}
+ else{rhythmMove(state,t,cursor.x,cursor.y,held);rhythmUpdate(state,t);if(state.finished||state.failed)return finish()}
+ draw();requestAnimationFrame(loop)}
+function finishTaiko(){const total=notes.length||1,acc=(taikoCounts.great*300+taikoCounts.ok*150)/(total*300)*100;$('grade').textContent=acc>90?'S':acc>75?'A':'B';$('resultText').textContent=`Taiko score ${formatScore(taikoScore)} accuracy ${acc.toFixed(2)}% GREAT ${taikoCounts.great} OK ${taikoCounts.ok} MISS ${taikoCounts.miss}`;show('results')}
+function hitTaiko(kat){const t=now(),n=notes.find(n=>!n.hit&&!n.missed&&Math.abs(n.time-t)<220);if(!n)return;const j=judgeTaiko(t-n.time,map.difficulty.od);if(n.kat!==kat||j.label==='MISS'){n.missed=true;taikoCombo=0;taikoCounts.miss++}else{n.hit=true;taikoCombo++;taikoScore+=j.great*(1+taikoCombo/20);j.label==='GREAT'?taikoCounts.great++:taikoCounts.ok++}}
+function pos(e){const r=$('cv').getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*512,y:(e.clientY-r.top)/r.height*384}}
+$('cv').addEventListener('pointermove',e=>target=pos(e));$('cv').addEventListener('pointerdown',e=>{target=pos(e);held=true;if(taiko)hitTaiko(e.clientX>innerWidth/2);else rhythmTap(state,now(),cursor.x,cursor.y)});addEventListener('pointerup',()=>held=false);
+addEventListener('keydown',e=>{if(bindTarget){settings[bindTarget]=e.code;bindTarget=null;saveSettings();syncSettings();return}if(e.code==='Escape'&&!$('game').classList.contains('hidden'))return pause();
+ if(taiko&&(e.code===settings.donKey||e.code===settings.katKey))hitTaiko(e.code===settings.katKey);
+ if(state&&(e.code===settings.key1||e.code===settings.key2)&&!e.repeat){held=true;rhythmTap(state,now(),cursor.x,cursor.y)}});
+addEventListener('keyup',e=>{if(e.code===settings.key1||e.code===settings.key2)held=false});
+function pause(){if(pausedAt){pauseTotal+=performance.now()-pausedAt;pausedAt=0;audio?.play();requestAnimationFrame(loop);$('pauseBtn').textContent='Pause'}else{pausedAt=performance.now();audio?.pause();$('pauseBtn').textContent='Resume'}}
+$('pauseBtn').onclick=pause;$('retryBtn').onclick=()=>start(taiko);$('quitBtn').onclick=()=>show('select');$('againBtn').onclick=()=>start(taiko);$('backBtn').onclick=()=>show('select');
+$('play').onclick=()=>start(false);$('taikoBtn').onclick=()=>start(true);$('search').oninput=renderSelect;$('importBtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const name=f.name.toLowerCase();
+ if(name.endsWith('.osu')){const text=await f.text(),m=parseOsu(text);maps.unshift(songEntry(m,'imported',0));selected=0}
+ else{const entries=await unzipEntries(await f.arrayBuffer());if(name.endsWith('.osk')){const ini=entries.find(x=>x.name.toLowerCase().endsWith('skin.ini'));skin=parseSkinIni(ini?new TextDecoder().decode(ini.data):'');$('status').textContent='Skin colors imported: '+skin.name}
+ else{const files=entries.filter(x=>x.name.toLowerCase().endsWith('.osu'));files.forEach(x=>maps.unshift(songEntry(parseOsu(new TextDecoder().decode(x.data)),'imported',0)));selected=0;const a=entries.find(x=>x.name.split('/').pop().toLowerCase()===(maps[0].map.audioFile||'').split(/[\\/]/).pop().toLowerCase());audio=a?new Audio(URL.createObjectURL(new Blob([a.data]))):null}}
+ $('status').textContent='Imported locally, nothing uploaded.';renderSelect()}catch(err){$('status').textContent='Import failed: '+err.message}};
+function syncSettings(){$('cursor').value=settings.cursor;$('offset').value=settings.offsetMs;$('volume').value=settings.volume;$('dim').value=settings.backgroundDim;['key1','key2','donKey','katKey'].forEach(k=>$(k).textContent=settings[k])}
+$('settingsBtn').onclick=()=>{syncSettings();show('settings')};$('settingsBack').onclick=()=>show('select');
+$('cursor').onchange=e=>{settings.cursor=e.target.value;saveSettings()};$('offset').onchange=e=>{settings.offsetMs=+e.target.value;settings=normalizePortSettings(settings);saveSettings()};
+$('volume').oninput=e=>{settings.volume=+e.target.value;if(audio)audio.volume=settings.volume;saveSettings()};$('dim').oninput=e=>{settings.backgroundDim=+e.target.value;saveSettings()};
+['key1','key2','donKey','katKey'].forEach(k=>$(k).onclick=()=>{bindTarget=k;$(k).textContent='Press key'});
+function drawEditor(){const x=$('ecv').getContext('2d');x.fillStyle='#100d1d';x.fillRect(0,0,512,384);x.strokeStyle='#443a6b';for(let i=0;i<=512;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,384);x.stroke()}for(let i=0;i<=384;i+=64){x.beginPath();x.moveTo(0,i);x.lineTo(512,i);x.stroke()}
+ editObjects.forEach((o,i)=>{x.fillStyle=o.kind==='spinner'?'#ffd23f':o.kind==='slider'?'#55bbff':'#ff66aa';x.beginPath();x.arc(o.x,o.y,o.kind==='spinner'?70:28,0,7);x.fill();x.fillStyle='#fff';x.fillText(String(i+1),o.x-4,o.y+4)});$('ecount').textContent=editObjects.length+' objects'}
+$('editorBtn').onclick=()=>show('editor');$('editorBack').onclick=()=>show('select');$('undo').onclick=()=>{editObjects.pop();drawEditor()};$('clear').onclick=()=>{editObjects=[];drawEditor()};
+$('ecv').onclick=e=>{const r=$('ecv').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*512,y=(e.clientY-r.top)/r.height*384,t=+$('etime').value;editObjects.push(editorObject($('tool').value,x,y,t,t+2000));$('etime').value=t+Math.round(60000/+$('bpm').value);drawEditor()};
+$('export').onclick=()=>{const blob=new Blob([exportOsu({bpm:+$('bpm').value,objects:editObjects})],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='snake-port-edit.osu';a.click()};
+renderSelect();const q=new URLSearchParams(location.search);if(q.get('ui')==='editor')show('editor');if(q.get('ui')==='settings'){syncSettings();show('settings')}if(q.get('play')==='1')start(q.get('taiko')==='1');if(q.get('results')==='1'){state=createRhythmState(map,{mods:[]});state.counts={n300:20,n100:2,n50:0,nMiss:0};state.score=123456;state.maxCombo=22;finish()}
+</script></body></html>

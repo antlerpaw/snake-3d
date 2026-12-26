@@ -370,6 +370,8 @@
       <button id="beatmapfilebtn" type="button">📂 Import .osz / .osu / .osk</button>
       <button id="beatmapbuiltin" type="button">🐍 Play built-in original map</button>
       <button id="songselectbtn" type="button">🎯 Open song select</button>
+      <a href="./osu/"><button type="button">🎯 Open 1:1 web port</button></a>
+      <button id="portcursorbtn" type="button">Cursor: snake</button>
     </div>
     <div class="metarow" id="beatmapmods" aria-label="Rhythm mods">
       <button type="button" data-mod="EZ">EZ Easy</button>
@@ -423,6 +425,7 @@ import {deriveDNA,rulesSummary,obstacleCells,mulberry} from './mode-dna.js';
 import {buildSearchIndex,searchModes} from './snake-search.js';
 import {TOUCH_MODES,swipeStep,tapZone,joystickDirection,showsDpad,usesSwipe} from './mobile-controls.js';
 import {RHYTHM_MODS,formatScore,songEntry,filterSongs,resultRows,toggleMod} from './osu-ui.js';
+import {normalizePortSettings,PORT_SETTINGS_KEY,PORT_SCORES_KEY,scoreKey,addLocalScore} from './osu-webport.js';
 import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
 import {SKINS,THEMES,SAVE_KEY,PENDING_LOAD_KEY,validateSave} from './snake-save.js';
 import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
@@ -1526,6 +1529,7 @@ function processHybridEvents(events){
 }
 let rhythmState=null,rhythmStartAt=0,rhythmMap=builtinMap(),rhythmAudioEl=null,rhythmSkin=null;
 let rhythmMods=new Set(JSON.parse(localStorage.getItem('snake-rhythm-mods')||'[]'));
+let portSettings=normalizePortSettings(JSON.parse(localStorage.getItem(PORT_SETTINGS_KEY)||'{}'));
 let rhythmCursor={x:256,y:192},rhythmTarget={x:256,y:192},rhythmHeld=false;
 let rhythmTrail=[],rhythmClockPending=false,rhythmApple={x:384,y:110},rhythmKeys=new Set(),rhythmDone=false;
 const RHYTHM_MODE='hc-009686-snake-rhythm-circles';
@@ -1537,7 +1541,7 @@ function rhythmNow(){
   const audio=(rhythmAudioEl&&!rhythmAudioEl.paused&&rhythmAudioEl.currentTime>0)
     ?rhythmAudioEl.currentTime:null;
   return songTimeMs({audioTime:audio,performanceNow:performance.now(),
-    startAt:rhythmStartAt});
+    startAt:rhythmStartAt,offsetMs:portSettings.offsetMs});
 }
 function placeRhythmApple(){
   rhythmApple={x:64+Math.random()*384,y:56+Math.random()*272};
@@ -1569,6 +1573,7 @@ function syncRhythmSnake(){
 function updateRhythmSnake(dtMs){
   if(!rhythmState||state!=='playing')return;
   const speed=1500*(rhythmState.speed||1);
+  if(portSettings.cursor==='pure'){rhythmCursor={...rhythmTarget};rhythmTrail.unshift({...rhythmCursor});rhythmTrail=rhythmTrail.slice(0,60);syncRhythmSnake();return}
   let vx=0,vy=0;
   if(rhythmKeys.has('left'))vx-=1;if(rhythmKeys.has('right'))vx+=1;
   if(rhythmKeys.has('up'))vy-=1;if(rhythmKeys.has('down'))vy+=1;
@@ -1643,6 +1648,7 @@ function rhythmResults(){
     :gradeFor(st.counts)+' CLEAR! '+rhythmMap.title;
   gameOver(head+'<br>Rhythm score: <b>'+st.score+'</b> · accuracy <b>'+acc+
     '%</b> · max combo <b>'+st.maxCombo+'x</b>');
+  try{const all=JSON.parse(localStorage.getItem(PORT_SCORES_KEY)||'{}'),k=scoreKey(rhythmMap,[...rhythmMods]);all[k]=addLocalScore(all[k],{score:st.score,accuracy:+acc,grade:st.failed?'F':gradeFor(st.counts),maxCombo:st.maxCombo,date:Date.now()});localStorage.setItem(PORT_SCORES_KEY,JSON.stringify(all))}catch(e){}
   showRhythmResults(st,rhythmMap);
 }
 function updateRhythmHud(){
@@ -1909,6 +1915,7 @@ document.querySelectorAll('#beatmapmods [data-mod],#songmods [data-mod]').forEac
 });
 syncModChips();
 $('songselectbtn').addEventListener('click',openSongSelect);
+{const b=$('portcursorbtn');const sync=()=>b.textContent='Cursor: '+portSettings.cursor;sync();b.onclick=()=>{portSettings.cursor=portSettings.cursor==='pure'?'snake':'pure';localStorage.setItem(PORT_SETTINGS_KEY,JSON.stringify(portSettings));sync();beatmapStatus('Rhythm cursor: '+portSettings.cursor+(portSettings.cursor==='pure'?' (pure osu cursor, no tail collision)':' (snake 3D cursor)'))}}
 $('songback').addEventListener('click',closeSongSelect);
 $('songplay').addEventListener('click',playSelectedSong);
 $('songsearch').addEventListener('input',renderSongSelect);

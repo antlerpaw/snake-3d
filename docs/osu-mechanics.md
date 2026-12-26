@@ -57,6 +57,14 @@ Sources:
 | .osu parsing | General, Metadata, Difficulty, Colours, Events breaks, TimingPoints with kiai, HitObjects | same subset |
 | .osz / .osk | zip with .osu difficulties, audio, skin.ini combo colours, slider border/track | local unzip, audio plays, colours apply |
 
+## Standalone web port route
+
+The standalone route `osu/` is the 1:1 structure port: song select, import,
+mods, gameplay, taiko, pause, results, settings, local scores and editor
+basics. It shares parser, formulas, settings and local scores with the
+Snake 3D rhythm mode. Cursor can be pure, like a mouse, or snake, where the
+body trail, apples, growth and tail collision stay live in Snake 3D.
+
 ## Honest gaps
 
 | Gap | State |
@@ -69,7 +77,9 @@ Sources:
 | Taiko drum rolls, swells, large notes | notes and windows only |
 | ScoreV2, pp, star rating | not implemented |
 | Online scores for imported maps | none, local only by design |
-| Cursor | snake head speed is capped, very dense jump maps are harder than with a mouse |
+| Cursor | snake cursor speed is capped, pure cursor option removes that cap |
+| Editor | placement, BPM timing and .osu export only, no full timing, AI mod or storyboard editor |
+| Taiko | don/kat notes and windows, no drum rolls, swells or large notes |
 
 ## Snake integration
 
