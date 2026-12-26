@@ -13,9 +13,9 @@ export default {
     lose: "Hit a wall, your own tail, a hazard, or fail the taiko drums layer condition in the description.",
     controls: "Steer with WASD, arrow keys, swipe or touch buttons. The taiko drums layer reacts to your head position, tail position and apple pickups.",
     scoring: "Apples are worth 3 points and add 1 segment(s). Combo, golden apples and mode DNA systems apply as flagged.",
-    arena: "4 obstacles, tick 100 ms, flags 50 (wrap=1 fog=2 mirror=4 ghost=8 golden=16 shield=32 deer=64 intern=128 shrink=256), hazard 0.",
+    arena: "4 obstacles, tick 100 ms, flags 16 (wrap=1 fog=2 mirror=4 ghost=8 golden=16 shield=32 deer=64 intern=128 shrink=256), hazard 0.",
     special: "Don and kat drum notes scroll down a lane toward the drum face while you steer between two drum pads. Hit red notes with the head and blue notes with the tail side.",
     study: "Mechanics studied from public game rules and, for rhythm modes, the osu wiki timing model. Beatmap and skin import (.osu, .osz, .osk) is a separate DAO study item; this file ships original mechanics only, no imported beatmaps, skins, music or assets.",
   },
-  tuple: ["hc-009687-snake-taiko-drum-lane", "\ud83e\udd41 Snake Taiko Drum Lane", "Don and kat drum notes scroll down a lane toward the drum face while you steer between two drum pads. Hit red notes with the head and blue notes with the tail side.", 100, 4, 50, 3, 1, 0, 75, 16, 0],
+  tuple: ["hc-009687-snake-taiko-drum-lane", "\ud83e\udd41 Snake Taiko Drum Lane", "Don and kat drum notes scroll down a lane toward the drum face while you steer between two drum pads. Hit red notes with the head and blue notes with the tail side.", 100, 4, 16, 3, 1, 0, 75, 16, 0],
 };

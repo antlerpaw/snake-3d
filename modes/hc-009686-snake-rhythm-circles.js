@@ -13,9 +13,9 @@ export default {
     lose: "Hit a wall, your own tail, a hazard, or fail the rhythm circles layer condition in the description.",
     controls: "Steer with WASD, arrow keys, swipe or touch buttons. The rhythm circles layer reacts to your head position, tail position and apple pickups.",
     scoring: "Apples are worth 3 points and add 1 segment(s). Combo, golden apples and mode DNA systems apply as flagged.",
-    arena: "4 obstacles, tick 100 ms, flags 50 (wrap=1 fog=2 mirror=4 ghost=8 golden=16 shield=32 deer=64 intern=128 shrink=256), hazard 0.",
+    arena: "4 obstacles, tick 100 ms, flags 16 (wrap=1 fog=2 mirror=4 ghost=8 golden=16 shield=32 deer=64 intern=128 shrink=256), hazard 0.",
     special: "Hit circles shrink onto target apples in time with the beat, sliders trace paths your head must follow, and a spinner bonus spins at the finale. Timing windows reward perfect hits.",
     study: "Mechanics studied from public game rules and, for rhythm modes, the osu wiki timing model. Beatmap and skin import (.osu, .osz, .osk) is a separate DAO study item; this file ships original mechanics only, no imported beatmaps, skins, music or assets.",
   },
-  tuple: ["hc-009686-snake-rhythm-circles", "\ud83c\udfaf Snake Rhythm Circles", "Hit circles shrink onto target apples in time with the beat, sliders trace paths your head must follow, and a spinner bonus spins at the finale. Timing windows reward perfect hits.", 100, 4, 50, 3, 1, 0, 75, 16, 0],
+  tuple: ["hc-009686-snake-rhythm-circles", "\ud83c\udfaf Snake Rhythm Circles", "Hit circles shrink onto target apples in time with the beat, sliders trace paths your head must follow, and a spinner bonus spins at the finale. Timing windows reward perfect hits.", 100, 4, 16, 3, 1, 0, 75, 16, 0],
 };
