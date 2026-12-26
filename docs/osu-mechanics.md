@@ -1,66 +1,83 @@
 # Rhythm Circles vs osu! mechanics
 
-Snake Rhythm Circles is an original hybrid: the beatmap is a true 3D stage
-in the three.js scene (raised slab, 3D rings and discs, slider tubes,
-spinner vortex, perspective camera, shadows), the 3D snake head is the
-cursor walking that stage, tap or click (or Z/X) judges timing when the head is
-on a circle, the body follows sliders, and coiling the head around the centre
-spins the spinner. Tail growth, apples and tail collision stay live.
+Snake Rhythm Circles is an original hybrid: an osu! beatmap ported onto a
+true 3D stage in the three.js scene, played by a 3D snake. The 512x384
+playfield maps onto a rectangular stage (same world size per osu!pixel on
+both axes, so circles stay circles), hit circles are 3D rings and discs
+with light pillars and combo numbers, approach rings shrink 3x to 1x while
+descending, sliders are tubes along the real curve path with tick orbs,
+repeat arrows and a follow ball, follow points connect objects, and the
+spinner is a rotating vortex. The snake head is the cursor: drag or move
+the mouse and the head walks the beatmap, the body is the trail it
+travelled, tap, click or Z/X judges timing when the head is on a circle,
+holding follows sliders with the body, coiling around the centre spins the
+spinner. Apples grow the snake and biting your own tail ends the run.
 
 Mechanics numbers were verified against the osu! wiki and the ppy/osu FOSS
-project layout (osu.Game.Rulesets.Osu, osu.Game.Rulesets.Taiko, MIT licence).
-No osu! code, assets, beatmaps, skins, music or branding are copied or
-redistributed. Imported beatmaps and skins are files the player downloaded
-themselves from osu.ppy.sh and imported locally; the game never uploads,
-scrapes or bypasses osu! login.
+project (MIT licence, studied 2026-12-26). This is the stable ScoreV1
+ruleset, not lazer: slider heads need a click in the window, spinner bonus
+is 100/1100 flat, mod multipliers are the stable set. No osu! code, assets,
+beatmaps, skins, music or branding are copied or redistributed. Imported
+beatmaps and skins are files the player downloaded themselves from
+osu.ppy.sh and imported locally; the game never uploads, scrapes or
+bypasses osu! login.
 
 Sources:
 - Judgement, osu!: https://osu.ppy.sh/wiki/en/Gameplay/Judgement/osu%21
-- Judgement, osu!taiko: https://osu.ppy.sh/wiki/en/Gameplay/Judgement/osu%21taiko
 - Approach rate: https://osu.ppy.sh/wiki/en/Beatmap/Approach_rate
+- Circle size: https://osu.ppy.sh/wiki/en/Beatmap/Circle_size
+- Overall difficulty: https://osu.ppy.sh/wiki/en/Beatmap/Overall_difficulty
+- HP drain rate: https://osu.ppy.sh/wiki/en/Beatmap/HP_drain_rate
 - ScoreV1, osu!: https://osu.ppy.sh/wiki/en/Gameplay/Score/ScoreV1/osu%21
+- Game modifiers: https://osu.ppy.sh/wiki/en/Gameplay/Game_modifier/Summary
 - .osu file format: https://osu.ppy.sh/wiki/en/Client/File_formats/osu_%28file_format%29
 - ppy/osu source (MIT): https://github.com/ppy/osu
 
-## Implemented 1:1 numbers
+## Implemented numbers
 
 | Mechanic | osu! formula | Snake Rhythm Circles |
 |---|---|---|
-| Hit windows | 300: 80-6*OD ms, 100: 140-8*OD, 50: 200-10*OD | same, `hitWindows` |
-| Taiko windows | GREAT 50-3*OD, OK 120-8*OD (OD<=5) else 110-6*OD, MISS 135-8*OD else 120-5*OD | same, `taikoWindows`, don left / kat right |
-| Approach rate | preempt 1200+120*(5-AR) below AR5, 1200-150*(AR-5) above, full opacity at 2/3 preempt | same, approach circle shrinks 3x to 1x |
-| Circle size | radius 54.4-4.48*CS osu!pixels | same |
+| Hit windows | 300: 80-6*OD ms, 100: 140-8*OD, 50: 200-10*OD | same, `hitWindows`, notelock on earliest object |
+| Taiko windows | GREAT 50-3*OD, OK/MISS piecewise | same, `taikoWindows`, don left / kat right |
+| Approach rate | preempt 1200+120*(5-AR) below AR5, 1200-150*(AR-5) above, full opacity at 2/3 preempt | same, approach ring shrinks 3x to 1x |
+| Circle size | radius 54.4-4.48*CS osu!pixels, follow circle 2.4x radius | same |
+| Slider curves | B bezier with red anchors, C catmull, P perfect arc, L linear, arc-length trimmed to declared length | same, `sliderCurvePoints` |
 | Slider velocity | scoring distance 100*SliderMultiplier*SV, velocity = scoring distance / beatLength | same, inherited timing points set SV = 100/-beatLength |
-| Slider ticks | tick every beatLength/SliderTickRate, 10 points, repeat and tail 30 | same, 36ms legacy tail guard |
-| Slider judgement | 300 at 100% parts, 100 at 50%, 50 with at least one part, else miss | same |
+| Slider ticks | tick every beatLength/SliderTickRate, 10 points, repeat and tail 30, 36ms tail guard | same |
+| Slider judgement | parts = head + ticks + repeats + tail, 300 at 100%, 100 at 50%, 50 with a part | same, missed tick/repeat breaks combo and costs HP |
 | Spinner | spins/sec 1.5+0.2*OD (OD<5) else 1.25+0.25*OD, required = seconds*sps+0.5, 300/100/50 at 100% / required-1 / 25% | same, spin points 100, 1100 after completion |
-| Accuracy | weighted 300/100/50 over maximum | same |
-| ScoreV1 | hit value * (1 + combo*difficultyMultiplier/25), difficulty multiplier from HP+CS+OD+density | same |
-| Combo numbering | new combo bit, combo skip, numbered circles per combo | same in parser and built-in map |
-| .osu parsing | General, Metadata, Difficulty, TimingPoints, HitObjects circle/slider/spinner | same subset |
-| .osz / .osk | zip archives with .osu difficulties, audio, skin.ini | local unzip, audio plays, skin combo colors apply |
+| Stacking | within 3px and preempt*StackLeniency, offset stackHeight * -6.4 * scale, scale from CS | same, `applyStacking` |
+| Combo colours | new combo bit, combo skip 0..7, map Colours or skin combo colours by combo | same |
+| Breaks, countdown, lead-in | break periods, countdown 4/8/2 beats, AudioLeadIn silence | same, no HP drain in breaks or countdown |
+| HP | gain 300 +3%, 100 +1.1%, 50 +0.2%, tick +1.5%, repeat/tail +2%, miss loss piecewise by HP, passive drain, fail at 0 | same gains/losses, drain approximated, see gaps |
+| Accuracy and grade | weighted 300/100/50, SS/S/A/B/C/D | same |
+| ScoreV1 | hit * (1 + max(0,combo-1)*difficultyMultiplier*modMultiplier/25), ticks/repeats/spins flat | same |
+| Mods | EZ, NF, HT, HR (with vertical flip), DT, HD, stable score multipliers | same, chips in the beatmap box, EZ gives 2 lives |
+| Audio sync | song clock from audio position, DT/HT playback rate | same, pause shifts the clock |
+| .osu parsing | General, Metadata, Difficulty, Colours, Events breaks, TimingPoints with kiai, HitObjects | same subset |
+| .osz / .osk | zip with .osu difficulties, audio, skin.ini combo colours, slider border/track | local unzip, audio plays, colours apply |
 
 ## Honest gaps
 
 | Gap | State |
 |---|---|
-| Slider curve geometry | polyline through control points, not full bezier/catmull/perfect-circle arc length solving |
-| Stacking, hit object fade curves, follow points | not implemented |
-| HP drain model | simplified gain/loss, not the full osu! drain curve |
-| Mods (DT, HR, EZ, HD, FL) | not implemented |
+| HP passive drain | approximated rate by HP value, not the exact bisection solve osu! runs at map load |
+| Combo-end HP bonus | not implemented |
+| Hitsounds | no samples, own WebAudio beat for the built-in map only |
+| Skin elements | combo colours and slider border/track only, no skin image rendering |
+| Storyboard, background, video | not rendered, stage is our own |
+| Taiko drum rolls, swells, large notes | notes and windows only |
 | ScoreV2, pp, star rating | not implemented |
-| Taiko drum rolls, swells, large notes, kiai | notes and windows only |
-| Skin elements | combo colors and name only, no skin image rendering |
-| Beatmap audio offset and hitsounds | audio plays from import, no hitsound samples |
-| Online scores, leaderboards for imported maps | none, local only by design |
+| Online scores for imported maps | none, local only by design |
+| Cursor | snake head speed is capped, very dense jump maps are harder than with a mouse |
 
-## 3D stage
+## Snake integration
 
-`rhythm-3d.js` builds the map as geometry: osu! 512x384 coordinates map
-onto the square snake arena (`osuToWorld`), hit circles are torus rings
-plus raised discs with light pillars and number sprites, approach rings
-shrink 3x to 1x while descending, sliders are tubes along a Catmull-Rom
-curve through the control points with a follow ball, and the spinner is
-a rotating vortex with stacked rings. Only the visible window of objects
-is built, so imported maps with thousands of objects stay cheap. The
-canvas overlay draws HUD only for this mode.
+The head moves continuously (mouse, touch drag, WASD/arrows velocity,
+D-pad and swipe set a target direction), the body follows the travelled
+trail at fixed spacing, and length grows with apples eaten on the stage.
+Held input (pointer down, Z/X, touch drag) clicks a circle when the head
+arrives on it, follows slider balls inside the 2.4x follow ring, and coils
+the spinner by head angle around the centre. Tail collision is checked
+against the travelled trail with grace during sliders and spinners, where
+coiling over your own body is the point.

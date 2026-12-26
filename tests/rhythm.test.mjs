@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {hitWindows,judgeCircle,taikoWindows,judgeTaiko,preemptMs,circleRadius,
   sliderVelocity,spinnerRequired,spinnerJudge,accuracy,parseOsu,builtinMap,
-  createRhythmState,rhythmTap,rhythmUpdate,beatmapsetId,parseSkinIni} from '../rhythm-osu.js';
+  createRhythmState,rhythmTap,rhythmMove,rhythmUpdate,beatmapsetId,parseSkinIni,
+  applyMods,sliderCurvePoints,sliderPointAt,stackOffset,gradeFor,songTimeMs,
+  leadInMs,isBreak,hpMissLoss,sliderBallAt} from '../rhythm-osu.js';
 
 test('osu hit windows and judgements are the wiki formulas',()=>{
   assert.deepEqual(hitWindows(6),{great:44,ok:92,meh:140});
@@ -28,7 +30,7 @@ test('approach rate, circle size, slider velocity, spinner numbers',()=>{
 });
 test('builtin map has numbered combos, slider ticks and spinner',()=>{
   const map=builtinMap();
-  assert.equal(map.objects.filter(o=>o.kind==='circle').length,20);
+  assert.equal(map.objects.filter(o=>o.kind==='circle').length,23);
   const slider=map.objects.find(o=>o.kind==='slider');
   assert.ok(slider.ticks.length>=2&&slider.repeats.length===1);
   assert.ok(map.objects.some(o=>o.kind==='spinner'&&o.requiredSpins>5));
@@ -87,4 +89,130 @@ test('beatmapset id, skin ini, import ui guards',()=>{
   assert.match(html,/headOsu/);
   const docs=fs.readFileSync(new URL('../docs/osu-mechanics.md',import.meta.url),'utf8');
   assert.match(docs,/80-6\*OD/);assert.match(docs,/Honest gaps/);
+});
+
+test('slider curves: bezier, perfect arc, catmull and arc length',()=>{
+  const bez=sliderCurvePoints([{x:0,y:0},{x:100,y:0},{x:100,y:100}],'B',200);
+  const mid=bez.at(100);
+  assert.ok(mid.x>40&&mid.x<90&&mid.y>10&&mid.y<60,'bezier bends, not polyline');
+  const arc=sliderCurvePoints([{x:0,y:100},{x:100,y:0},{x:200,y:100}],'P',314);
+  const top=arc.at(157);
+  assert.ok(Math.abs(top.x-100)<6&&top.y<12,'perfect arc passes the top point');
+  const cat=sliderCurvePoints([{x:0,y:0},{x:100,y:80},{x:200,y:0},{x:300,y:80}],'C',340);
+  assert.ok(cat.points.length>40);
+  const lin=sliderCurvePoints([{x:0,y:0},{x:300,y:0}],'L',300);
+  assert.deepEqual(lin.at(150),{x:150,y:0});
+  // declared length trims the path
+  const trimmed=sliderCurvePoints([{x:0,y:0},{x:300,y:0}],'L',120);
+  assert.equal(trimmed.at(120).x,120);
+});
+test('stacking offsets earlier objects up-left',()=>{
+  const map=parseOsu(`osu file format v14
+[Difficulty]
+HPDrainRate:5
+CircleSize:4
+OverallDifficulty:5
+ApproachRate:8
+[TimingPoints]
+0,500,4,1,0,100,1,0
+[HitObjects]
+256,192,1000,5,0
+256,192,1250,1,0
+256,192,1500,1,0
+100,100,3000,1,0
+`);
+  assert.equal(map.objects[2].stackHeight,0);
+  assert.equal(map.objects[1].stackHeight,1);
+  assert.equal(map.objects[0].stackHeight,2);
+  assert.ok(map.objects[0].x<256&&map.objects[0].y<192);
+  assert.ok(Math.abs(stackOffset(4)+3.2*1.14)<1e-9);
+});
+test('mods change difficulty, speed and score like osu',()=>{
+  const base={hp:5,cs:4,od:6,ar:8,sliderMultiplier:1.4,sliderTickRate:1};
+  const dt=applyMods(base,['DT']);
+  assert.equal(dt.speed,1.5);assert.ok(dt.ar>9.5&&dt.od>8);
+  assert.ok(Math.abs(dt.scoreMultiplier-1.12)<1e-9);
+  const hr=applyMods(base,['HR']);
+  assert.ok(Math.abs(hr.cs-5.2)<1e-9&&Math.abs(hr.ar-10)<1e-9);
+  const ez=applyMods(base,['EZ','NF']);
+  assert.equal(ez.cs,2);assert.equal(ez.noFail,true);
+  const ht=applyMods(base,['HT']);
+  assert.equal(ht.speed,.75);assert.ok(ht.ar<8);
+  const st=createRhythmState(builtinMap(),{mods:['HR']});
+  assert.equal(st.objects[0].y,384-110,'HR flips the playfield');
+  const ezState=createRhythmState(builtinMap(),{mods:['EZ']});
+  assert.equal(ezState.lives,2);
+});
+test('parser reads breaks, colours, lead-in and inherited timing',()=>{
+  const map=parseOsu(`osu file format v14
+[General]
+AudioFilename: song.mp3
+AudioLeadIn: 1200
+StackLeniency: 0.7
+Countdown: 1
+[Metadata]
+Artist: A
+Title: T
+Version: Hard
+[Difficulty]
+HPDrainRate:6
+CircleSize:4
+OverallDifficulty:8
+ApproachRate:9
+SliderMultiplier:1.6
+SliderTickRate:2
+[Colours]
+Combo1: 255,0,128
+Combo2: 0,255,128
+[Events]
+2,5000,8000
+[TimingPoints]
+0,400,4,1,0,100,1,1
+4000,-50,4,1,0,100,0,0
+[HitObjects]
+256,192,1000,5,0
+100,100,2000,6,0,P|200:40|300:100,1,300
+256,192,9000,12,0,12000
+`);
+  assert.equal(map.audioLeadIn,1200);
+  assert.deepEqual(map.comboColors,['#ff0080','#00ff80']);
+  assert.equal(map.objects[0].color,'#ff0080');
+  assert.ok(isBreak(map,6000)&&!isBreak(map,4000));
+  assert.ok(leadInMs(map)>=1200);
+  assert.equal(map.timing[0].kiai,true);
+  assert.equal(map.timing[1].uninherited,false);
+  const slider=map.objects[1];
+  assert.equal(slider.curveType,'P');
+  assert.ok(sliderPointAt(slider,.5).y<100,'arc slider bows upward');
+});
+test('hp, fail, grade and audio clock',()=>{
+  assert.equal(hpMissLoss(5),12.5);
+  assert.equal(gradeFor({n300:10,n100:0,n50:0,nMiss:0}),'SS');
+  assert.equal(songTimeMs({audioTime:2.5}),2500);
+  assert.equal(songTimeMs({performanceNow:3000,startAt:1000}),2000);
+  const st=createRhythmState(builtinMap());
+  st.hp=5;
+  rhythmUpdate(st,st.objects[0].time+10000);
+  assert.ok(st.counts.nMiss>0);
+  const nf=createRhythmState(builtinMap(),{mods:['NF']});
+  nf.hp=1;rhythmUpdate(nf,nf.objects[0].time+10000);
+  assert.equal(nf.failed,false);
+});
+test('held head clicks circles and follows sliders, notelock holds',()=>{
+  const st=createRhythmState(builtinMap());
+  const first=st.objects[0];
+  // tapping the second circle first does nothing, notelock
+  assert.equal(rhythmTap(st,first.time,st.objects[1].x,st.objects[1].y),'');
+  rhythmMove(st,first.time,first.x,first.y,true);
+  assert.equal(st.counts.n300,1);
+  const slider=st.objects.find(o=>o.kind==='slider');
+  rhythmUpdate(st,slider.time-200);st.hp=100;st.failed=false; // earlier objects miss out
+  rhythmTap(st,slider.time,slider.x,slider.y);
+  assert.equal(slider.state,'sliding');
+  for(let t=slider.time;t<=slider.endTime;t+=50){
+    const ball=sliderBallAt(slider,t);
+    rhythmMove(st,t,ball.x,ball.y,true);
+    rhythmUpdate(st,t);
+  }
+  assert.ok(slider.state==='done');
 });

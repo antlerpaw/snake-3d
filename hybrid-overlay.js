@@ -6,7 +6,7 @@
 // This canvas is HUD only, Material 3 Expressive containment, no flat
 // 2D playfield. The snake steers with WASD, arrows, swipe or D-pad and
 // eats apples for the target while its head controls the hybrid game.
-import {preemptMs,fadeInMs,circleRadius,accuracy,sliderBallAt,clamp} from './rhythm-osu.js';
+import {preemptMs,fadeInMs,circleRadius,accuracy,sliderBallAt,clamp,gradeFor,rhythmPhase} from './rhythm-osu.js';
 const TAU=Math.PI*2;
 const tri=x=>{x=((x%2)+2)%2;return x<1?x:2-x};
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
@@ -40,7 +40,7 @@ export function drawHybrid(c,W,H,info){
   if(info.rhythm3d&&info.rhythm&&info.rhythm.state){
     // Rhythm map is 3D geometry. HUD: HP, score, accuracy, combo, bursts.
     const st=info.rhythm.state,now=info.rhythm.timeMs;
-    const top=148;
+    const top=H<900?196:148; // below chips and camera buttons, safe area
     rr(c,12,top,Math.min(W*.42,190),34,17);c.fillStyle=m3.bar;c.fill();
     rr(c,18,top+11,Math.min(W*.42,190)-12,12,6);c.fillStyle='rgba(255,255,255,.35)';c.fill();
     rr(c,18,top+11,(Math.min(W*.42,190)-12)*st.hp/100,12,6);
@@ -50,12 +50,22 @@ export function drawHybrid(c,W,H,info){
     txt(c,String(st.score).padStart(8,'0'),W-24,top+17,19,m3.onBar,'right');
     txt(c,accuracy(st.counts).toFixed(2)+'%',W-24,top+39,13,m3.onBar,'right');
     txt(c,st.combo+'x',18,H-118,30,'#fff','left');
+    const phase=rhythmPhase(st,now);
+    if(phase==='countdown')
+      txt(c,String(Math.max(1,Math.ceil(-now/500))),W/2,H*.38,72,'#fff');
+    if(phase==='break')txt(c,'BREAK',W/2,H*.38,40,'#fff');
+    if(st.mods&&st.mods.length)
+      txt(c,st.mods.join(' '),W-24,top+72,14,m3.onBar,'right');
+    const prog=clamp(now/Math.max(1,st.map.durationMs),0,1);
+    rr(c,12,top+42,W-24,6,3);c.fillStyle='rgba(255,255,255,.25)';c.fill();
+    rr(c,12,top+42,(W-24)*prog,6,3);c.fillStyle=m3.foot;c.fill();
     for(const b of st.bursts){
       const age=(now-b.at)/700;c.globalAlpha=Math.max(0,1-age);
       txt(c,b.label,W/2,H*.3-age*40,44,b.label==='300'?'#6ee7ff':b.label==='100'?'#69f0ae':b.label==='50'?'#ffb35c':'#ff5d73');
       c.globalAlpha=1;
     }
-    if(st.finished)txt(c,'CLEAR! '+accuracy(st.counts).toFixed(2)+'%  max combo '+st.maxCombo,W/2,H*.42,24,'#fff');
+    if(st.finished)txt(c,gradeFor(st.counts)+'  CLEAR! '+accuracy(st.counts).toFixed(2)+'%  max combo '+st.maxCombo,W/2,H*.42,24,'#fff');
+    if(st.failed)txt(c,'FAILED',W/2,H*.42,44,'#ff5d73');
     if(judge&&!st.bursts.length)txt(c,judge,W/2,H*.3,40,'#fff');
     return;
   }

@@ -337,6 +337,15 @@
       <button id="beatmapfilebtn" type="button">📂 Import .osz / .osu / .osk</button>
       <button id="beatmapbuiltin" type="button">🐍 Play built-in original map</button>
     </div>
+    <div class="metarow" id="beatmapmods" aria-label="Rhythm mods">
+      <button type="button" data-mod="EZ">EZ Easy</button>
+      <button type="button" data-mod="NF">NF No Fail</button>
+      <button type="button" data-mod="HT">HT Half Time</button>
+      <button type="button" data-mod="HR">HR Hard Rock</button>
+      <button type="button" data-mod="DT">DT Double Time</button>
+      <button type="button" data-mod="HD">HD Hidden</button>
+    </div>
+    <p style="font-size:13px">Snake cursor: drag or move the mouse and the 3D snake head walks the beatmap, tap / click / Z / X on a circle, hold and follow sliders with the body, coil around the spinner. Apples grow the snake, biting your own tail ends the run.</p>
     <input type="file" id="beatmapfile" accept=".osz,.osu,.osk" style="display:none">
     <p id="beatmapstatus" style="font-size:13px;font-weight:700"></p>
     <div id="beatmaplist"></div>
@@ -372,10 +381,10 @@ import {INFINITE_COUNT,isInfiniteId,infiniteModeById,randomInfiniteId,searchInfi
 import {HANDCRAFTED_MODES,HANDCRAFTED_TARGET} from './modes-handcrafted.js';
 import {NEW_ERA_IDS,NEW_ERA_SET,NEW_ERA_LABEL,isNewEraMode} from './modes-perfile.js';
 import {drawHybrid,rhythmPlayfield} from './hybrid-overlay.js';
-import {createRhythm3D} from './rhythm-3d.js';
+import {createRhythm3D,osuToCell,worldToOsu} from './rhythm-3d.js';
 import {createHybrid3D} from './hybrid-3d.js';
 import {builtinMap,parseOsu,createRhythmState,rhythmTap,rhythmMove,rhythmUpdate,
-  unzipEntries,parseSkinIni,beatmapsetId,judgeTaiko} from './rhythm-osu.js';
+  unzipEntries,parseSkinIni,beatmapsetId,judgeTaiko,songTimeMs,gradeFor,accuracy} from './rhythm-osu.js';
 import {deriveDNA,rulesSummary,obstacleCells,mulberry} from './mode-dna.js';
 import {buildSearchIndex,searchModes} from './snake-search.js';
 import {TOUCH_MODES,swipeStep,tapZone,joystickDirection,showsDpad,usesSwipe} from './mobile-controls.js';
@@ -1265,7 +1274,11 @@ function step(){
   spawnHazard();if(mode==='turf-war'){turf.add(snake[0].x+','+snake[0].z);const t=tiles.find(t=>t.userData.x===snake[0].x&&t.userData.z===snake[0].z);if(t)t.material=matB}
   hud();
 }
-function setDir(x,z){if(state!=='playing'||mode==='autopilot'||mode==='evolve')return false;if(mode==='mirror'||bull.mirror||cfg().mirror){x=-x;z=-z}const base=dirQueue[dirQueue.length-1]||nextDir;if((x===base.x&&z===base.z)||(x===-base.x&&z===-base.z))return false;if(dirQueue.length>=3)return false;dirQueue.push({x,z});nextDir=dirQueue[0];
+function setDir(x,z){if(state!=='playing'||mode==='autopilot'||mode==='evolve')return false;
+  if(mode==='hc-009686-snake-rhythm-circles'){
+    rhythmTarget={x:rhythmCursor.x+x*260,y:rhythmCursor.y+z*260};
+    if(SETTINGS.haptics&&navigator.vibrate)navigator.vibrate(8);
+    hideTouchHint();return true}if(mode==='mirror'||bull.mirror||cfg().mirror){x=-x;z=-z}const base=dirQueue[dirQueue.length-1]||nextDir;if((x===base.x&&z===base.z)||(x===-base.x&&z===-base.z))return false;if(dirQueue.length>=3)return false;dirQueue.push({x,z});nextDir=dirQueue[0];
   if(SETTINGS.haptics&&navigator.vibrate)navigator.vibrate(8);hideTouchHint();return true}
 const KEYMAP={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
 const P1KEYS={w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
@@ -1477,11 +1490,108 @@ function processHybridEvents(events){
   }
 }
 let rhythmState=null,rhythmStartAt=0,rhythmMap=builtinMap(),rhythmAudioEl=null,rhythmSkin=null;
+let rhythmMods=new Set(JSON.parse(localStorage.getItem('snake-rhythm-mods')||'[]'));
+let rhythmCursor={x:256,y:192},rhythmTarget={x:256,y:192},rhythmHeld=false;
+let rhythmTrail=[],rhythmClockPending=false,rhythmApple={x:384,y:110},rhythmKeys=new Set(),rhythmDone=false;
+const RHYTHM_MODE='hc-009686-snake-rhythm-circles';
+const isRhythm=()=>mode===RHYTHM_MODE;
 let importedMaps=[];
 try{importedMaps=JSON.parse(localStorage.getItem('snake-imported-beatmaps')||'[]')}catch(e){}
-function headOsu(){const h=snake[0]||{x:10,z:10};
-  return{x:(h.x+.5)/(N||21)*512,y:(h.z+.5)/(N||21)*384}}
-function rhythmNow(){return performance.now()-rhythmStartAt}
+function headOsu(){return{...rhythmCursor}}
+function rhythmNow(){
+  const audio=(rhythmAudioEl&&!rhythmAudioEl.paused&&rhythmAudioEl.currentTime>0)
+    ?rhythmAudioEl.currentTime:null;
+  return songTimeMs({audioTime:audio,performanceNow:performance.now(),
+    startAt:rhythmStartAt});
+}
+function placeRhythmApple(){
+  rhythmApple={x:64+Math.random()*384,y:56+Math.random()*272};
+  const c=osuToCell(rhythmApple.x,rhythmApple.y,N);
+  appleCell={x:Math.round(c.x),z:Math.round(c.z)};
+  apple.position.set(c.x-HALF,.46,c.z-HALF);
+}
+function syncRhythmSnake(){
+  const spacing=11,segments=Math.min(42,10+score*2);
+  const cells=[osuToCell(rhythmCursor.x,rhythmCursor.y,N)];
+  let need=spacing,last=rhythmCursor;
+  for(const pt of rhythmTrail){
+    let d=Math.hypot(pt.x-last.x,pt.y-last.y);
+    while(d>=need&&cells.length<segments){
+      const t=need/d;
+      const q={x:last.x+(pt.x-last.x)*t,y:last.y+(pt.y-last.y)*t};
+      cells.push(osuToCell(q.x,q.y,N));last=q;d-=need;need=spacing;
+    }
+    need-=d;last=pt;
+    if(cells.length>=segments)break;
+  }
+  while(cells.length<segments)cells.push({...cells[cells.length-1]});
+  snake=cells;prevSnake=cells.map(c=>({...c}));
+  playerMesh.sync(snake,1,prevSnake);
+}
+// Continuous snake cursor: the head walks the beatmap at cursor speed,
+// the body is the trail it actually travelled. Keyboard and D-pad give
+// velocity, mouse and touch drag give a target on the 3D stage plane.
+function updateRhythmSnake(dtMs){
+  if(!rhythmState||state!=='playing')return;
+  const speed=1500*(rhythmState.speed||1);
+  let vx=0,vy=0;
+  if(rhythmKeys.has('left'))vx-=1;if(rhythmKeys.has('right'))vx+=1;
+  if(rhythmKeys.has('up'))vy-=1;if(rhythmKeys.has('down'))vy+=1;
+  if(vx||vy){
+    const m=Math.hypot(vx,vy);
+    rhythmTarget={x:rhythmCursor.x+vx/m*220,y:rhythmCursor.y+vy/m*220};
+  }
+  const dx=rhythmTarget.x-rhythmCursor.x,dy=rhythmTarget.y-rhythmCursor.y;
+  const dist=Math.hypot(dx,dy),step=speed*dtMs/1000;
+  if(dist>1){
+    const move=Math.min(dist,step);
+    rhythmCursor.x+=dx/dist*move;rhythmCursor.y+=dy/dist*move;
+  }
+  rhythmCursor.x=Math.max(0,Math.min(512,rhythmCursor.x));
+  rhythmCursor.y=Math.max(0,Math.min(384,rhythmCursor.y));
+  const lastPt=rhythmTrail[0];
+  if(!lastPt||Math.hypot(rhythmCursor.x-lastPt.x,rhythmCursor.y-lastPt.y)>4){
+    rhythmTrail.unshift({...rhythmCursor});
+    if(rhythmTrail.length>900)rhythmTrail.length=900;
+  }
+  // apple: growth, like every other snake mode
+  if(Math.hypot(rhythmCursor.x-rhythmApple.x,rhythmCursor.y-rhythmApple.y)<34){
+    score++;sfx('eat');burst(snake[0]?snake[0].x-HALF:0,.8,snake[0]?snake[0].z-HALF:0,0xffd23f,24,3);
+    toast('🍎 +1, snake grows!');placeRhythmApple();hud();
+  }
+  syncRhythmSnake();
+  // tail collision: crossing your own travelled body ends the run,
+  // with grace while coiling a spinner or following a slider.
+  const now=rhythmNow();
+  const busy=rhythmState.objects.some(o=>
+    (o.kind==='spinner'&&now>=o.time&&now<=o.endTime)||o.state==='sliding');
+  if(!busy&&rhythmTrail.length>40){
+    const bodyPx=(10+score*2)*11;
+    let travelled=0;
+    for(let i=1;i<rhythmTrail.length;i++){
+      travelled+=Math.hypot(rhythmTrail[i].x-rhythmTrail[i-1].x,
+        rhythmTrail[i].y-rhythmTrail[i-1].y);
+      if(travelled<90)continue;
+      if(travelled>bodyPx)break;
+      const pt=rhythmTrail[i];
+      if(Math.hypot(rhythmCursor.x-pt.x,rhythmCursor.y-pt.y)<13){
+        gameOver('🌀 You bit your own tail on the beatmap!');
+        return;
+      }
+    }
+  }
+}
+function rhythmResults(){
+  const st=rhythmState;if(!st||rhythmDone)return;
+  rhythmDone=true;
+  const acc=accuracy(st.counts).toFixed(2);
+  const head=st.failed?'💀 FAILED on '+rhythmMap.title
+    :'🏆 '+gradeFor(st.counts)+' CLEAR! '+rhythmMap.title;
+  gameOver(head+'<br>Rhythm score: <b>'+st.score+'</b> · accuracy <b>'+acc+
+    '%</b> · max combo <b>'+st.maxCombo+'x</b><br>300:'+st.counts.n300+
+    ' 100:'+st.counts.n100+' 50:'+st.counts.n50+' miss:'+st.counts.nMiss+
+    (st.mods.length?' · mods '+st.mods.join(' '):''));
+}
 function hybridBeatNote(freq,when,dur,type='sine',gain=.12){
   if(!hybridAudio)return;const o=hybridAudio.createOscillator(),g=hybridAudio.createGain();
   o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,when);
@@ -1496,7 +1606,8 @@ function startHybridMusic(){
   hybridBeatTimer=setInterval(()=>{
     if(state!=='playing'||!(mode==='hc-009686-snake-rhythm-circles'||mode==='hc-009687-snake-taiko-drum-lane')){
       clearInterval(hybridBeatTimer);hybridBeatTimer=null;return}
-    if(rhythmAudioEl&&!rhythmAudioEl.paused)return; // imported song is the music
+    if(rhythmAudioEl&&!rhythmAudioEl.paused)return;
+    if(isRhythm()&&rhythmNow()<0)return; // countdown silence
     const now=hybridAudio.currentTime;
     if(mode==='hc-009687-snake-taiko-drum-lane')hybridBeatNote(step%4===2?196:98,now,.18,'sine',.22);
     else hybridBeatNote(notes[step%notes.length],now,.22,'triangle',.1);
@@ -1505,16 +1616,23 @@ function startHybridMusic(){
 }
 function startRhythm(){
   rhythm3d.setVisible(false);
-  // 3D stage visibility: no DNA fog or dark sky over the beatmap arena
-  scene.background.set(0x87ceeb);scene.fog.color.set(0x87ceeb);
+  scene.background.set(0x1d1a26);scene.fog.color.set(0x1d1a26);
   scene.fog.near=55;scene.fog.far=120;sun.intensity=1.6;hemi.intensity=.95;headLight.intensity=0;
-  rhythmState=createRhythmState(rhythmMap);
-  if(rhythmSkin&&rhythmSkin.comboColors.length)
-    rhythmState.objects.forEach((o,i)=>o.color=rhythmSkin.comboColors[i%rhythmSkin.comboColors.length]);
-  rhythmStartAt=performance.now()+250;
+  rhythmState=createRhythmState(rhythmMap,{mods:[...rhythmMods],
+    skinColors:rhythmSkin?rhythmSkin.comboColors:[]});
+  rhythmCursor={x:256,y:192};rhythmTarget={x:256,y:192};
+  rhythmTrail=Array.from({length:60},(_,i)=>({x:256-i*4,y:192}));rhythmHeld=false;rhythmDone=false;
+  rhythmKeys.clear();score=0;placeRhythmApple();syncRhythmSnake();hud();
+  const lead=rhythmState.leadIn/rhythmState.speed;
+  rhythmStartAt=performance.now()+lead;rhythmClockPending=true;
   hybridCombo=0;
-  if(rhythmAudioEl){rhythmAudioEl.currentTime=0;
-    setTimeout(()=>rhythmAudioEl&&rhythmAudioEl.play().catch(()=>{}),250)}
+  if(rhythmAudioEl){
+    rhythmAudioEl.pause();rhythmAudioEl.currentTime=0;
+    rhythmAudioEl.playbackRate=rhythmState.speed;
+  }
+  toast('🎯 '+rhythmMap.title+' ['+rhythmMap.version+']'+
+    (rhythmState.mods.length?' · '+rhythmState.mods.join(' '):'')+
+    ' · drag the snake, tap circles!');
   startHybridMusic();
 }
 addEventListener('pointerdown',e=>{
@@ -1523,6 +1641,8 @@ addEventListener('pointerdown',e=>{
   hybridHitSide=e.clientX<innerWidth/2?'left':'right';
   setTimeout(()=>hybridHitSide='',220);
   if(mode==='hc-009686-snake-rhythm-circles'&&rhythmState){
+    const o=pointerToOsu(e);if(o)rhythmTarget=o;
+    rhythmHeld=true;
     const h=headOsu();
     hybridJudge=rhythmTap(rhythmState,rhythmNow(),h.x,h.y);
     hybridCombo=rhythmState.combo;hybridJudgeUntil=performance.now()+650;
@@ -1543,11 +1663,41 @@ addEventListener('pointerdown',e=>{
 addEventListener('keydown',e=>{
   if(state!=='playing'||!isNewEraMode(mode))return;
   startHybridMusic();
-  if((e.code==='KeyZ'||e.code==='KeyX')&&mode==='hc-009686-snake-rhythm-circles'&&rhythmState){
+  if(isRhythm()){
+    const dirKey={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',
+      ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'}[e.code];
+    if(dirKey)rhythmKeys.add(dirKey);
+  }
+  if((e.code==='KeyZ'||e.code==='KeyX')&&isRhythm()&&rhythmState&&!e.repeat){
+    rhythmHeld=true;
     const h=headOsu();hybridJudge=rhythmTap(rhythmState,rhythmNow(),h.x,h.y);
     hybridCombo=rhythmState.combo;hybridJudgeUntil=performance.now()+650;
   }
 });
+addEventListener('keyup',e=>{
+  const dirKey={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',
+    ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'}[e.code];
+  if(dirKey)rhythmKeys.delete(dirKey);
+  if(e.code==='KeyZ'||e.code==='KeyX')rhythmHeld=false;
+});
+// Pointer on the 3D stage plane moves the snake cursor, like a mouse in
+// osu!. Dragging also holds, for sliders and spinners.
+const rhythmRay=new THREE.Raycaster(),rhythmPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-.46);
+function pointerToOsu(e){
+  const v=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);
+  rhythmRay.setFromCamera(v,camera);
+  const hit=new THREE.Vector3();
+  if(!rhythmRay.ray.intersectPlane(rhythmPlane,hit))return null;
+  const o=worldToOsu(hit.x,hit.z,N);
+  return{x:Math.max(0,Math.min(512,o.x)),y:Math.max(0,Math.min(384,o.y))};
+}
+addEventListener('pointermove',e=>{
+  if(state!=='playing'||!isRhythm())return;
+  if(e.pointerType==='touch'&&!rhythmHeld)return;
+  const o=pointerToOsu(e);if(o)rhythmTarget=o;
+});
+addEventListener('pointerup',()=>{if(isRhythm())rhythmHeld=false});
+addEventListener('pointercancel',()=>{rhythmHeld=false});
 // ---- beatmap import: official links plus user files, local only ----
 function beatmapStatus(msg){const el=$('beatmapstatus');if(el)el.textContent=msg}
 function renderBeatmapList(){
@@ -1614,6 +1764,26 @@ $('beatmapfile').addEventListener('change',e=>{
 $('beatmapbuiltin').addEventListener('click',()=>{
   rhythmMap=builtinMap();rhythmAudioEl=null;
   selectMode('hc-009686-snake-rhythm-circles');startGame()});
+document.querySelectorAll('#beatmapmods [data-mod]').forEach(b=>{
+  const paint=()=>b.classList.toggle('sel',rhythmMods.has(b.dataset.mod));
+  paint();
+  b.onclick=()=>{
+    const m=b.dataset.mod;
+    if(rhythmMods.has(m))rhythmMods.delete(m);
+    else{
+      if(m==='DT')rhythmMods.delete('HT');
+      if(m==='HT')rhythmMods.delete('DT');
+      if(m==='HR')rhythmMods.delete('EZ');
+      if(m==='EZ')rhythmMods.delete('HR');
+      rhythmMods.add(m);
+    }
+    localStorage.setItem('snake-rhythm-mods',JSON.stringify([...rhythmMods]));
+    document.querySelectorAll('#beatmapmods [data-mod]').forEach(x=>
+      x.classList.toggle('sel',rhythmMods.has(x.dataset.mod)));
+    beatmapStatus('Mods: '+([...rhythmMods].join(' ')||'none')+
+      '. They apply on the next rhythm run.');
+  };
+});
 if(new URLSearchParams(location.search).get('beatmaps'))$('beatmapbox').open=true;
 renderBeatmapList();
 {const ui=new URLSearchParams(location.search).get('ui');
@@ -1640,7 +1810,7 @@ function startGame(){reset();state='playing';$('overlay').style.display='none';
   if(played>=5)tryUnlock('explorer-5');
   if(played>=25)tryUnlock('explorer-25');
   if(daily)tryUnlock('daily');
-  showTouchHint();toast((daily?'📅 Daily: ':'')+MODES[mode]+((mode==='autopilot'||mode==='evolve')?' — watch it drive itself 🛸':' — eat the apples! 🍎'))}
+  showTouchHint();if(!isRhythm())toast((daily?'📅 Daily: ':'')+MODES[mode]+((mode==='autopilot'||mode==='evolve')?' — watch it drive itself 🛸':' — eat the apples! 🍎'))}
 $('start').addEventListener('click',startGame);
 $('dailybtn').addEventListener('click',()=>{selectDaily();toast('📅 Daily challenge loaded - hit PLAY!')});
 $('sharebtn').addEventListener('click',shareScore);
@@ -1765,8 +1935,13 @@ const camTarget=new THREE.Vector3(0,27,24),camLook=new THREE.Vector3(0,0,1);
 function updateCamera(now,dt){const t=now/1000,h=playerMesh.meshes[0];
   if(isNewEraMode(mode)&&(state==='playing'||state==='paused')){ // perspective over the 3D hybrid map, chessboard included
     const portrait=innerWidth<innerHeight;
-    camTarget.set((h?h.position.x:0)*.14,(portrait?45:23)*ASCALE,(portrait?36:20)*ASCALE);
-    camLook.set((h?h.position.x:0)*.2,0,1.2);
+    if(isRhythm()){
+      camTarget.set((h?h.position.x:0)*.1,(portrait?27:20)*ASCALE,(portrait?19:15)*ASCALE);
+      camLook.set((h?h.position.x:0)*.15,0,.8);
+    }else{
+      camTarget.set((h?h.position.x:0)*.14,(portrait?45:23)*ASCALE,(portrait?36:20)*ASCALE);
+      camLook.set((h?h.position.x:0)*.2,0,1.2);
+    }
     camera.position.lerp(camTarget,Math.min(1,(1-Math.pow(.0018,dt))));
     camera.lookAt(camLook);return}
   const hx=h?h.position.x:0,hz=h?h.position.z:0;
@@ -1782,10 +1957,17 @@ function updateCamera(now,dt){const t=now/1000,h=playerMesh.meshes[0];
     camera.position.y+=(Math.random()-.5)*shakeAmp;shakeAmp*=Math.pow(.001,dt)}
   camera.lookAt(camLook)}
 // Pause menu
+let rhythmPausedAt=0;
 function setPaused(on){if(on&&state==='playing'){state='paused';
+    if(isRhythm()){rhythmPausedAt=performance.now();
+      if(rhythmAudioEl)rhythmAudioEl.pause()}
     $('pauseStats').textContent=`${MODES[mode]} · 🍎 ${score} · 🐍 ${snake.length}`;
     $('pause').style.display='flex';sfx('click')}
-  else if(!on&&state==='paused'){state='playing';$('pause').style.display='none';sfx('click')}}
+  else if(!on&&state==='paused'){state='playing';$('pause').style.display='none';sfx('click');
+    if(isRhythm()&&rhythmPausedAt){
+      rhythmStartAt+=performance.now()-rhythmPausedAt;rhythmPausedAt=0;
+      if(rhythmAudioEl&&rhythmNow()>=0)rhythmAudioEl.play().catch(()=>{});
+    }}}
 $('pauseBtn').addEventListener('click',()=>setPaused(state==='playing'));
 $('resumeBtn').addEventListener('click',()=>setPaused(false));
 $('restartBtn').addEventListener('click',()=>{$('pause').style.display='none';reset();state='playing';$('overlay').style.display='none'});
@@ -1818,11 +2000,15 @@ function loop(now){
   else if(state==='playing'){
     if(mode==='speedrun'||cfg().timer){timeLeft-=dt/1000;hud();
       if(timeLeft<=0){timeLeft=0;gameOver(mode==='turf-war'?`🏆 Turf War koniec! Terytorium: ${turf.size} kafelków`:'⏱️ Time is up!')}}
+    if(isRhythm()){
+      updateRhythmSnake(dt);
+    }else{
     acc+=dt;
     const effTick=(now<slowUntil)?tickMs*1.9:tickMs;
     while(acc>=effTick&&state==='playing'){acc-=effTick;step()}
     const frac=Math.min(1,acc/effTick);
     playerMesh.sync(snake,frac,prevSnake);
+    }
     if(mode==='ai'||mode==='versus'||cfg().ai)aiMesh.sync(aiSnake,frac,prevAi);
     if(ghostMesh.group.visible&&ghostData){
       const gi=Math.min(ghostIdx,ghostData.frames.length-1);
@@ -1869,8 +2055,14 @@ function loop(now){
   updateParticles(dt/1000);
   if(state==='playing'&&Math.random()<dt/90)burst(apple.position.x,.8,apple.position.z,0xff8fa3,3,1.1);
   updateCamera(now,dt/1000);
+  if(isRhythm()&&rhythmState&&state==='playing'&&rhythmClockPending){
+    rhythmClockPending=false;
+    rhythmStartAt=performance.now()+rhythmState.leadIn/rhythmState.speed;
+    if(rhythmAudioEl)setTimeout(()=>{if(state==='playing'&&isRhythm())
+      rhythmAudioEl.play().catch(()=>{})},rhythmState.leadIn/rhythmState.speed);
+  }
   if(mode==='hc-009686-snake-rhythm-circles'&&rhythmState&&(state==='playing'||state==='paused'))
-    rhythm3d.update(rhythmState,rhythmNow());
+    rhythm3d.update(rhythmState,rhythmNow(),rhythmSkin);
   else if(isNewEraMode(mode)&&hybridState&&state==='playing')
     processHybridEvents(hybrid3d.update({head:snake[0],snake,combo:hybridCombo,
       t:now/1000,dt:dt/1000,hitSide:hybridHitSide}));
@@ -1882,11 +2074,13 @@ function loop(now){
      let rhythm=null;
      if(mode==='hc-009686-snake-rhythm-circles'&&rhythmState){
        const h=headOsu();
-       if(state==='playing'){rhythmMove(rhythmState,rhythmNow(),h.x,h.y,true);
+       if(state==='playing'){rhythmMove(rhythmState,rhythmNow(),h.x,h.y,rhythmHeld);
        rhythmUpdate(rhythmState,rhythmNow());}
        hybridCombo=rhythmState.combo;
        rhythm={state:rhythmState,timeMs:rhythmNow()};
-       rhythm3d.update(rhythmState,rhythmNow()); // map itself is 3D geometry
+       rhythm3d.update(rhythmState,rhythmNow(),rhythmSkin);
+       if(state==='playing'&&(rhythmState.finished||rhythmState.failed))
+         rhythmResults();
      }else rhythm3d.setVisible(false);
      if(mode!=='hc-009686-snake-rhythm-circles')hybrid3d.setVisible(true);
      drawHybrid(hc.getContext('2d'),innerWidth,innerHeight,{mode,label:MODES[mode],score,
