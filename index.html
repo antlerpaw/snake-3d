@@ -181,6 +181,7 @@
     #mascotBubble{display:none!important}
   }
 </style>
+<link rel="stylesheet" href="./m3-expressive.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script>
 // Boot guard (classic script, runs even if the module/CDN/WebGL fails):
@@ -239,7 +240,7 @@
 <div id="overlay"><div class="card">
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Eat apples, grow long, don't bite your tail.<br>Controls: WASD / arrows / swipe / buttons. P pause, tap R restart, <b>hold R to rewind time</b>, T autopilot.</p>
-  <input id="modesearch" placeholder="🔎 Search handcrafted modes…">
+  <input id="modesearch" placeholder="Search handcrafted modes">
   <p id="infinfo">🖐️ <b>Handcrafted modes:</b> <span id="handcount"></span> / 100,000 target. Legacy generated modes remain playable by old links but do not count. <span id="newerainfo"></span> <button id="infbtn" type="button">🎲 Random Handcrafted Mode</button> <button id="motdbtn" type="button">👑 Mode of the Day</button></p>
   <button id="start">▶ PLAY</button>
   <div class="modes" id="infresults" style="display:none"></div>
@@ -1542,7 +1543,7 @@ function startGame(){reset();state='playing';$('overlay').style.display='none';
   if(daily)tryUnlock('daily');
   toast((daily?'📅 Daily: ':'')+MODES[mode]+((mode==='autopilot'||mode==='evolve')?' — watch it drive itself 🛸':' — eat the apples! 🍎'))}
 $('start').addEventListener('click',startGame);
-$('dailybtn').addEventListener('click',()=>{selectDaily();toast('📅 Daily challenge loaded — hit PLAY!')});
+$('dailybtn').addEventListener('click',()=>{selectDaily();toast('📅 Daily challenge loaded - hit PLAY!')});
 $('sharebtn').addEventListener('click',shareScore);
 $('achbtn').addEventListener('click',()=>renderMeta('ach'));
 $('savebtn').addEventListener('click',saveGame);
@@ -1585,7 +1586,7 @@ function syncSettingsUI(){
   $('setSpeed').value=String(SETTINGS.speed);$('setArena').value=String(SETTINGS.arena);
   $('setQuality').value=SETTINGS.quality;
   $('ghostbtn').textContent='👻 Ghost: '+(SETTINGS.ghost?'on':'off');
-  $('modesearch').placeholder=`🔎 Search ${TOTAL_MODE_COUNT.toLocaleString('en-US')} handcrafted modes…`;const hc=$('handcount');if(hc)hc.textContent=TOTAL_MODE_COUNT.toLocaleString('en-US')}
+  $('modesearch').placeholder=`Search ${TOTAL_MODE_COUNT.toLocaleString('en-US')} handcrafted modes`;const hc=$('handcount');if(hc)hc.textContent=TOTAL_MODE_COUNT.toLocaleString('en-US')}
 $('setSpeed').addEventListener('change',e=>{SETTINGS.speed=+e.target.value;saveSettings();
   toast('⚙️ Speed '+SETTINGS.speed+'× — applies from the next run');reset()});
 $('setArena').addEventListener('change',e=>{SETTINGS.arena=+e.target.value;saveSettings();
@@ -1779,6 +1780,6 @@ function loop(now){
 requestAnimationFrame(loop);
 </script>
 <script type="module" src="./bug-report.js?v=5"></script>
-<script src="sfx.js"></script><script src="live2d.js"></script>
+<script src="sfx.js"></script><script src="live2d.js"></script><script src="./m3-expressive.js"></script>
 </body>
 </html>
