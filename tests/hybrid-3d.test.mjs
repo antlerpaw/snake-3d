@@ -68,9 +68,12 @@ test('black engine replies with a legal move',()=>{
 });
 
 test('every non-rhythm new era mode has a 3D hybrid map',()=>{
-  assert.deepEqual(Object.values(HYBRID_KINDS).sort(),
+  assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
     ['breakout','chess','dice','falling','maze','mines','pinball',
      'pong','sokoban','taiko','tower']);
+  assert.equal(Object.keys(HYBRID_KINDS).length,23);
+  assert.equal(kindOf('hc-010479-snake-breakout-paddle-queen'),'breakout');
+  assert.equal(kindOf('hc-010484-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
   assert.equal(kindOf('hc-009686-snake-rhythm-circles'),null);
 });
