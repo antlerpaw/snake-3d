@@ -24,7 +24,19 @@ import M_010541 from './modes/hc-010541-snake-minesweeper-garden.js';
 import M_010542 from './modes/hc-010542-snake-pinball-jackpot.js';
 import M_010543 from './modes/hc-010543-snake-tower-defense-vault.js';
 import M_010544 from './modes/hc-010544-snake-chess-blitz.js';
-export const PERFILE_MODES=[M_009681, M_009682, M_009683, M_009684, M_009685, M_009686, M_009687, M_009688, M_009689, M_009690, M_009691, M_009692, M_010533, M_010534, M_010535, M_010536, M_010537, M_010538, M_010539, M_010540, M_010541, M_010542, M_010543, M_010544];
+import M_011052 from './modes/hc-011052-snake-pong-lighthouse.js';
+import M_011053 from './modes/hc-011053-snake-maze-tide-gates.js';
+import M_011054 from './modes/hc-011054-snake-falling-blocks-greenhouse.js';
+import M_011055 from './modes/hc-011055-snake-chess-royal-escort.js';
+import M_011056 from './modes/hc-011056-snake-dice-race-night-market.js';
+import M_011057 from './modes/hc-011057-snake-taiko-thunder-drum.js';
+import M_011058 from './modes/hc-011058-snake-breakout-ice-palace.js';
+import M_011059 from './modes/hc-011059-snake-sokoban-night-depot.js';
+import M_011060 from './modes/hc-011060-snake-minesweeper-orchard.js';
+import M_011061 from './modes/hc-011061-snake-pinball-comet-table.js';
+import M_011062 from './modes/hc-011062-snake-tower-defense-harbor.js';
+import M_011063 from './modes/hc-011063-snake-chess-pawn-storm.js';
+export const PERFILE_MODES=[M_009681, M_009682, M_009683, M_009684, M_009685, M_009686, M_009687, M_009688, M_009689, M_009690, M_009691, M_009692, M_010533, M_010534, M_010535, M_010536, M_010537, M_010538, M_010539, M_010540, M_010541, M_010542, M_010543, M_010544, M_011052, M_011053, M_011054, M_011055, M_011056, M_011057, M_011058, M_011059, M_011060, M_011061, M_011062, M_011063];
 export const PERFILE_TUPLES=PERFILE_MODES.map(m=>m.tuple);
 // Temporary separate category so players can tell the new era apart from old
 // pack modes while the per-mode file migration runs (Jan, 2026-12-26).

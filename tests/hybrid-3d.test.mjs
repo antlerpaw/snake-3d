@@ -71,11 +71,13 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
     ['breakout','chess','dice','falling','maze','mines','pinball',
      'pong','sokoban','taiko','tower']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,23);
+  assert.equal(Object.keys(HYBRID_KINDS).length,35);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
   assert.equal(kindOf('hc-009686-snake-rhythm-circles'),null);
+  assert.equal(kindOf('hc-011058-snake-breakout-ice-palace'),'breakout');
+  assert.equal(kindOf('hc-011063-snake-chess-pawn-storm'),'chess');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{
