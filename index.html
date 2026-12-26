@@ -205,6 +205,7 @@
   }
 </style>
 <link rel="stylesheet" href="./m3-expressive.css">
+<link rel="stylesheet" href="./osu-ui.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script>
 // Boot guard (classic script, runs even if the module/CDN/WebGL fails):
@@ -252,6 +253,7 @@
   <button id="pauseSndBtn">🔊 Sound: on</button>
   <button id="pauseSaveBtn">💾 Save game</button>
   <button id="pauseLoadBtn">📂 Load game</button>
+  <button id="pauseSongsBtn">🎯 Song select</button>
   <button id="menuBtn">🏠 Main menu</button>
   <p style="font-size:13px;opacity:.8">Keys: C camera · M sound · P/Esc pause · tap R restart · hold R rewind time · Ctrl+S save · Ctrl+O load · T autopilot</p>
 </div></div>
@@ -263,6 +265,37 @@
 <div id="joy" aria-hidden="true"><div id="joyknob">🐍</div></div>
 <div id="swipearrow" aria-hidden="true"></div>
 <div id="touchhint" role="status"></div>
+<div id="rhythmHud" aria-hidden="true">
+  <div class="rhythm-hp"><label>HEALTH</label><div class="rhythm-hp-track"><div id="rhythmHpFill"></div></div></div>
+  <div class="rhythm-score"><div id="rhythmScore">00000000</div><div id="rhythmAccuracy">100.00%</div></div>
+  <div id="rhythmJudge"></div><div id="rhythmCombo">0x</div><div id="rhythmModsHud"></div>
+  <div id="rhythmProgress"><div id="rhythmProgressFill"></div></div>
+</div>
+<section id="songselect" aria-label="Rhythm song select">
+  <div class="song-top"><button id="songback" type="button"><span>‹ Back</span></button>
+    <input id="songsearch" placeholder="Search title, artist, difficulty or mapper" aria-label="Search beatmaps">
+    <button id="songimport" type="button"><span>Import .osz</span></button></div>
+  <div class="song-main">
+    <aside class="song-info"><div class="song-kicker">Snake Rhythm Circles</div>
+      <h1 id="songtitle"></h1><div id="songversion"></div><p id="songmeta"></p>
+      <div class="song-stats" id="songstats"></div>
+      <p style="margin-top:14px">Drag the 3D snake head over the beatmap. Tap circles, follow sliders with the body, coil the spinner. Apples grow the snake.</p>
+    </aside>
+    <div class="song-carousel" id="songcarousel" role="listbox" aria-label="Beatmap difficulties"></div>
+  </div>
+  <div class="song-bottom"><div class="song-mods" id="songmods" aria-label="Rhythm mods"></div>
+    <button id="songplay" type="button"><span>▶<br>PLAY</span></button></div>
+</section>
+<section id="rhythmresults" aria-label="Rhythm results">
+  <div class="result-wrap"><div id="resultGrade">S</div><div>
+    <div class="result-title" id="resultTitle"></div><p class="result-sub" id="resultSub"></p>
+    <div class="result-counts" id="resultCounts"></div>
+    <div class="result-numbers" id="resultNumbers"></div>
+    <div class="result-actions"><button id="resultRetry" class="primary" type="button">↻ Retry</button>
+      <button id="resultSongs" type="button">Song select</button>
+      <button id="resultMenu" type="button">Main menu</button></div>
+  </div></div>
+</section>
 <div id="overlay"><div class="card">
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Eat apples, grow long, don't bite your tail.<br>Controls: WASD / arrows / swipe / buttons. P pause, tap R restart, <b>hold R to rewind time</b>, T autopilot.</p>
@@ -336,6 +369,7 @@
       <button id="beatmapdl" type="button">⬇ Download from osu.ppy.sh</button>
       <button id="beatmapfilebtn" type="button">📂 Import .osz / .osu / .osk</button>
       <button id="beatmapbuiltin" type="button">🐍 Play built-in original map</button>
+      <button id="songselectbtn" type="button">🎯 Open song select</button>
     </div>
     <div class="metarow" id="beatmapmods" aria-label="Rhythm mods">
       <button type="button" data-mod="EZ">EZ Easy</button>
@@ -388,6 +422,7 @@ import {builtinMap,parseOsu,createRhythmState,rhythmTap,rhythmMove,rhythmUpdate,
 import {deriveDNA,rulesSummary,obstacleCells,mulberry} from './mode-dna.js';
 import {buildSearchIndex,searchModes} from './snake-search.js';
 import {TOUCH_MODES,swipeStep,tapZone,joystickDirection,showsDpad,usesSwipe} from './mobile-controls.js';
+import {RHYTHM_MODS,formatScore,songEntry,filterSongs,resultRows,toggleMod} from './osu-ui.js';
 import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
 import {SKINS,THEMES,SAVE_KEY,PENDING_LOAD_KEY,validateSave} from './snake-save.js';
 import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
@@ -953,7 +988,7 @@ function reset(keepEvo){
   playerMesh.sync(snake,1,prevSnake);if(mode==='ai'||mode==='versus'||cfg().ai)aiMesh.sync(aiSnake,1,prevAi);recordFrame();
 }
 function gameOver(msg){
-  state='over';saveReplay();ghostMesh.group.visible=false;
+  state='over';document.body.classList.remove('rhythm-playing');saveReplay();ghostMesh.group.visible=false;
   let rankLine='';
   if(!runRecorded){runRecorded=true;
     const entry={score,length:snake.length,date:new Date().toISOString()};
@@ -1581,16 +1616,52 @@ function updateRhythmSnake(dtMs){
     }
   }
 }
+function showRhythmResults(st=rhythmState,map=rhythmMap){
+  if(!st)return;
+  const acc=accuracy(st.counts).toFixed(2);
+  $('resultGrade').textContent=st.failed?'F':gradeFor(st.counts);
+  $('resultGrade').style.color=st.failed?'#ff5d73':'#ffd23f';
+  $('resultTitle').textContent=(st.failed?'FAILED - ':'')+map.title;
+  $('resultSub').textContent='['+(map.version||'Normal')+']'+
+    (st.mods.length?' · mods '+st.mods.join(' '):' · no mods')+
+    ' · played by the 3D snake';
+  $('resultCounts').innerHTML=resultRows(st.counts).map(r=>
+    '<div><b class="'+r.className+'">'+r.value+'</b><span class="'+r.className+'">'+r.label+'</span></div>').join('');
+  $('resultNumbers').innerHTML='<span>Score <b>'+formatScore(st.score)+'</b></span>'+
+    '<span>Accuracy <b>'+acc+'%</b></span><span>Max combo <b>'+st.maxCombo+'x</b></span>'+
+    '<span>Apples <b>'+score+'</b></span>';
+  $('overlay').style.display='none';$('pause').style.display='none';
+  $('songselect').classList.remove('open');
+  $('rhythmresults').classList.add('open');
+  document.body.classList.remove('rhythm-playing');
+}
 function rhythmResults(){
   const st=rhythmState;if(!st||rhythmDone)return;
   rhythmDone=true;
   const acc=accuracy(st.counts).toFixed(2);
-  const head=st.failed?'💀 FAILED on '+rhythmMap.title
-    :'🏆 '+gradeFor(st.counts)+' CLEAR! '+rhythmMap.title;
+  const head=st.failed?'FAILED on '+rhythmMap.title
+    :gradeFor(st.counts)+' CLEAR! '+rhythmMap.title;
   gameOver(head+'<br>Rhythm score: <b>'+st.score+'</b> · accuracy <b>'+acc+
-    '%</b> · max combo <b>'+st.maxCombo+'x</b><br>300:'+st.counts.n300+
-    ' 100:'+st.counts.n100+' 50:'+st.counts.n50+' miss:'+st.counts.nMiss+
-    (st.mods.length?' · mods '+st.mods.join(' '):''));
+    '%</b> · max combo <b>'+st.maxCombo+'x</b>');
+  showRhythmResults(st,rhythmMap);
+}
+function updateRhythmHud(){
+  const st=rhythmState;if(!st)return;
+  $('rhythmScore').textContent=formatScore(st.score);
+  $('rhythmAccuracy').textContent=accuracy(st.counts).toFixed(2)+'%';
+  $('rhythmCombo').textContent=st.combo+'x';
+  $('rhythmModsHud').textContent=st.mods.join(' ');
+  const hp=Math.max(0,Math.min(100,st.hp));
+  $('rhythmHpFill').style.width=hp+'%';
+  $('rhythmHpFill').style.background=hp>30?'linear-gradient(90deg,#69f0ae,#d7ff6e)':'#ff5d73';
+  const now=rhythmNow();
+  $('rhythmProgressFill').style.width=
+    (Math.max(0,Math.min(1,now/Math.max(1,st.map.durationMs)))*100)+'%';
+  const burst=st.bursts[st.bursts.length-1];
+  $('rhythmJudge').textContent=burst?burst.label:
+    (performance.now()<hybridJudgeUntil?hybridJudge:'');
+  $('rhythmJudge').style.color=burst&&burst.label==='300'?'#6ee7ff':
+    burst&&burst.label==='100'?'#69f0ae':burst&&burst.label==='50'?'#ffb35c':'#ff5d73';
 }
 function hybridBeatNote(freq,when,dur,type='sine',gain=.12){
   if(!hybridAudio)return;const o=hybridAudio.createOscillator(),g=hybridAudio.createGain();
@@ -1710,6 +1781,67 @@ function renderBeatmapList(){
     list.appendChild(b);
   });
 }
+let songEntries=[],selectedSong=1;
+function buildSongEntries(){
+  songEntries=['Easy','Normal','Hard'].map((v,i)=>songEntry(builtinMap(v),'builtin',i));
+  importedMaps.forEach((m,i)=>{
+    try{songEntries.push(songEntry(parseOsu(m.text),'imported',i))}catch(e){}
+  });
+  selectedSong=Math.min(selectedSong,songEntries.length-1);
+}
+function syncModChips(){
+  document.querySelectorAll('#beatmapmods [data-mod],#songmods [data-mod]').forEach(b=>{
+    const on=rhythmMods.has(b.dataset.mod);
+    b.classList.toggle('sel',on);b.setAttribute('aria-pressed',String(on));
+  });
+}
+function renderSongSelect(){
+  buildSongEntries();
+  const visible=filterSongs(songEntries,$('songsearch').value);
+  const list=$('songcarousel');list.innerHTML='';
+  if(!visible.length){list.innerHTML='<p>No beatmaps match that search.</p>';return}
+  if(!visible.includes(songEntries[selectedSong]))
+    selectedSong=songEntries.indexOf(visible[0]);
+  visible.forEach(entry=>{
+    const i=songEntries.indexOf(entry),d=entry.map.difficulty;
+    const b=document.createElement('button');b.type='button';
+    b.className='song-card'+(i===selectedSong?' sel':'');
+    b.setAttribute('role','option');b.setAttribute('aria-selected',String(i===selectedSong));
+    b.innerHTML='<strong></strong><small><span class="stars">★ '+entry.stars.toFixed(2)+'</span> · '+
+      entry.length+' · '+entry.objects+' objects · AR '+d.ar+' OD '+d.od+' CS '+d.cs+' HP '+d.hp+'</small>';
+    b.querySelector('strong').textContent=entry.title+' ['+entry.version+']';
+    b.onclick=()=>{selectedSong=i;renderSongSelect();
+      document.querySelector('.song-card.sel')?.scrollIntoView({block:'nearest'})};
+    b.ondblclick=()=>{selectedSong=i;playSelectedSong()};
+    list.appendChild(b);
+  });
+  const e=songEntries[selectedSong],d=e.map.difficulty;
+  $('songtitle').textContent=e.title;
+  $('songversion').textContent='['+e.version+'] ★ '+e.stars.toFixed(2);
+  $('songmeta').textContent='Mapped by '+e.creator+' · '+e.length+' · '+e.objects+' objects';
+  $('songstats').innerHTML=[['AR',d.ar],['OD',d.od],['CS',d.cs],['HP',d.hp]]
+    .map(([k,v])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('');
+  syncModChips();
+}
+function openSongSelect(){
+  state='menu';$('overlay').style.display='none';$('pause').style.display='none';
+  $('rhythmresults').classList.remove('open');
+  document.body.classList.remove('rhythm-playing');
+  $('songselect').classList.add('open');renderSongSelect();
+}
+function closeSongSelect(){
+  $('songselect').classList.remove('open');$('overlay').style.display='flex';
+}
+function playSelectedSong(){
+  buildSongEntries();
+  const e=songEntries[selectedSong];if(!e)return;
+  const keepAudio=e.source==='imported'&&rhythmMap.title===e.map.title&&
+    rhythmMap.version===e.map.version;
+  rhythmMap=e.map;if(!keepAudio)rhythmAudioEl=null;
+  $('songselect').classList.remove('open');
+  $('rhythmresults').classList.remove('open');
+  selectMode(RHYTHM_MODE);startGame();
+}
 async function importBeatmapFile(file){
   const name=file.name.toLowerCase();
   try{
@@ -1741,7 +1873,7 @@ async function importBeatmapFile(file){
     }else throw new Error('Pick a .osz, .osu or .osk file');
     importedMaps=importedMaps.slice(0,12);
     try{localStorage.setItem('snake-imported-beatmaps',JSON.stringify(importedMaps))}catch(e){}
-    renderBeatmapList();
+    renderBeatmapList();if($('songselect').classList.contains('open'))renderSongSelect();
     beatmapStatus('Imported locally: '+rhythmMap.title+' ['+rhythmMap.version+'], '+
       rhythmMap.objects.length+' objects. Tap it in the list or press PLAY on Rhythm Circles.');
     selectMode('hc-009686-snake-rhythm-circles');
@@ -1764,26 +1896,28 @@ $('beatmapfile').addEventListener('change',e=>{
 $('beatmapbuiltin').addEventListener('click',()=>{
   rhythmMap=builtinMap();rhythmAudioEl=null;
   selectMode('hc-009686-snake-rhythm-circles');startGame()});
-document.querySelectorAll('#beatmapmods [data-mod]').forEach(b=>{
-  const paint=()=>b.classList.toggle('sel',rhythmMods.has(b.dataset.mod));
-  paint();
+$('songmods').innerHTML=RHYTHM_MODS.map(m=>
+  '<button type="button" data-mod="'+m.id+'" aria-pressed="false"><span>'+m.id+' '+m.label+'</span></button>').join('');
+document.querySelectorAll('#beatmapmods [data-mod],#songmods [data-mod]').forEach(b=>{
   b.onclick=()=>{
-    const m=b.dataset.mod;
-    if(rhythmMods.has(m))rhythmMods.delete(m);
-    else{
-      if(m==='DT')rhythmMods.delete('HT');
-      if(m==='HT')rhythmMods.delete('DT');
-      if(m==='HR')rhythmMods.delete('EZ');
-      if(m==='EZ')rhythmMods.delete('HR');
-      rhythmMods.add(m);
-    }
+    rhythmMods=toggleMod(rhythmMods,b.dataset.mod);
     localStorage.setItem('snake-rhythm-mods',JSON.stringify([...rhythmMods]));
-    document.querySelectorAll('#beatmapmods [data-mod]').forEach(x=>
-      x.classList.toggle('sel',rhythmMods.has(x.dataset.mod)));
+    syncModChips();
     beatmapStatus('Mods: '+([...rhythmMods].join(' ')||'none')+
       '. They apply on the next rhythm run.');
   };
 });
+syncModChips();
+$('songselectbtn').addEventListener('click',openSongSelect);
+$('songback').addEventListener('click',closeSongSelect);
+$('songplay').addEventListener('click',playSelectedSong);
+$('songsearch').addEventListener('input',renderSongSelect);
+$('songimport').addEventListener('click',()=>$('beatmapfile').click());
+$('resultRetry').addEventListener('click',()=>{$('rhythmresults').classList.remove('open');startGame()});
+$('resultSongs').addEventListener('click',openSongSelect);
+$('resultMenu').addEventListener('click',()=>{
+  $('rhythmresults').classList.remove('open');state='menu';reset();
+  $('overlay').style.display='flex'});
 if(new URLSearchParams(location.search).get('beatmaps'))$('beatmapbox').open=true;
 renderBeatmapList();
 {const ui=new URLSearchParams(location.search).get('ui');
@@ -1796,9 +1930,15 @@ renderBeatmapList();
    $('start').textContent='↻ PLAY AGAIN'}
  if(ui==='skin')setTimeout(()=>{const b=document.getElementById('mascotSkin');if(b)b.click()},120);
  if(ui==='bug')setTimeout(()=>{const b=document.getElementById('bugbtn');if(b)b.click()},120);
+ if(ui==='songselect')setTimeout(openSongSelect,60);
+ if(ui==='results')setTimeout(()=>{const st=createRhythmState(builtinMap(),{mods:[...rhythmMods]});
+   st.score=21370;st.maxCombo=37;st.counts={n300:25,n100:0,n50:1,nMiss:0};
+   showRhythmResults(st,builtinMap())},60);
 }
 
 function startGame(){reset();state='playing';$('overlay').style.display='none';
+  $('songselect').classList.remove('open');$('rhythmresults').classList.remove('open');
+  document.body.classList.toggle('rhythm-playing',isRhythm());
   if(mode==='hc-009686-snake-rhythm-circles'){hybridState=null;hybrid3d.stop();startRhythm()}
   else if(isNewEraMode(mode)){rhythm3d.setVisible(false);
     hybridState=hybrid3d.start(mode);
@@ -1961,7 +2101,9 @@ let rhythmPausedAt=0;
 function setPaused(on){if(on&&state==='playing'){state='paused';
     if(isRhythm()){rhythmPausedAt=performance.now();
       if(rhythmAudioEl)rhythmAudioEl.pause()}
-    $('pauseStats').textContent=`${MODES[mode]} · 🍎 ${score} · 🐍 ${snake.length}`;
+    $('pauseStats').textContent=isRhythm()&&rhythmState?rhythmMap.title+' ['+rhythmMap.version+'] · score '+formatScore(rhythmState.score)+' · '+accuracy(rhythmState.counts).toFixed(2)+'% · '+rhythmState.combo+'x combo':`${MODES[mode]} · 🍎 ${score} · 🐍 ${snake.length}`;
+    $('pauseSongsBtn').style.display=isRhythm()?'block':'none';
+    $('restartBtn').textContent=isRhythm()?'↻ Retry beatmap':'↻ Restart';
     $('pause').style.display='flex';sfx('click')}
   else if(!on&&state==='paused'){state='playing';$('pause').style.display='none';sfx('click');
     if(isRhythm()&&rhythmPausedAt){
@@ -1970,8 +2112,9 @@ function setPaused(on){if(on&&state==='playing'){state='paused';
     }}}
 $('pauseBtn').addEventListener('click',()=>setPaused(state==='playing'));
 $('resumeBtn').addEventListener('click',()=>setPaused(false));
-$('restartBtn').addEventListener('click',()=>{$('pause').style.display='none';reset();state='playing';$('overlay').style.display='none'});
-$('menuBtn').addEventListener('click',()=>{$('pause').style.display='none';state='menu';reset();$('overlay').style.display='flex'});
+$('restartBtn').addEventListener('click',()=>{$('pause').style.display='none';startGame()});
+$('pauseSongsBtn').addEventListener('click',()=>{if(rhythmAudioEl)rhythmAudioEl.pause();openSongSelect()});
+$('menuBtn').addEventListener('click',()=>{$('pause').style.display='none';state='menu';document.body.classList.remove('rhythm-playing');reset();$('overlay').style.display='flex'});
 $('camBtn').addEventListener('click',cycleCam);
 $('pauseCamBtn').addEventListener('click',cycleCam);
 $('sndBtn').addEventListener('click',toggleSound);
@@ -2076,7 +2219,7 @@ function loop(now){
        const h=headOsu();
        if(state==='playing'){rhythmMove(rhythmState,rhythmNow(),h.x,h.y,rhythmHeld);
        rhythmUpdate(rhythmState,rhythmNow());}
-       hybridCombo=rhythmState.combo;
+       hybridCombo=rhythmState.combo;updateRhythmHud();
        rhythm={state:rhythmState,timeMs:rhythmNow()};
        rhythm3d.update(rhythmState,rhythmNow(),rhythmSkin);
        if(state==='playing'&&(rhythmState.finished||rhythmState.failed))

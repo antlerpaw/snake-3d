@@ -81,3 +81,14 @@ arrives on it, follows slider balls inside the 2.4x follow ring, and coils
 the spinner by head angle around the centre. Tail collision is checked
 against the travelled trail with grace during sliders and spinners, where
 coiling over your own body is the point.
+
+## User interface layout
+
+The song select, gameplay HUD, pause and results screens copy the layout
+structure of the ppy/osu FOSS client (MIT licence, studied 2026-12-26):
+search and back controls on top, beatmap information panel on the left,
+difficulty carousel on the right, mods along the bottom with a round play
+button, health top left, score and accuracy top right, combo bottom left,
+and a results panel with grade, judgement counts, accuracy and max combo.
+All artwork, names and code are original to Snake 3D. No osu! assets,
+skins, beatmaps, music or branding are copied or redistributed.

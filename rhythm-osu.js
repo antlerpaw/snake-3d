@@ -389,13 +389,17 @@ export function finalizeMap(map){
 // Our own built-in test map: 120 BPM, AR8 OD6 CS4, numbered combos, a stack,
 // a bezier slider with ticks and a repeat, a perfect-arc slider, a spinner,
 // and a short break. Original pattern and music.
-export function builtinMap(){
+export function builtinMap(version='Normal'){
   const objects=[];let t=1000;
+  const easy=version==='Easy',hard=version==='Hard';
   const spots=[[128,110],[256,80],[384,110],[384,240],[256,300],[128,240],
     [110,150],[200,110],[312,110],[402,150],[402,270],[312,320],[200,320],[110,270]];
   spots.forEach(([x,y],i)=>{
+    if(easy&&i%2===1)return;
     objects.push({x,y,time:t,type:i%7===0?5:1,kind:'circle',newCombo:i%7===0});
-    t+=500;
+    t+=easy?750:hard?400:500;
+    if(hard&&i<spots.length-1){const[nx,ny]=spots[i+1];
+      objects.push({x:(x+nx)/2,y:(y+ny)/2,time:t,type:1,kind:'circle',newCombo:false});t+=400}
   });
   // a stack of three on one spot, like real maps love to do
   for(let i=0;i<3;i++){objects.push({x:256,y:192,time:t,type:i===0?5:1,
@@ -411,8 +415,10 @@ export function builtinMap(){
     objects.push({x,y,time:t,type:i===0?5:1,kind:'circle',newCombo:i===0});t+=500;
   });
   objects.push({x:256,y:192,time:t+500,type:12,kind:'spinner',newCombo:true,endTime:t+3500});
-  const map={meta:{Artist:'Antler & Paw Labs',Title:'Snake Rhythm Circles (original)',Version:'Normal'},
-    difficulty:{hp:5,cs:4,od:6,ar:8,sliderMultiplier:1.4,sliderTickRate:1},
+  const map={meta:{Artist:'Antler & Paw Labs',Title:'Snake Rhythm Circles (original)',Version:version,Creator:'Antler & Paw Labs'},
+    difficulty:easy?{hp:3,cs:3,od:3,ar:5,sliderMultiplier:1.2,sliderTickRate:1}
+      :hard?{hp:6,cs:4.5,od:7,ar:9,sliderMultiplier:1.6,sliderTickRate:1}
+      :{hp:5,cs:4,od:6,ar:8,sliderMultiplier:1.4,sliderTickRate:1},
     timing:[{time:0,beatLength:500,uninherited:true}],objects,breaks:[],
     comboColors:[],audioFile:'',mode:0,audioLeadIn:0,stackLeniency:.7,countdown:1};
   return finalizeMap(map);
