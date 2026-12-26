@@ -19,7 +19,7 @@ for(const[id,[label,desc]]of Object.entries(core)){n++;rows.push(`| ${n} | [${la
 for(const[id,c]of Object.entries(extra)){n++;rows.push(`| ${n} | [${c.label}](https://antlerpaw.github.io/snake-3d/?mode=${id}) | \`${id}\` | ${c.desc} _(${params(c)}; ${rulesSummary(id,c)})_ |`)}
 for(const d of [...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM]){n++;rows.push(`| ${n} | [🦌 ${d.name}](https://antlerpaw.github.io/snake-3d/?mode=${d.id}) | \`${d.id}\` | ${d.desc} _(debil round/swarm${d.tickMod?`, tick modifier ${d.tickMod}, intensity ${d.intensity}`:''})_ |`)}
 const section=`
-## 📖 Mode catalog (${n} handcrafted — all explained)
+## 📖 Mode catalog (${n} handcrafted - all explained)
 
 Every handcrafted mode below is an explicit entry in the data files (core, batches, debil rounds, or \`packs/handcrafted-*.js\`), with a name, a description of how it works, and its parameters. Click a name to play, or use the 🔎 search in the game menu. Progress: **${n} / 100,000 handcrafted modes**.
 
