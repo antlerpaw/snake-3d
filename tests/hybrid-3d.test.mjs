@@ -71,7 +71,7 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
     ['breakout','chess','dice','falling','maze','mines','pinball',
      'pong','sokoban','taiko','tower']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,46);
+  assert.equal(Object.keys(HYBRID_KINDS).length,57);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
