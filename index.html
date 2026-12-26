@@ -373,6 +373,7 @@ import {HANDCRAFTED_MODES,HANDCRAFTED_TARGET} from './modes-handcrafted.js';
 import {NEW_ERA_IDS,NEW_ERA_SET,NEW_ERA_LABEL,isNewEraMode} from './modes-perfile.js';
 import {drawHybrid,rhythmPlayfield} from './hybrid-overlay.js';
 import {createRhythm3D} from './rhythm-3d.js';
+import {createHybrid3D} from './hybrid-3d.js';
 import {builtinMap,parseOsu,createRhythmState,rhythmTap,rhythmMove,rhythmUpdate,
   unzipEntries,parseSkinIni,beatmapsetId,judgeTaiko} from './rhythm-osu.js';
 import {deriveDNA,rulesSummary,obstacleCells,mulberry} from './mode-dna.js';
@@ -422,6 +423,7 @@ const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(14,26,10);su
 sun.shadow.mapSize.set(SETTINGS.quality==='high'&&!IS_MOBILE?2048:1024,SETTINGS.quality==='high'&&!IS_MOBILE?2048:1024);sun.shadow.camera.left=-(HALF+8);sun.shadow.camera.right=HALF+8;sun.shadow.camera.top=HALF+8;sun.shadow.camera.bottom=-(HALF+8);
 scene.add(sun);
 const rhythm3d=createRhythm3D(THREE,scene,N); // true 3D beatmap stage, not a 2D overlay
+const hybrid3d=createHybrid3D(THREE,scene,N); // true 3D hybrid maps: chessboard, court, maze, well, track, drum, wall, crates, field, table, lane
 const onResize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)};
 addEventListener('resize',onResize);addEventListener('orientationchange',()=>setTimeout(onResize,250));if(window.visualViewport)visualViewport.addEventListener('resize',onResize);
 
@@ -565,7 +567,8 @@ function syncHazards(){hazardGroup.clear();
         new THREE.MeshStandardMaterial({color:0xffe600,emissive:0xffe600,
           emissiveIntensity:phase==='strike'?1.6:.35,transparent:true,opacity:phase==='strike'?.95:.4}));
       m.position.set(c.x-HALF,phase==='strike'?1.6:.08,c.z-HALF);hazardGroup.add(m)}}}
-function spawnHazard(){const c=cfg(),d=dna();
+function spawnHazard(){if(isNewEraMode(mode))return; // hybrid 3D map is the hazard layer
+  const c=cfg(),d=dna();
   const hzType=d?d.hazard:c.hazard;
   const spawnEvery=c.spawnEvery||(d?d.hazardSpawnEvery:6);
   const hazardLife=c.hazardLife||(d?d.hazardLife:60);
@@ -909,20 +912,20 @@ function reset(keepEvo){
   dir={x:1,z:0};nextDir={x:1,z:0};dirQueue=[];score=0;aiScore=0;acc=0;
   tickMs=Math.round((cfg().tick||(mode==='speed'?115:mode==='autopilot'?105:mode==='evolve'?85:170))/SETTINGS.speed);
   aiSnake=mode==='versus'?[{x:N-6,z:HALF},{x:N-5,z:HALF},{x:N-4,z:HALF}]
-    :(mode==='ai'||cfg().ai)?[{x:N-6,z:4},{x:N-5,z:4},{x:N-4,z:4}]:[];
+     :(!isNewEraMode(mode)&&(mode==='ai'||cfg().ai))?[{x:N-6,z:4},{x:N-5,z:4},{x:N-4,z:4}]:[];
   prevAi=aiSnake.map(c=>({...c}));aiDir={x:-1,z:0};p2Dir={x:-1,z:0};p2NextDir={x:-1,z:0};
-  aiMesh.group.visible=mode==='ai'||mode==='versus'||!!cfg().ai;
+  aiMesh.group.visible=!isNewEraMode(mode)&&(mode==='ai'||mode==='versus'||!!cfg().ai);
   ghostData=SETTINGS.ghost?loadJSON('snake3d-ghost-'+mode):null;
   if(ghostData&&ghostData.arena!==N)ghostData=null;
   ghostMesh.group.visible=false;
   tickCount=0;timeLeft=cfg().timer||60;hazards=[];lightningCols=[];portalPairs=[];turf=new Set();syncHazards();syncPortals();level=1;goldenCell=null;goldenMesh.visible=false;
   bossHp=3;shield=false;slowUntil=0;powerCell=null;powerType=null;powerMesh.visible=false;shieldRing.visible=false;
   applyTheme();sun.intensity=1.6;hemi.intensity=.95;headLight.intensity=0;
-  deer={x:N-3,z:N-3};deerMesh.visible=mode==='deer-chase'||mode==='boss'||mode==='hunter'||!!cfg().deer||!!cfg().boss;
+  deer={x:N-3,z:N-3};deerMesh.visible=!isNewEraMode(mode)&&(mode==='deer-chase'||mode==='boss'||mode==='hunter'||!!cfg().deer||!!cfg().boss);
   deerMesh.scale.setScalar((mode==='boss'||cfg().boss)?2.15:1);
   deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
-  buildObstacles(mode==='walls'||mode==='maze'||mode==='autopilot'||mode==='evolve');
-  if(cfg().obstacles)buildObstacleCells(obstacleCells(mode,cfg(),N,snake),dna()&&dna().seed%2===0);
+  buildObstacles(!isNewEraMode(mode)&&(mode==='walls'||mode==='maze'||mode==='autopilot'||mode==='evolve'));
+  if(cfg().obstacles&&!isNewEraMode(mode))buildObstacleCells(obstacleCells(mode,cfg(),N,snake),dna()&&dna().seed%2===0);
   if(cfg().shield)shield=true;
   if(mode==='forest')forestObstacles();
   gateGroup.visible=mode==='antler-gates';
@@ -1174,7 +1177,7 @@ function step(){
   const eats=head.x===appleCell.x&&head.z===appleCell.z;
   const bodyToCheck=eats?snake:snake.slice(0,-1);
   if(!bull.ghost&&!cfg().ghost&&bodyToCheck.some(s=>s.x===head.x&&s.z===head.z))return die('🌀 You bit your own tail!');
-  if((mode==='ai'||cfg().ai)&&aiSnake.some(s=>s.x===head.x&&s.z===head.z))return die('🤖 Collision with the AI snake!');
+  if(!isNewEraMode(mode)&&(mode==='ai'||cfg().ai)&&aiSnake.some(s=>s.x===head.x&&s.z===head.z))return die('🤖 Collision with the AI snake!');
   const eatsGolden=(mode==='golden-bone'||mode==='mutation-engine'||cfg().golden)&&goldenCell&&head.x===goldenCell.x&&head.z===goldenCell.z;
   if((mode==='boss'||cfg().boss)&&head.x===deer.x&&head.z===deer.z)return die('👑 The boss deer trampled you!');
   if(mode==='hunter'&&head.x===deer.x&&head.z===deer.z)return die('🏹 The hunter caught you!');
@@ -1205,7 +1208,7 @@ function step(){
     if(mode==='boss'&&score%5===0){bossHp--;toast(bossHp>0?`👑 Antlers crack! Boss HP ${bossHp}`:'👑 Boss defeated!');
       if(bossHp<=0){hud();return gameOver('🏆 Boss deer defeated! You are a legend of the forest.')}}if(mode==='speed')tickMs=Math.max(62,tickMs-4);
     if(mode==='forest'&&levelForScore(score)!==level){level=levelForScore(score);forestObstacles();toast('🌲 Level '+level+' — more trees!')}
-    if((mode==='golden-bone'||cfg().golden)&&score%(d&&d.goldenEvery?d.goldenEvery:7)===0&&!goldenCell)placeGolden();
+    if(!isNewEraMode(mode)&&(mode==='golden-bone'||cfg().golden)&&score%(d&&d.goldenEvery?d.goldenEvery:7)===0&&!goldenCell)placeGolden();
     if(mode==='speedrun'&&score>=10){hud();return gameOver('🏆 Speedrun complete!')}
     if(cfg().target&&score>=cfg().target){hud();return gameOver('🏆 Target reached: '+MODES[mode]+'!')}
     if(mode==='bone-trail')advanceTrail();else placeApple();
@@ -1216,14 +1219,14 @@ function step(){
   if(goldenCell&&(mode==='golden-bone'||mode==='mutation-engine'||cfg().golden)
     &&tickCount-goldenSpawnTick>(d?d.goldenLife:40)){
     goldenCell=null;goldenMesh.visible=false;toast('🦴 Golden Bone zniknęła')}
-  if((mode==='deer-chase'||cfg().deer)&&tickCount%(d&&d.deerPeriod?d.deerPeriod:2)===0){
+  if(!isNewEraMode(mode)&&(mode==='deer-chase'||cfg().deer)&&tickCount%(d&&d.deerPeriod?d.deerPeriod:2)===0){
     const nxt=deerStep([deer.z,deer.x],[appleCell.z,appleCell.x],
       snake.map(c=>[c.z,c.x]),obstacles.map(c=>[c.z,c.x]),N);
     deer={x:nxt[1],z:nxt[0]};deerMesh.position.set(deer.x-HALF,0,deer.z-HALF);
     if(deerStealsBone([deer.z,deer.x],[appleCell.z,appleCell.x])){toast('🦌 The deer stole the bone!');placeApple()}
   }
 
-  if(mode==='powerups'||bull.powerups||d){
+  if(!isNewEraMode(mode)&&(mode==='powerups'||bull.powerups||d)){
     if(powerCell&&head.x===powerCell.x&&head.z===powerCell.z)applyPower();
     else if(powerCell&&tickCount-powerSpawnTick>80){powerCell=null;powerMesh.visible=false}
     else if(!powerCell&&tickCount>15&&tickCount%(d?d.powerEvery:40)===0)placePower();
@@ -1247,7 +1250,7 @@ function step(){
     else if(occupied(nc)){toast('🍎 The apple smashed on an obstacle!');placeApple()}
     else{appleCell=nc;apple.position.set(nc.x-HALF,.46,nc.z-HALF)}
   }
-  if((mode==='ai'||cfg().ai)&&aiSnake.length&&tickCount%(d&&d.aiPeriod?d.aiPeriod:1)===0){
+  if(!isNewEraMode(mode)&&(mode==='ai'||cfg().ai)&&aiSnake.length&&tickCount%(d&&d.aiPeriod?d.aiPeriod:1)===0){
     aiChoose();
     const ah={x:aiSnake[0].x+aiDir.x,z:aiSnake[0].z+aiDir.z};
     const aiEats=ah.x===appleCell.x&&ah.z===appleCell.z;
@@ -1460,6 +1463,19 @@ $('motdbtn').addEventListener('click',()=>{
 // body follows sliders, and coiling the head around the centre spins the
 // spinner. Tail growth and tail collision stay live underneath.
 let hybridJudge='',hybridJudgeUntil=0,hybridCombo=0,hybridHitSide='',hybridAudio=null,hybridBeatTimer=null;
+let hybridState=null;
+function processHybridEvents(events){
+  for(const e of events||[]){
+    if(e.type==='toast')toast(e.msg);
+    else if(e.type==='judge'){hybridJudge=e.label;hybridJudgeUntil=performance.now()+750;
+      if(e.label==='CHECK!'||e.label.includes('GOAL')||e.label.includes('CLEAR'))hybridCombo++}
+    else if(e.type==='points'){score+=e.n;toast('🍎 +'+e.n+' '+e.msg);sfx('eat');hud();
+      if(cfg().target&&score>=cfg().target&&state==='playing')
+        gameOver('🏆 Target reached: '+MODES[mode]+'!')}
+    else if(e.type==='win'&&state==='playing'){sfx('win');gameOver('🏆 '+e.msg)}
+    else if(e.type==='lose'&&state==='playing'){sfx('die');gameOver('♟️ '+e.msg)}
+  }
+}
 let rhythmState=null,rhythmStartAt=0,rhythmMap=builtinMap(),rhythmAudioEl=null,rhythmSkin=null;
 let importedMaps=[];
 try{importedMaps=JSON.parse(localStorage.getItem('snake-imported-beatmaps')||'[]')}catch(e){}
@@ -1522,10 +1538,7 @@ addEventListener('pointerdown',e=>{
     hybridJudgeUntil=performance.now()+650;
     return;
   }
-  const phase=Math.abs(((performance.now()/500)%1)-.5);
-  hybridJudge=phase<.09?'PERFECT':phase<.22?'GOOD':'MISS';
-  hybridCombo=hybridJudge==='MISS'?0:hybridCombo+1;
-  hybridJudgeUntil=performance.now()+650;
+  processHybridEvents(hybrid3d.tap(hybridHitSide,snake[0]));
 });
 addEventListener('keydown',e=>{
   if(state!=='playing'||!isNewEraMode(mode))return;
@@ -1616,7 +1629,11 @@ renderBeatmapList();
 }
 
 function startGame(){reset();state='playing';$('overlay').style.display='none';
-  if(mode==='hc-009686-snake-rhythm-circles')startRhythm();
+  if(mode==='hc-009686-snake-rhythm-circles'){hybridState=null;hybrid3d.stop();startRhythm()}
+  else if(isNewEraMode(mode)){rhythm3d.setVisible(false);
+    hybridState=hybrid3d.start(mode);
+    if(hybridState)setTimeout(()=>toast('🐍 '+hybridState.instruction),900)}
+  else{hybridState=null;hybrid3d.stop()}
   ghostMesh.group.visible=!!(SETTINGS.ghost&&ghostData&&ghostData.frames&&ghostData.frames.length>2);
   if(ghostMesh.group.visible)toast('👻 Ghost rival active: beat your best run (🍎 '+ghostData.score+')!');
   const played=markModePlayed(localStorage,mode);
@@ -1746,9 +1763,9 @@ function cycleCam(){camIdx=(camIdx+1)%CAMS.length;localStorage.setItem('snake3d-
   syncCamBtns();toast(CAMS[camIdx][1]+' camera');sfx('click')}
 const camTarget=new THREE.Vector3(0,27,24),camLook=new THREE.Vector3(0,0,1);
 function updateCamera(now,dt){const t=now/1000,h=playerMesh.meshes[0];
-  if(mode==='hc-009686-snake-rhythm-circles'&&(state==='playing'||state==='paused')){
+  if(isNewEraMode(mode)&&(state==='playing'||state==='paused')){ // perspective over the 3D hybrid map, chessboard included
     const portrait=innerWidth<innerHeight;
-    camTarget.set((h?h.position.x:0)*.14,(portrait?37:23)*ASCALE,(portrait?30:20)*ASCALE);
+    camTarget.set((h?h.position.x:0)*.14,(portrait?45:23)*ASCALE,(portrait?36:20)*ASCALE);
     camLook.set((h?h.position.x:0)*.2,0,1.2);
     camera.position.lerp(camTarget,Math.min(1,(1-Math.pow(.0018,dt))));
     camera.lookAt(camLook);return}
@@ -1854,6 +1871,9 @@ function loop(now){
   updateCamera(now,dt/1000);
   if(mode==='hc-009686-snake-rhythm-circles'&&rhythmState&&(state==='playing'||state==='paused'))
     rhythm3d.update(rhythmState,rhythmNow());
+  else if(isNewEraMode(mode)&&hybridState&&state==='playing')
+    processHybridEvents(hybrid3d.update({head:snake[0],snake,combo:hybridCombo,
+      t:now/1000,dt:dt/1000,hitSide:hybridHitSide}));
   renderer.render(scene,camera);
   document.body.classList.toggle('playing',state==='playing');
   {const hc=$('hybrid');
@@ -1868,12 +1888,15 @@ function loop(now){
        rhythm={state:rhythmState,timeMs:rhythmNow()};
        rhythm3d.update(rhythmState,rhythmNow()); // map itself is 3D geometry
      }else rhythm3d.setVisible(false);
+     if(mode!=='hc-009686-snake-rhythm-circles')hybrid3d.setVisible(true);
      drawHybrid(hc.getContext('2d'),innerWidth,innerHeight,{mode,label:MODES[mode],score,
        target:cfg().target,timeLeft:cfg().timer?timeLeft:0,t:now/1000,
        head:snake[0],N,judge:performance.now()<hybridJudgeUntil?hybridJudge:'',
        combo:hybridCombo,hitSide:hybridHitSide,rhythm,rhythm3d:mode==='hc-009686-snake-rhythm-circles',
+       hybrid3d:isNewEraMode(mode),hybridTitle:hybridState?hybridState.title:'',
+       hybridStatus:hybridState?hybridState.status:'',
        snakeTrail:snake.map(c=>({x:(c.x+.5)/(N||21)*512,y:(c.z+.5)/(N||21)*384}))});
-   }else{rhythm3d.setVisible(false);if(hc.width)hc.getContext('2d').clearRect(0,0,hc.width,hc.height)}}
+   }else{rhythm3d.setVisible(false);hybrid3d.setVisible(false);if(hc.width)hc.getContext('2d').clearRect(0,0,hc.width,hc.height)}}
   if(!window.__gameBooted){window.__gameBooted=true;const be=document.getElementById('booterror');if(be)be.remove()}
 }
 requestAnimationFrame(loop);
