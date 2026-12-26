@@ -24,8 +24,8 @@ test('quick double turns queue instead of being rejected as reverse (bug #304)',
 });
 
 test('swipe handler ignores touches that start on buttons (bug #304)', () => {
-  assert.match(html, /tOnButton=!!\(e\.target\.closest&&e\.target\.closest\('#touch,button'\)\)/);
-  assert.match(html, /if\(tOnButton\)return/);
+  assert.match(html, /e\.target\.closest\('#touch,button,input,select,summary,#overlay,#pause'\)/);
+  assert.match(html, /swipeStep\(ptr\.anchor,point\)/);
 });
 
 test('typing in form fields is not eaten by game keys (bug #402)', () => {

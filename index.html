@@ -170,6 +170,28 @@
   .modes button{border-radius:20px 20px 20px 8px}
   
   #touch button{border-radius:20px 20px 20px 8px;min-height:56px}
+  #game{touch-action:none}
+  #touch{bottom:calc(12px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,64px);gap:8px}
+  #touch button{min-height:64px;font-size:24px}
+  @media(max-width:700px),(max-height:500px){body.playing #touch{display:grid}}
+  body[data-touch="swipe"] #touch,body[data-touch="joystick"] #touch,body[data-touch="tap"] #touch{display:none!important}
+  #joy{position:fixed;width:128px;height:128px;border-radius:50%;z-index:44;display:none;touch-action:none;
+    background:color-mix(in srgb,var(--md-sys-color-surface-container-high) 55%,transparent);
+    border:2px solid var(--md-sys-color-outline-variant);pointer-events:none}
+  #joyknob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;
+    transform:translate(-50%,-50%);background:var(--md-sys-color-primary-container);
+    color:var(--md-sys-color-on-primary-container);display:flex;align-items:center;justify-content:center;font-size:22px}
+  #swipearrow{position:fixed;z-index:46;pointer-events:none;font-size:44px;font-weight:900;opacity:0;
+    color:var(--md-sys-color-primary);text-shadow:0 2px 10px color-mix(in srgb,var(--md-sys-color-shadow) 45%,transparent);
+    transform:translate(-50%,-50%);transition:opacity .25s}
+  #touchhint{position:fixed;left:50%;transform:translateX(-50%);z-index:43;display:none;pointer-events:none;
+    bottom:calc(216px + env(safe-area-inset-bottom));max-width:92vw;text-align:center;
+    background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface);
+    border-radius:16px;padding:10px 16px;font-weight:800;font-size:14px}
+  body.playing[data-touch="swipe"] #touchhint,body.playing[data-touch="tap"] #touchhint,
+  body.playing[data-touch="joystick"] #touchhint{bottom:calc(28px + env(safe-area-inset-bottom))}
+  @media(max-height:500px){#touch{grid-template-columns:repeat(3,52px);left:auto;right:calc(12px + env(safe-area-inset-right));transform:none}#touch button{min-height:52px}
+    #touchhint{bottom:calc(188px + env(safe-area-inset-bottom))}}
   @media(max-width:640px){
     #controls{top:calc(86px + env(safe-area-inset-top));bottom:auto;right:calc(6px + env(safe-area-inset-right));flex-direction:row}
     #controls button{min-height:48px;padding:8px 9px;font-size:11px}
@@ -237,6 +259,9 @@
   <span></span><button type="button" aria-label="Turn up" data-dir="0,-1">▲</button><span></span>
   <button type="button" aria-label="Turn left" data-dir="-1,0">◀</button><button type="button" aria-label="Turn down" data-dir="0,1">▼</button><button type="button" aria-label="Turn right" data-dir="1,0">▶</button>
 </div>
+<div id="joy" aria-hidden="true"><div id="joyknob">🐍</div></div>
+<div id="swipearrow" aria-hidden="true"></div>
+<div id="touchhint" role="status"></div>
 <div id="overlay"><div class="card">
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Eat apples, grow long, don't bite your tail.<br>Controls: WASD / arrows / swipe / buttons. P pause, tap R restart, <b>hold R to rewind time</b>, T autopilot.</p>
@@ -323,6 +348,8 @@
     <label>Ghost rival<button id="ghostbtn" type="button">👻 Ghost: on</button></label>
     <label>🐍 Snake skin<select id="setSkin"></select></label>
     <label>🎨 Arena theme<select id="setTheme"></select></label>
+    <label>📱 Touch controls<select id="setTouch"><option value="hybrid">Swipe + D-pad (best)</option><option value="swipe">Swipe only</option><option value="dpad">D-pad only</option><option value="joystick">Floating joystick</option><option value="tap">Tap zones</option></select></label>
+    <label>Haptics<button id="hapticsbtn" type="button">📳 Haptics: on</button></label>
   </div>
   <div id="metapanel"></div>
 </div></div>
@@ -347,6 +374,7 @@ import {builtinMap,parseOsu,createRhythmState,rhythmTap,rhythmMove,rhythmUpdate,
   unzipEntries,parseSkinIni,beatmapsetId,judgeTaiko} from './rhythm-osu.js';
 import {deriveDNA,rulesSummary,obstacleCells,mulberry} from './mode-dna.js';
 import {buildSearchIndex,searchModes} from './snake-search.js';
+import {TOUCH_MODES,swipeStep,tapZone,joystickDirection,showsDpad,usesSwipe} from './mobile-controls.js';
 import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
 import {SKINS,THEMES,SAVE_KEY,PENDING_LOAD_KEY,validateSave} from './snake-save.js';
 import {ACHIEVEMENTS,dailyChallenge,todayUTC,mulberry32,getScores,bestScore,recordScore,getUnlocked,unlock,markModePlayed,shareText} from './snake-meta.js';
@@ -360,10 +388,11 @@ const shrinkBounds=()=>{const d=dna();if(mode==='shrinking')return boardBounds(s
   return{min:0,max:N-1}};
 import {MODES as DEBIL_MODES,MODES_ROUND_TWO,MODES_ROUND_THREE,MODES_ROUND_FOUR,MODES_ROUND_FIVE,MODES_SWARM,levelForScore,tickForScore,obstaclesForLevel,wrapCell,boardBounds,goldenBone,deerStep,deerStealsBone,antlerGateOpen,fogVisible,boneTrailBonus,internDirection,comboMultiplier,eclipseDark,gravityBone} from './snake-modes.js';
 const ALL_DEBIL_MODES=[...DEBIL_MODES,...MODES_ROUND_TWO,...MODES_ROUND_THREE,...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM];
-const SETTINGS=(()=>{try{const s={speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest',...JSON.parse(localStorage.getItem('snake3d-settings')||'{}')};
+const SETTINGS=(()=>{try{const s={speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest',touch:'hybrid',haptics:true,...JSON.parse(localStorage.getItem('snake3d-settings')||'{}')};
   if(![21,25,31].includes(s.arena))s.arena=21;if(!['low','medium','high'].includes(s.quality))s.quality='high';
   if(!SKINS[s.skin])s.skin='classic';if(!THEMES[s.theme])s.theme='forest';
-  s.speed=Math.min(2,Math.max(.5,+s.speed||1));return s}catch(e){return{speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest'}}})();
+  if(!TOUCH_MODES.includes(s.touch))s.touch='hybrid';s.haptics=s.haptics!==false;
+  s.speed=Math.min(2,Math.max(.5,+s.speed||1));return s}catch(e){return{speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest',touch:'hybrid',haptics:true}}})();
 const saveSettings=()=>localStorage.setItem('snake3d-settings',JSON.stringify(SETTINGS));
 const N=SETTINGS.arena, HALF=(N-1)/2, ASCALE=N/21;
 const $=id=>document.getElementById(id);
@@ -1229,7 +1258,8 @@ function step(){
   spawnHazard();if(mode==='turf-war'){turf.add(snake[0].x+','+snake[0].z);const t=tiles.find(t=>t.userData.x===snake[0].x&&t.userData.z===snake[0].z);if(t)t.material=matB}
   hud();
 }
-function setDir(x,z){if(state!=='playing'||mode==='autopilot'||mode==='evolve')return;if(mode==='mirror'||bull.mirror||cfg().mirror){x=-x;z=-z}const base=dirQueue[dirQueue.length-1]||nextDir;if((x===base.x&&z===base.z)||(x===-base.x&&z===-base.z))return;if(dirQueue.length<3)dirQueue.push({x,z});nextDir=dirQueue[0]}
+function setDir(x,z){if(state!=='playing'||mode==='autopilot'||mode==='evolve')return false;if(mode==='mirror'||bull.mirror||cfg().mirror){x=-x;z=-z}const base=dirQueue[dirQueue.length-1]||nextDir;if((x===base.x&&z===base.z)||(x===-base.x&&z===-base.z))return false;if(dirQueue.length>=3)return false;dirQueue.push({x,z});nextDir=dirQueue[0];
+  if(SETTINGS.haptics&&navigator.vibrate)navigator.vibrate(8);hideTouchHint();return true}
 const KEYMAP={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
 const P1KEYS={w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
 const P2KEYS={arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0]};
@@ -1269,15 +1299,59 @@ document.querySelectorAll('#touch button').forEach(b=>{
   b.addEventListener('pointerdown',press);
   b.addEventListener('touchstart',press,{passive:false});
   b.addEventListener('click',press)});
-let tx=0,tz=0,tOnButton=false;
-addEventListener('touchstart',e=>{tx=e.touches[0].clientX;tz=e.touches[0].clientY;
-  tOnButton=!!(e.target.closest&&e.target.closest('#touch,button'))},{passive:true});
-addEventListener('touchend',e=>{
-  if(tOnButton)return;
-  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-tz;
-  if(Math.hypot(dx,dy)<24)return;
-  if(Math.abs(dx)>Math.abs(dy))setDir(Math.sign(dx),0);else setDir(0,Math.sign(dy));
+// Mobile controls: swipe anywhere with mid-swipe chaining into the
+// direction queue, floating joystick, or tap zones. D-pad above reacts
+// on pointer down. Research and comparison in docs/mobile-controls.md.
+const ARROWS={'0,-1':'▲','0,1':'▼','-1,0':'◀','1,0':'▶'};
+function flashArrow(dir,x,y){const a=$('swipearrow');a.textContent=ARROWS[dir.x+','+dir.z]||'';
+  a.style.left=x+'px';a.style.top=y+'px';a.style.opacity='1';
+  clearTimeout(flashArrow.t);flashArrow.t=setTimeout(()=>a.style.opacity='0',260)}
+let hintShown=false;
+function showTouchHint(){if(hintShown||!(matchMedia('(pointer:coarse)').matches||innerWidth<700))return;
+  const h=$('touchhint');const text={hybrid:'👆 Swipe anywhere to turn, or use the D-pad',
+    swipe:'👆 Swipe anywhere to turn. One drag can chain turns!',
+    dpad:'👆 Tap the D-pad arrows to turn',joystick:'🕹️ Touch and lean the joystick to turn',
+    tap:'👆 Tap a side of the screen to turn that way'}[SETTINGS.touch];
+  h.textContent=text;h.style.display='block';hintShown=true;
+  clearTimeout(showTouchHint.t);showTouchHint.t=setTimeout(hideTouchHint,6000)}
+function hideTouchHint(){$('touchhint').style.display='none'}
+function applyTouchMode(){document.body.dataset.touch=SETTINGS.touch}
+applyTouchMode();
+let ptr=null;
+addEventListener('pointerdown',e=>{
+  if(state!=='playing'||e.pointerType==='mouse')return;
+  if(e.target.closest&&e.target.closest('#touch,button,input,select,summary,#overlay,#pause'))return;
+  ptr={id:e.pointerId,anchor:{x:e.clientX,y:e.clientY},start:{x:e.clientX,y:e.clientY},moved:false,joyDir:null};
+  if(SETTINGS.touch==='joystick'){const j=$('joy');
+    j.style.display='block';j.style.left=(e.clientX-64)+'px';j.style.top=(e.clientY-64)+'px';
+    $('joyknob').style.transform='translate(-50%,-50%)'}
 },{passive:true});
+addEventListener('pointermove',e=>{
+  if(!ptr||e.pointerId!==ptr.id||state!=='playing')return;
+  const point={x:e.clientX,y:e.clientY};
+  if(SETTINGS.touch==='joystick'){
+    const dx=point.x-ptr.start.x,dy=point.y-ptr.start.y;
+    const cl=Math.min(40,Math.hypot(dx,dy)),ang=Math.atan2(dy,dx);
+    $('joyknob').style.transform=`translate(calc(-50% + ${Math.cos(ang)*cl}px),calc(-50% + ${Math.sin(ang)*cl}px))`;
+    const dir=joystickDirection(dx,dy);
+    if(dir&&(!ptr.joyDir||dir.x!==ptr.joyDir.x||dir.z!==ptr.joyDir.z)){
+      ptr.joyDir=dir;ptr.moved=true;if(setDir(dir.x,dir.z))flashArrow(dir,point.x,point.y)}
+    return}
+  if(!usesSwipe(SETTINGS.touch))return;
+  let step=swipeStep(ptr.anchor,point),guard=0;
+  while(step.dir&&guard++<4){ptr.anchor=step.anchor;ptr.moved=true;
+    if(setDir(step.dir.x,step.dir.z))flashArrow(step.dir,point.x,point.y);
+    step=swipeStep(ptr.anchor,point)}
+},{passive:true});
+function endPointer(e){
+  if(!ptr||e.pointerId!==ptr.id)return;
+  const wasTap=!ptr.moved&&Math.hypot(e.clientX-ptr.start.x,e.clientY-ptr.start.y)<16;
+  $('joy').style.display='none';ptr=null;
+  if(state!=='playing'||!wasTap)return;
+  if(SETTINGS.touch==='tap'){const dir=tapZone({x:e.clientX,y:e.clientY},innerWidth,innerHeight);
+    if(dir&&setDir(dir.x,dir.z))flashArrow(dir,e.clientX,e.clientY)}}
+addEventListener('pointerup',endPointer,{passive:true});
+addEventListener('pointercancel',endPointer,{passive:true});
 function selectMode(m){m=resolveMode(m); // old Polish ?mode= IDs keep working
   if(!MODES[m]&&!isInfiniteId(m))m='classic';mode=registerMode(m);daily=null;$('dailyinfo').textContent='';
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===m));
@@ -1541,7 +1615,7 @@ function startGame(){reset();state='playing';$('overlay').style.display='none';
   if(played>=5)tryUnlock('explorer-5');
   if(played>=25)tryUnlock('explorer-25');
   if(daily)tryUnlock('daily');
-  toast((daily?'📅 Daily: ':'')+MODES[mode]+((mode==='autopilot'||mode==='evolve')?' — watch it drive itself 🛸':' — eat the apples! 🍎'))}
+  showTouchHint();toast((daily?'📅 Daily: ':'')+MODES[mode]+((mode==='autopilot'||mode==='evolve')?' — watch it drive itself 🛸':' — eat the apples! 🍎'))}
 $('start').addEventListener('click',startGame);
 $('dailybtn').addEventListener('click',()=>{selectDaily();toast('📅 Daily challenge loaded - hit PLAY!')});
 $('sharebtn').addEventListener('click',shareScore);
@@ -1586,6 +1660,7 @@ function syncSettingsUI(){
   $('setSpeed').value=String(SETTINGS.speed);$('setArena').value=String(SETTINGS.arena);
   $('setQuality').value=SETTINGS.quality;
   $('ghostbtn').textContent='👻 Ghost: '+(SETTINGS.ghost?'on':'off');
+  $('setTouch').value=SETTINGS.touch;$('hapticsbtn').textContent='📳 Haptics: '+(SETTINGS.haptics?'on':'off');applyTouchMode();
   $('modesearch').placeholder=`Search ${TOTAL_MODE_COUNT.toLocaleString('en-US')} handcrafted modes`;const hc=$('handcount');if(hc)hc.textContent=TOTAL_MODE_COUNT.toLocaleString('en-US')}
 $('setSpeed').addEventListener('change',e=>{SETTINGS.speed=+e.target.value;saveSettings();
   toast('⚙️ Speed '+SETTINGS.speed+'× — applies from the next run');reset()});
@@ -1602,6 +1677,11 @@ $('setSkin').addEventListener('change',e=>{SETTINGS.skin=e.target.value;saveSett
   toast('🐍 Skin: '+SKINS[SETTINGS.skin].label)});
 $('setTheme').addEventListener('change',e=>{SETTINGS.theme=e.target.value;saveSettings();applyTheme();
   toast('🎨 Arena theme: '+THEMES[SETTINGS.theme].label)});
+$('setTouch').addEventListener('change',e=>{SETTINGS.touch=e.target.value;saveSettings();applyTouchMode();
+  hintShown=false;toast('📱 Touch controls: '+e.target.selectedOptions[0].textContent)});
+$('hapticsbtn').addEventListener('click',()=>{SETTINGS.haptics=!SETTINGS.haptics;saveSettings();syncSettingsUI();
+  if(SETTINGS.haptics&&navigator.vibrate)navigator.vibrate(12);
+  toast('📳 Haptics '+(SETTINGS.haptics?'on':'off'))});
 syncSettingsUI();
 // ===== Cutting-edge FX: particles, screen shake, synth sound, cameras =====
 const PMAX=700,pGeo=new THREE.BufferGeometry();
