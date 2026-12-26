@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010481-snake-minesweeper-garden",
+  "id": "hc-010541-snake-minesweeper-garden",
   "label": "💣 Snake Minesweeper Garden",
   "family": "mines",
   "desc": "Number tiles rise in 3D over hidden mines, the snake flags by circling and apples only count on tiles it has proven safe.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010481-snake-minesweeper-garden",
+    "hc-010541-snake-minesweeper-garden",
     "💣 Snake Minesweeper Garden",
     "Number tiles rise in 3D over hidden mines, the snake flags by circling and apples only count on tiles it has proven safe.",
     126,

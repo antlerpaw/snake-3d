@@ -12,9 +12,9 @@ export const HYBRID_KINDS={
   'hc-009684':'chess','hc-009685':'dice','hc-009687':'taiko',
   'hc-009688':'breakout','hc-009689':'sokoban','hc-009690':'mines',
   'hc-009691':'pinball','hc-009692':'tower',
-  'hc-010473':'pong', 'hc-010474':'maze', 'hc-010475':'falling', 'hc-010476':'chess', 'hc-010477':'dice', 'hc-010478':'taiko', 'hc-010479':'breakout', 'hc-010480':'sokoban', 'hc-010481':'mines', 'hc-010482':'pinball', 'hc-010483':'tower', 'hc-010484':'chess',
+  'hc-010533':'pong', 'hc-010534':'maze', 'hc-010535':'falling', 'hc-010536':'chess', 'hc-010537':'dice', 'hc-010538':'taiko', 'hc-010539':'breakout', 'hc-010540':'sokoban', 'hc-010541':'mines', 'hc-010542':'pinball', 'hc-010543':'tower', 'hc-010544':'chess',
 };
-export const HYBRID_TEMPO={'hc-010473':1.18,'hc-010474':1.05,'hc-010475':1.22,'hc-010476':0.92,'hc-010477':1.25,'hc-010478':1.15,'hc-010479':1.12,'hc-010480':0.95,'hc-010481':1.0,'hc-010482':1.28,'hc-010483':1.1,'hc-010484':1.35};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));

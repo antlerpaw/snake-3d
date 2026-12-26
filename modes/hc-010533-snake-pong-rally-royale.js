@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010473-snake-pong-rally-royale",
+  "id": "hc-010533-snake-pong-rally-royale",
   "label": "🏓 Snake Pong Rally Royale",
   "family": "pong",
   "desc": "The snake body is the right paddle on a raised 3D court, rally points bank only while apples keep the tail long enough to cover the goal.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010473-snake-pong-rally-royale",
+    "hc-010533-snake-pong-rally-royale",
     "🏓 Snake Pong Rally Royale",
     "The snake body is the right paddle on a raised 3D court, rally points bank only while apples keep the tail long enough to cover the goal.",
     118,

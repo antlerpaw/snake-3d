@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010482-snake-pinball-jackpot",
+  "id": "hc-010542-snake-pinball-jackpot",
   "label": "🎰 Snake Pinball Jackpot",
   "family": "pinball",
   "desc": "Bumpers bounce the snake across a 3D pinball table, flippers guard the drain and jackpot apples sit on the ramp line.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010482-snake-pinball-jackpot",
+    "hc-010542-snake-pinball-jackpot",
     "🎰 Snake Pinball Jackpot",
     "Bumpers bounce the snake across a 3D pinball table, flippers guard the drain and jackpot apples sit on the ramp line.",
     92,

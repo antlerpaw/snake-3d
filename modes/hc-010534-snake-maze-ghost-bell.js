@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010474-snake-maze-ghost-bell",
+  "id": "hc-010534-snake-maze-ghost-bell",
   "label": "👻 Snake Maze Ghost Bell",
   "family": "maze",
   "desc": "Ghost deer patrol a raised 3D antler maze and a bell periodically turns the snake intangible, but only inside the maze lanes.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010474-snake-maze-ghost-bell",
+    "hc-010534-snake-maze-ghost-bell",
     "👻 Snake Maze Ghost Bell",
     "Ghost deer patrol a raised 3D antler maze and a bell periodically turns the snake intangible, but only inside the maze lanes.",
     132,

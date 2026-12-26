@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010483-snake-tower-defense-vault",
+  "id": "hc-010543-snake-tower-defense-vault",
   "label": "🏰 Snake Tower Defense Vault",
   "family": "tower",
   "desc": "Deer waves march a raised 3D lane to the bone vault, antler towers fire faster near the snake and apples fund the defence.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010483-snake-tower-defense-vault",
+    "hc-010543-snake-tower-defense-vault",
     "🏰 Snake Tower Defense Vault",
     "Deer waves march a raised 3D lane to the bone vault, antler towers fire faster near the snake and apples fund the defence.",
     120,

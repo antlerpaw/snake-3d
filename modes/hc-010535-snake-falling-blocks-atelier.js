@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010475-snake-falling-blocks-atelier",
+  "id": "hc-010535-snake-falling-blocks-atelier",
   "label": "🧱 Snake Falling Blocks Atelier",
   "family": "falling",
   "desc": "Tetrominoes fall into a 3D well and the snake head aims the drop column while apples clear the rows it is about to seal.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010475-snake-falling-blocks-atelier",
+    "hc-010535-snake-falling-blocks-atelier",
     "🧱 Snake Falling Blocks Atelier",
     "Tetrominoes fall into a 3D well and the snake head aims the drop column while apples clear the rows it is about to seal.",
     108,

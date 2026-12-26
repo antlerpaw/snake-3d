@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010484-snake-chess-blitz",
+  "id": "hc-010544-snake-chess-blitz",
   "label": "⚡ Snake Chess Blitz",
   "family": "chess",
   "desc": "Blitz chess on the 3D board: legal moves only, black replies instantly, and the apple timer is the chess clock.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010484-snake-chess-blitz",
+    "hc-010544-snake-chess-blitz",
     "⚡ Snake Chess Blitz",
     "Blitz chess on the 3D board: legal moves only, black replies instantly, and the apple timer is the chess clock.",
     88,

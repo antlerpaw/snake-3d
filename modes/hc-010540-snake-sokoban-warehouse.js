@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010480-snake-sokoban-warehouse",
+  "id": "hc-010540-snake-sokoban-warehouse",
   "label": "📦 Snake Sokoban Warehouse",
   "family": "sokoban",
   "desc": "Crates on a 3D warehouse floor must reach bone pads, the snake head pushes and the body is the wall that makes corners deadly.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010480-snake-sokoban-warehouse",
+    "hc-010540-snake-sokoban-warehouse",
     "📦 Snake Sokoban Warehouse",
     "Crates on a 3D warehouse floor must reach bone pads, the snake head pushes and the body is the wall that makes corners deadly.",
     138,

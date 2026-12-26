@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010478-snake-taiko-festival",
+  "id": "hc-010538-snake-taiko-festival",
   "label": "🥁 Snake Taiko Festival",
   "family": "taiko",
   "desc": "Don and kat notes scroll down a 3D drum lane, the snake head strikes the drum face and apples land on the festival beat.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010478-snake-taiko-festival",
+    "hc-010538-snake-taiko-festival",
     "🥁 Snake Taiko Festival",
     "Don and kat notes scroll down a 3D drum lane, the snake head strikes the drum face and apples land on the festival beat.",
     112,

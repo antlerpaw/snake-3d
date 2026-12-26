@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010476-snake-chess-grandmaster",
+  "id": "hc-010536-snake-chess-grandmaster",
   "label": "♟️ Snake Chess Grandmaster",
   "family": "chess",
   "desc": "A full legal 3D chess game where the snake drags white pieces, black replies greedily, and apples are the clock you spend thinking.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010476-snake-chess-grandmaster",
+    "hc-010536-snake-chess-grandmaster",
     "♟️ Snake Chess Grandmaster",
     "A full legal 3D chess game where the snake drags white pieces, black replies greedily, and apples are the clock you spend thinking.",
     145,

@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010479-snake-breakout-paddle-queen",
+  "id": "hc-010539-snake-breakout-paddle-queen",
   "label": "🧱 Snake Breakout Paddle Queen",
   "family": "breakout",
   "desc": "The snake is the paddle under a 3D brick wall, every apple chips bricks and the paddle deer drops anything the tail does not cover.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010479-snake-breakout-paddle-queen",
+    "hc-010539-snake-breakout-paddle-queen",
     "🧱 Snake Breakout Paddle Queen",
     "The snake is the paddle under a 3D brick wall, every apple chips bricks and the paddle deer drops anything the tail does not cover.",
     104,

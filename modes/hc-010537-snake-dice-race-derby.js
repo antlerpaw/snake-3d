@@ -4,7 +4,7 @@
 // name, description, balance, rules, hybrid family and tempo, and its
 // map is true 3D geometry with the snake as the hero object.
 export default {
-  "id": "hc-010477-snake-dice-race-derby",
+  "id": "hc-010537-snake-dice-race-derby",
   "label": "🎲 Snake Dice Race Derby",
   "family": "dice",
   "desc": "A rival deer token races the 3D loop on dice rolls while the snake cuts across the infield eating apples to move its own token.",
@@ -20,7 +20,7 @@ export default {
     "study": "Mechanics studied from public game rules and, for rhythm families, the osu wiki timing model. Original code, names and assets only, no copied branding, beatmaps, skins, music or assets."
   },
   "tuple": [
-    "hc-010477-snake-dice-race-derby",
+    "hc-010537-snake-dice-race-derby",
     "🎲 Snake Dice Race Derby",
     "A rival deer token races the 3D loop on dice rolls while the snake cuts across the infield eating apples to move its own token.",
     96,
