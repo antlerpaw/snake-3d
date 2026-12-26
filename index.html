@@ -24,6 +24,7 @@
   #modepager button:disabled{opacity:.4;cursor:default}
   #pageinfo{font-size:13px;font-weight:800}
   #pagejump{width:72px;padding:9px;border-radius:10px;border:2px solid #39d353;background:#0b2a16;color:#eaffea;font:inherit;text-align:center}
+  .modes button.new-era{border:2px solid gold;box-shadow:0 0 8px rgba(255,215,0,.55)}
   #browsefilter{padding:9px;border-radius:10px;border:2px solid #39d353;background:#0b2a16;color:#eaffea;font:inherit;font-weight:700}
   #toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .25s;z-index:6;font-weight:800;pointer-events:none}
   #touch{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:none;grid-template-columns:repeat(3,58px);gap:6px;z-index:45;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -131,7 +132,7 @@
   <h1>🐍 Snake 3D</h1>
   <p>Antler &amp; Paw Labs 🦌🐾 Eat apples, grow long, don't bite your tail.<br>Controls: WASD / arrows / swipe / buttons. P pause, tap R restart, <b>hold R to rewind time</b>, T autopilot.</p>
   <input id="modesearch" placeholder="🔎 Search handcrafted modes…">
-  <p id="infinfo">🖐️ <b>Handcrafted modes:</b> <span id="handcount"></span> / 100,000 target. Legacy generated modes remain playable by old links but do not count. <button id="infbtn" type="button">🎲 Random Handcrafted Mode</button> <button id="motdbtn" type="button">👑 Mode of the Day</button></p>
+  <p id="infinfo">🖐️ <b>Handcrafted modes:</b> <span id="handcount"></span> / 100,000 target. Legacy generated modes remain playable by old links but do not count. <span id="newerainfo"></span> <button id="infbtn" type="button">🎲 Random Handcrafted Mode</button> <button id="motdbtn" type="button">👑 Mode of the Day</button></p>
   <button id="start">▶ PLAY</button>
   <div class="modes" id="infresults" style="display:none"></div>
   <div class="modes" id="modes">
@@ -166,6 +167,7 @@
   <div id="modepager">
     <select id="browsefilter" aria-label="Browse filter">
       <option value="all">📚 Browse all modes</option>
+      <option value="new-era">✨ New era handcrafted (per-mode files)</option>
       <option value="featured">⭐ Featured</option>
       <option value="handcrafted">🖐️ Handcrafted packs</option>
       <option value="special">🦌 Special modes</option>
@@ -216,6 +218,7 @@ import {BATCH_E_MODES} from './modes-batch-e.js';
 import {resolveMode} from './modes-aliases.js';
 import {INFINITE_COUNT,isInfiniteId,infiniteModeById,randomInfiniteId,searchInfinite} from './modes-infinite.js';
 import {HANDCRAFTED_MODES,HANDCRAFTED_TARGET} from './modes-handcrafted.js';
+import {NEW_ERA_IDS,NEW_ERA_SET,NEW_ERA_LABEL,isNewEraMode} from './modes-perfile.js';
 import {deriveDNA,rulesSummary,obstacleCells,mulberry} from './mode-dna.js';
 import {buildSearchIndex,searchModes} from './snake-search.js';
 import {chooseAutopilotMove,spawnPortalPair,portalMap,planBlizzardDrift,planLightningColumn,lightningPhase} from './snake-depth.js';
@@ -1152,7 +1155,7 @@ addEventListener('touchend',e=>{
 function selectMode(m){m=resolveMode(m); // old Polish ?mode= IDs keep working
   if(!MODES[m]&&!isInfiniteId(m))m='classic';mode=registerMode(m);daily=null;$('dailyinfo').textContent='';
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x.dataset.mode===m));
-  const d=ALL_DEBIL_MODES.find(x=>x.id===m);$('modedesc').textContent=(d?d.desc:(LOCAL_DESC[m]||''))+(EXTRA[m]?' '+rulesSummary(m,EXTRA[m]):'');
+  const d=ALL_DEBIL_MODES.find(x=>x.id===m);$('modedesc').textContent=(isNewEraMode(m)?'✨ '+NEW_ERA_LABEL+' - long separate rules file, almost a separate game. ':'')+(d?d.desc:(LOCAL_DESC[m]||''))+(EXTRA[m]?' '+rulesSummary(m,EXTRA[m]):'');
   const u=new URL(location.href);u.searchParams.set('mode',m);u.searchParams.delete('daily');window.history.replaceState(null,'',u);
   reset();renderMeta('scores');
 }
@@ -1187,10 +1190,12 @@ const FEATURED_IDS=[...document.querySelectorAll('#modes [data-mode]')].map(b=>b
 const ALL_MODE_IDS=Object.keys(MODES);
 let browseFilter='all',browseQuery='',browsePage=0;
 function browseIds(){
-  let ids=browseFilter==='featured'?FEATURED_IDS
+  let ids=browseFilter==='new-era'?NEW_ERA_IDS.filter(id=>MODES[id])
+    :browseFilter==='featured'?FEATURED_IDS
     :browseFilter==='handcrafted'?ALL_MODE_IDS.filter(id=>id.startsWith('hc-'))
     :browseFilter==='special'?ALL_MODE_IDS.filter(id=>!id.startsWith('hc-'))
     :ALL_MODE_IDS;
+  if(browseQuery==='new era'||browseQuery==='new-era'){ids=ids.filter(id=>isNewEraMode(id));return ids}
   if(browseQuery){
     const hitIds=browseQuery.length<2
       ?new Set(ids.filter(id=>id.includes(browseQuery)||String(MODES[id]).toLowerCase().includes(browseQuery)))
@@ -1205,8 +1210,8 @@ function renderBrowse(){
   browsePage=Math.min(Math.max(0,browsePage),pages-1);
   const box=$('modes');box.innerHTML='';
   for(const id of ids.slice(browsePage*PAGE_SIZE,browsePage*PAGE_SIZE+PAGE_SIZE)){
-    const b=document.createElement('button');b.dataset.mode=id;b.textContent=MODES[id];
-    b.title=(LOCAL_DESC[id]||'')+' ('+id+')';
+    const b=document.createElement('button');b.dataset.mode=id;b.textContent=(isNewEraMode(id)?'✨ NEW ERA · ':'')+MODES[id];if(isNewEraMode(id))b.classList.add('new-era');
+    b.title=(isNewEraMode(id)?NEW_ERA_LABEL+': long separate rules file, almost a separate game. ':'')+(LOCAL_DESC[id]||'')+' ('+id+')';
     if(id===mode&&!daily)b.classList.add('sel');
     b.addEventListener('click',()=>selectMode(id));
     box.appendChild(b);
@@ -1219,11 +1224,13 @@ function renderBrowse(){
   $('pagejump').max=pages;
   $('modehint').textContent=browseQuery
     ?`${ids.length.toLocaleString('en-US')} modes match your search. Clear the search to browse all ${ALL_MODE_IDS.length.toLocaleString('en-US')}.`
-    :`Browse all ${ALL_MODE_IDS.length.toLocaleString('en-US')} modes page by page, or search by name.`;
+    :browseFilter==='new-era'?`✨ ${NEW_ERA_LABEL}: ${NEW_ERA_IDS.length} modes with a long separate rules file each, almost a separate game. Old pack modes stay under Browse all modes.`
+    :`Browse all ${ALL_MODE_IDS.length.toLocaleString('en-US')} modes page by page, or search by name. ✨ NEW ERA badge marks the ${NEW_ERA_IDS.length} per-mode file modes.`;
 }
 {const deep=resolveMode(new URLSearchParams(location.search).get('mode')||'');
  const idx=ALL_MODE_IDS.indexOf(deep);
  if(idx>=0)browsePage=Math.floor(idx/PAGE_SIZE);}
+{const o=document.querySelector('#browsefilter option[value="new-era"]');if(o)o.textContent=`✨ ${NEW_ERA_LABEL} (${NEW_ERA_IDS.length} per-mode files)`;const ni=$('newerainfo');if(ni)ni.textContent=`✨ ${NEW_ERA_LABEL}: ${NEW_ERA_IDS.length} modes with a long separate rules file each, find them under the ✨ filter below.`}
 renderBrowse();
 $('browsefilter').addEventListener('change',e=>{browseFilter=e.target.value;browsePage=0;renderBrowse()});
 $('pageprev').addEventListener('click',()=>{browsePage--;renderBrowse()});

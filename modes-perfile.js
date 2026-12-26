@@ -14,3 +14,9 @@ import M_009691 from './modes/hc-009691-snake-pinball-bumper-arena.js';
 import M_009692 from './modes/hc-009692-snake-tower-defense-lane.js';
 export const PERFILE_MODES=[M_009681, M_009682, M_009683, M_009684, M_009685, M_009686, M_009687, M_009688, M_009689, M_009690, M_009691, M_009692];
 export const PERFILE_TUPLES=PERFILE_MODES.map(m=>m.tuple);
+// Temporary separate category so players can tell the new era apart from old
+// pack modes while the per-mode file migration runs (Jan, 2026-12-26).
+export const NEW_ERA_LABEL='New era handcrafted';
+export const NEW_ERA_IDS=PERFILE_MODES.map(m=>m.id);
+export const NEW_ERA_SET=new Set(NEW_ERA_IDS);
+export const isNewEraMode=id=>NEW_ERA_SET.has(id);

@@ -17,3 +17,11 @@ test('browse covers every mode, not just featured', () => {
   assert.match(html, /browseFilter==='handcrafted'/);
   assert.match(html, /ids\.slice\(browsePage\*PAGE_SIZE/);
 });
+
+test('new era handcrafted is a separate temporary category', () => {
+  assert.match(html, /value="new-era"/);
+  assert.match(html, /New era handcrafted \(per-mode files\)/);
+  assert.match(html, /browseFilter==='new-era'/);
+  assert.match(html, /NEW ERA/);
+  assert.match(html, /value="all"/);
+});

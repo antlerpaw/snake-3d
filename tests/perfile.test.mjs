@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {PERFILE_MODES} from '../modes-perfile.js';
+import {PERFILE_MODES,NEW_ERA_IDS,NEW_ERA_LABEL,isNewEraMode} from '../modes-perfile.js';
 import {HANDCRAFTED_MODES} from '../modes-handcrafted.js';
 test('per-mode rules files are long, explicit and playable',()=>{
   assert.ok(PERFILE_MODES.length>=12);
@@ -12,4 +12,11 @@ test('per-mode rules files are long, explicit and playable',()=>{
     assert.ok(src.length>900,m.id+' long file');
     assert.ok(!src.includes('\u2014'),'no em dash');
   }
+});
+
+test('new era category lists exactly the per-mode file modes',()=>{
+  assert.equal(NEW_ERA_LABEL,'New era handcrafted');
+  assert.deepEqual(NEW_ERA_IDS,PERFILE_MODES.map(m=>m.id));
+  assert.ok(NEW_ERA_IDS.every(id=>isNewEraMode(id)&&HANDCRAFTED_MODES[id]));
+  assert.ok(!isNewEraMode('classic'));
 });
