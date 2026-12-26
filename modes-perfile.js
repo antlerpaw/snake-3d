@@ -36,7 +36,19 @@ import M_011060 from './modes/hc-011060-snake-minesweeper-orchard.js';
 import M_011061 from './modes/hc-011061-snake-pinball-comet-table.js';
 import M_011062 from './modes/hc-011062-snake-tower-defense-harbor.js';
 import M_011063 from './modes/hc-011063-snake-chess-pawn-storm.js';
-export const PERFILE_MODES=[M_009681, M_009682, M_009683, M_009684, M_009685, M_009686, M_009687, M_009688, M_009689, M_009690, M_009691, M_009692, M_010533, M_010534, M_010535, M_010536, M_010537, M_010538, M_010539, M_010540, M_010541, M_010542, M_010543, M_010544, M_011052, M_011053, M_011054, M_011055, M_011056, M_011057, M_011058, M_011059, M_011060, M_011061, M_011062, M_011063];
+import M_011064 from './modes/hc-011064-snake-pong-comet-rally.js';
+import M_011065 from './modes/hc-011065-snake-maze-mirror-orchard.js';
+import M_011066 from './modes/hc-011066-snake-falling-blocks-tidal-well.js';
+import M_011067 from './modes/hc-011067-snake-chess-bishop-diagonals.js';
+import M_011068 from './modes/hc-011068-snake-dice-race-caravan.js';
+import M_011069 from './modes/hc-011069-snake-rhythm-circles-eclipse.js';
+import M_011070 from './modes/hc-011070-snake-taiko-festival-gate.js';
+import M_011071 from './modes/hc-011071-snake-breakout-coral-reef.js';
+import M_011072 from './modes/hc-011072-snake-sokoban-lantern-yard.js';
+import M_011073 from './modes/hc-011073-snake-minesweeper-ember-field.js';
+import M_011074 from './modes/hc-011074-snake-pinball-aurora-table.js';
+import M_011075 from './modes/hc-011075-snake-tower-defense-glacier-pass.js';
+export const PERFILE_MODES=[M_009681, M_009682, M_009683, M_009684, M_009685, M_009686, M_009687, M_009688, M_009689, M_009690, M_009691, M_009692, M_010533, M_010534, M_010535, M_010536, M_010537, M_010538, M_010539, M_010540, M_010541, M_010542, M_010543, M_010544, M_011052, M_011053, M_011054, M_011055, M_011056, M_011057, M_011058, M_011059, M_011060, M_011061, M_011062, M_011063, M_011064, M_011065, M_011066, M_011067, M_011068, M_011069, M_011070, M_011071, M_011072, M_011073, M_011074, M_011075];
 export const PERFILE_TUPLES=PERFILE_MODES.map(m=>m.tuple);
 // Temporary separate category so players can tell the new era apart from old
 // pack modes while the per-mode file migration runs (Jan, 2026-12-26).
