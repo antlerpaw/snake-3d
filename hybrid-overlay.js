@@ -10,7 +10,7 @@ import {preemptMs,fadeInMs,circleRadius,accuracy,sliderBallAt,clamp,gradeFor,rhy
 const TAU=Math.PI*2;
 const tri=x=>{x=((x%2)+2)%2;return x<1?x:2-x};
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
-function txt(c,s,x,y,size,color,align='center',weight=800){c.fillStyle=color;c.font=`${weight} ${size}px system-ui,sans-serif`;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y)}
+function txt(c,s,x,y,size,color,align='center',weight=800){if(typeof window!=='undefined'&&window.PawI18n)s=window.PawI18n.translate(String(s));c.fillStyle=color;c.font=`${weight} ${size}px system-ui,sans-serif`;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y)}
 function circ(c,x,y,r,fill,stroke,lw=3){c.beginPath();c.arc(x,y,r,0,TAU);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
 
 export function hybridPanel(W,H){

@@ -14,6 +14,8 @@ Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) - a
 
 ### ▶️ [Play now](https://antlerpaw.github.io/snake-3d/) · [📅 Daily Challenge](https://antlerpaw.github.io/snake-3d/?daily=1) · [👥 2 Players](https://antlerpaw.github.io/snake-3d/?mode=versus) · [🧬 Mutation Engine](https://antlerpaw.github.io/snake-3d/?mode=mutation-engine)
 
+- Language toggle PL/EN/SZ in game UI (?lang=sz).
+
 ## ✨ Features
 
 - 🐍 **11,100 handcrafted modes and counting** - explicit entries in core/batch/debil files plus `packs/handcrafted-*.js` (packs in `packs/handcrafted-*.js`), on the road to **100,000 handcrafted modes**. Search 🔎 by name, ID or description, roll 🎲 Random Handcrafted Mode, or link straight to any of them with `?mode=<id>`. Legacy generated modes remain playable by old links only and do not count.
