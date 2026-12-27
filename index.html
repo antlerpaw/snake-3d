@@ -1367,9 +1367,7 @@ document.querySelectorAll('#touch button').forEach(b=>{
 // direction queue, floating joystick, or tap zones. D-pad above reacts
 // on pointer down. Research and comparison in docs/mobile-controls.md.
 const ARROWS={'0,-1':'▲','0,1':'▼','-1,0':'◀','1,0':'▶'};
-function flashArrow(dir,x,y){const a=$('swipearrow');a.textContent=ARROWS[dir.x+','+dir.z]||'';
-  a.style.left=x+'px';a.style.top=y+'px';a.style.opacity='1';
-  clearTimeout(flashArrow.t);flashArrow.t=setTimeout(()=>a.style.opacity='0',260)}
+function flashArrow(dir,x,y){/* Jan 2026-12-27: no arrows flashing on swipe, D-pad arrows are enough */}
 let hintShown=false;
 function showTouchHint(){if(hintShown||!(matchMedia('(pointer:coarse)').matches||innerWidth<700))return;
   const h=$('touchhint');const text={hybrid:SETTINGS.hideDpad?'👆 Swipe anywhere to turn. D-pad hidden in Settings':'👆 Swipe anywhere to turn, or use the D-pad',
@@ -2154,13 +2152,14 @@ function loop(now){
   else if(state==='playing'){
     if(mode==='speedrun'||cfg().timer){timeLeft-=dt/1000;hud();
       if(timeLeft<=0){timeLeft=0;gameOver(mode==='turf-war'?`🏆 Turf War koniec! Terytorium: ${turf.size} kafelków`:'⏱️ Time is up!')}}
+    let frac=1; // portal boss / ai cfg modes: frac must live outside the else block or loop throws and render freezes
     if(isRhythm()){
       updateRhythmSnake(dt);
     }else{
     acc+=dt;
     const effTick=(now<slowUntil)?tickMs*1.9:tickMs;
     while(acc>=effTick&&state==='playing'){acc-=effTick;step()}
-    const frac=Math.min(1,acc/effTick);
+    frac=Math.min(1,acc/effTick);
     playerMesh.sync(snake,frac,prevSnake);
     }
     if(mode==='ai'||mode==='versus'||cfg().ai)aiMesh.sync(aiSnake,frac,prevAi);

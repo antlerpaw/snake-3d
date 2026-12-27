@@ -35,3 +35,10 @@ test('webgl context loss pauses blind stepping and reloads on restore (autopilot
   const bug = readFileSync(new URL('../bug-report.js', import.meta.url), 'utf8');
   assert.match(bug, /webglcontextlost/);
 });
+
+test('portal boss loop frac scope and no swipe arrow flash (Jan 2026-12-27)', () => {
+  assert.match(html, /let frac=1; \/\/ portal boss/);
+  assert.doesNotMatch(html, /const frac=Math\.min\(1,acc\/effTick\)/);
+  assert.match(html, /no arrows flashing on swipe/);
+  assert.doesNotMatch(html, /a\.style\.opacity='1'/);
+});

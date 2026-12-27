@@ -44,7 +44,7 @@ Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) - a
 - ⚙️ **Settings that persist** — speed (0.7×–2×), arena size
   (21×21 / 25×25 / 31×31), quality (pixel ratio + shadows), camera and sound
   preferences, all in `localStorage`.
-- 📱 **Best phone controls, researched** - swipe anywhere with mid-swipe turn chaining plus a 64px D-pad by default, or switch in Settings to swipe only, D-pad only, floating joystick, or tap zones, with an explicit Hide D-pad toggle that applies immediately and persists. Haptics on turn, direction arrow feedback, tutorial hint, safe areas, controls only while playing. Comparison in docs/mobile-controls.md.
+- 📱 **Best phone controls, researched** - swipe anywhere with mid-swipe turn chaining plus a 64px D-pad by default, or switch in Settings to swipe only, D-pad only, floating joystick, or tap zones, with an explicit Hide D-pad toggle that applies immediately and persists. Haptics on turn, no flashing swipe arrows, tutorial hint, safe areas, controls only while playing. Comparison in docs/mobile-controls.md.
 
 ## 🎮 Controls
 
@@ -68,6 +68,8 @@ Old mode links keep working: renamed IDs resolve through
 `modes-aliases.js` and rewrite to the current English ID.
 
 ## News 2026-12-27
+
+- Portal Boss freeze fixed: the render loop interpolation fraction was block-scoped, so ai-flagged new era modes like Portal Boss Phases threw every frame and the snake looked stuck while DOM arrows still flashed. Fraction now lives outside the block, swipe arrow flash removed (D-pad arrows stay), regression test added, tests 109/109.
 - 🔑 **Nowa Era Matematyka z Kluczem: +1 per-mode file mode (11,100 / 100,000)** - Sara order 2026-12-27. hc-011100 in `modes/`, own long rules file and own 3D hybrid family `mathkey`: a locked gate with five bars, a maths question glowing above it, three answer pads, steer the head onto the correct result to earn the golden 3D key, bars lift, cross to the exit ring for +3 and the next question. Wrong answer costs one layer point and briefly locks the pad, question stays, zero softlock. New era handcrafted now lists 73 per-mode files, old modes stay visible under Browse all modes and are never hidden or removed. Honest count: **11,100 total, 73 new era, 11,027 still old**. Catalog regenerated. Play https://antlerpaw.github.io/snake-3d/?mode=hc-011100-nowa-era-matematyka-z-kluczem
 
 ## News 2026-12-26
