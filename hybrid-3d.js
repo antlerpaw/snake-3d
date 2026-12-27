@@ -13,12 +13,26 @@ export const HYBRID_KINDS={
   'hc-009688':'breakout','hc-009689':'sokoban','hc-009690':'mines',
   'hc-009691':'pinball','hc-009692':'tower',
   'hc-010533':'pong', 'hc-010534':'maze', 'hc-010535':'falling', 'hc-010536':'chess', 'hc-010537':'dice', 'hc-010538':'taiko', 'hc-010539':'breakout', 'hc-010540':'sokoban', 'hc-010541':'mines', 'hc-010542':'pinball', 'hc-010543':'tower', 'hc-010544':'chess', 'hc-011052':'pong', 'hc-011053':'maze', 'hc-011054':'falling', 'hc-011055':'chess', 'hc-011056':'dice', 'hc-011057':'taiko', 'hc-011058':'breakout', 'hc-011059':'sokoban', 'hc-011060':'mines', 'hc-011061':'pinball', 'hc-011062':'tower', 'hc-011063':'chess', 'hc-011064':'pong', 'hc-011065':'maze', 'hc-011066':'falling', 'hc-011067':'chess', 'hc-011068':'dice', 'hc-011070':'taiko', 'hc-011071':'breakout', 'hc-011072':'sokoban', 'hc-011073':'mines', 'hc-011074':'pinball', 'hc-011075':'tower', 'hc-011076':'pong', 'hc-011077':'maze', 'hc-011078':'falling', 'hc-011079':'chess', 'hc-011080':'dice', 'hc-011082':'taiko', 'hc-011083':'breakout', 'hc-011084':'sokoban', 'hc-011085':'mines', 'hc-011086':'pinball', 'hc-011087':'tower',
-  'hc-011088':'timeloop', 'hc-011089':'pocket', 'hc-011090':'joker', 'hc-011091':'possess', 'hc-011092':'bomb', 'hc-011093':'stretch', 'hc-011094':'audio', 'hc-011095':'deck', 'hc-011096':'bullet', 'hc-011097':'portalboss', 'hc-011098':'perspective', 'hc-011099':'impossible',
+  'hc-011088':'timeloop', 'hc-011089':'pocket', 'hc-011090':'joker', 'hc-011091':'possess', 'hc-011092':'bomb', 'hc-011093':'stretch', 'hc-011094':'audio', 'hc-011095':'deck', 'hc-011096':'bullet', 'hc-011097':'portalboss', 'hc-011098':'perspective', 'hc-011099':'impossible', 'hc-011100':'mathkey',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// Nowa Era Matematyka z Kluczem: deterministic question deck, answers are
+// the true result plus two near misses, correct pad rotates so position
+// alone never solves it. Wrong answer costs a layer point, never locks.
+export const MATH_QUESTIONS=[
+  {text:'7 + 5 = ?',answer:12},{text:'9 - 4 = ?',answer:5},
+  {text:'6 x 3 = ?',answer:18},{text:'15 / 3 = ?',answer:5},
+  {text:'8 + 9 = ?',answer:17},{text:'4 x 4 = ?',answer:16},
+  {text:'20 - 7 = ?',answer:13},{text:'36 / 6 = ?',answer:6},
+  {text:'11 + 8 = ?',answer:19},{text:'7 x 3 = ?',answer:21}];
+export function makeMathQuestion(i){
+  const q=MATH_QUESTIONS[((i%MATH_QUESTIONS.length)+MATH_QUESTIONS.length)%MATH_QUESTIONS.length];
+  const wrong=[q.answer+1,q.answer-2];
+  const options=[...wrong];options.splice(i%3,0,q.answer);
+  return{text:q.text,answer:q.answer,options,correct:i%3}}
 const GLYPH={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 export const PIECE_VALUE={p:1,n:3,b:3,r:5,q:9,k:100};
 
@@ -1217,10 +1231,52 @@ export function createHybrid3D(THREE,scene,arena=21){
           award(st,events,2,'IMPOSSIBLE EXIT FOUND')}last=i}})};
     return st}
 
+  function buildMathKey(){
+    const st=modernBase('mathkey','Nowa Era Matematyka z Kluczem','Rozwiaz zadanie, zdobadz klucz, otworz brame');
+    // gate: two posts, lintel, five bars that lift only with the key
+    add(box(.7,5.4,.7,0x6750a4),-3.2,2.7,-7);add(box(.7,5.4,.7,0x6750a4),3.2,2.7,-7);
+    add(box(7.6,.7,.7,0xffd166,{emissive:0xff8f00,emissiveIntensity:.5}),0,5.6,-7);
+    const bars=new THREE.Group();group.add(bars);
+    for(let i=-2;i<=2;i++)add(cyl(.14,.14,5,0xb0bec5,{metalness:.6,roughness:.3}),i*1.3,2.5,-7,bars);
+    ringAt(0,-9,1.9,0x69f0ae);
+    // golden key prop: torus bow, stem, two teeth, hidden until earned
+    const key=new THREE.Group();group.add(key);
+    const bow=add(torus(.75,.2,0xffd700,{emissive:0xff8f00,emissiveIntensity:.8,metalness:.7}),0,0,0,key);
+    add(cyl(.16,.16,2.2,0xffd700,{emissive:0xff8f00,emissiveIntensity:.6,metalness:.7}),1.7,0,0,key).rotation.z=Math.PI/2;
+    add(box(.25,.8,.25,0xffd700),2.5,-.45,0,key);add(box(.25,.55,.25,0xffd700),1.95,-.32,0,key);
+    key.position.set(0,2.6,-4.6);key.visible=false;
+    const padX=[-6,0,6],padC=[0x42a5f5,0xffd166,0xba68c8];
+    padX.forEach((x,i)=>ringAt(x,4,2.1,padC[i]));
+    let qi=0,q=makeMathQuestion(0),hasKey=false,lastPad=-1,sprites=[];
+    function drawQuestion(){
+      for(const sp of sprites)group.remove(sp);sprites=[];
+      const eq=textSprite(q.text,'#ffffff',2.6);eq.scale.set(5.2,2.6,1);
+      eq.position.set(0,7.2,-7);group.add(eq);sprites.push(eq);
+      q.options.forEach((n,i)=>{const sp=textSprite(String(n),'#ffffff',1.9);
+        sp.position.set(padX[i],1.7,4);group.add(sp);sprites.push(sp)})}
+    drawQuestion();
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      key.visible=hasKey;
+      if(hasKey){key.rotation.y=info.t*2.4;key.position.y=2.6+Math.sin(info.t*3)*.25}
+      bars.position.y+=(((hasKey)?4.6:0)-bars.position.y)*Math.min(1,info.dt*3);
+      let onPad=-1;
+      padX.forEach((x,i)=>{if(near(hw,x,4,2.1))onPad=i});
+      if(!hasKey&&onPad>=0&&onPad!==lastPad){
+        if(onPad===q.correct){hasKey=true;
+          award(st,events,2,'DOBRA ODPOWIEDZ - KLUCZ ZDOBYTY')}
+        else{st.score-=1;
+          events.push({type:'judge',label:'ZLA ODPOWIEDZ -1, SPROBUJ INNEJ'});
+          events.push({type:'toast',msg:'Klucz nie pasuje: -1, zadanie zostaje, zero softlocka'})}}
+      lastPad=onPad;
+      if(hasKey&&near(hw,0,-9,2)&&st.cool<info.t){
+        st.cool=info.t+2;hasKey=false;qi++;q=makeMathQuestion(qi);
+        drawQuestion();award(st,events,3,'BRAMA OTWARTA - NOWE ZADANIE')}};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey};
   return{
     group,
     get state(){return state},

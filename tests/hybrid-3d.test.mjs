@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {initialChess,legalMoves,applyChessMove,bestChessMove,
-  squareFromHead,squareName,kindOf,HYBRID_KINDS} from '../hybrid-3d.js';
+  squareFromHead,squareName,kindOf,HYBRID_KINDS,makeMathQuestion,MATH_QUESTIONS} from '../hybrid-3d.js';
 
 const sq=s=>'abcdefgh'.indexOf(s[0])+(+s[1]-1)*8;
 function play(st,a,b){
@@ -70,9 +70,9 @@ test('black engine replies with a legal move',()=>{
 test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
     ['audio','bomb','breakout','bullet','chess','deck','dice','falling',
-     'impossible','joker','maze','mines','perspective','pinball','pocket',
+     'impossible','joker','mathkey','maze','mines','perspective','pinball','pocket',
      'pong','portalboss','possess','sokoban','stretch','taiko','timeloop','tower']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,69);
+  assert.equal(Object.keys(HYBRID_KINDS).length,70);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -83,6 +83,7 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011088-snake-time-loop-ghost'),'timeloop');
   assert.equal(kindOf('hc-011097-snake-portal-boss-phases'),'portalboss');
   assert.equal(kindOf('hc-011099-snake-impossible-geometry'),'impossible');
+  assert.equal(kindOf('hc-011100-nowa-era-matematyka-z-kluczem'),'mathkey');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{
@@ -108,4 +109,15 @@ test('hybrid maps are 3D geometry, canvas is HUD only',()=>{
   assert.ok(index.includes('hybrid3d.start(mode)'));
   assert.ok(index.includes('hybrid3d.update({head:snake[0]'));
   assert.ok(index.includes('hybridStatus:hybridState?hybridState.status'));
+});
+
+test('matematyka z kluczem: one correct pad, near misses, rotating position',()=>{
+  for(let i=0;i<MATH_QUESTIONS.length;i++){
+    const q=makeMathQuestion(i);
+    assert.equal(q.options.length,3);
+    assert.equal(q.options[q.correct],q.answer);
+    assert.equal(new Set(q.options).size,3);
+    assert.equal(q.correct,i%3);
+  }
+  assert.deepEqual(makeMathQuestion(0),{text:'7 + 5 = ?',answer:12,options:[12,13,10],correct:0});
 });
